@@ -1,0 +1,2 @@
+-r requirements-inference.txt
+pyarrow>=15,<25

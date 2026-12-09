@@ -1,0 +1,22 @@
+{
+  "encoder": "jhu-clsp/mmBERT-small",
+  "encoder_revision": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+  "output_dir": "../halludet_v3_runs/default",
+  "cache_dir": "../halludet_v3_cache/windows",
+  "hf_cache_dir": "../halludet_v3_cache/huggingface",
+  "epochs": 3,
+  "max_train_samples": null,
+  "max_length": 1024,
+  "max_question_tokens": null,
+  "stride": 96,
+  "windows_per_forward": 4,
+  "document_batch_size": 4,
+  "gradient_accumulation": 4,
+  "device": "auto",
+  "precision": "auto",
+  "token_cache": true,
+  "shuffle_buffer": 256,
+  "weight_warmup_samples": 256,
+  "checkpoint_every_steps": 250,
+  "keep_checkpoints": 2
+}

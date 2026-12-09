@@ -1,0 +1,460 @@
+{
+  "version": "halludet-rag-sources-1",
+  "seed": 2026,
+  "record_unit": "one_claim_with_available_evidence_and_three_class_label",
+  "test_fraction": 0.05,
+  "validation_fraction": 0.05,
+  "calibration_fraction": 0.0,
+  "preserve_official_holdouts": true,
+  "require_exact_test_fraction": true,
+  "require_all_requested_sources": true,
+  "report_required_all_sources": true,
+  "require_reviewed_evidence_relation_labels": true,
+  "excluded": [
+    "nli_tr",
+    "multinli_tr",
+    "snli_tr"
+  ],
+  "sources": [
+    {
+      "id": "atif",
+      "repo": "furkanbekmezci/atif-turkish-attribution-data",
+      "url": "https://huggingface.co/datasets/furkanbekmezci/atif-turkish-attribution-data",
+      "role": "claim_evidence_supervision",
+      "requested": true,
+      "readiness": "direct",
+      "source_splits": [
+        "train"
+      ],
+      "languages": [
+        "tr"
+      ],
+      "label_quality": "synthetic_silver",
+      "license_notice": "Dataset card CC BY-SA 4.0; individual synthetic sources may be CC BY 4.0. Preserve per-row provenance and license.",
+      "conversion_notice": "Accept explicit supported/contradicted/unsupported relations. Partial claims need atomic decomposition/review. Fictional evidence remains tagged synthetic.",
+      "remote": {
+        "format": "jsonl",
+        "repo": "furkanbekmezci/atif-turkish-attribution-data",
+        "path": "data/train.jsonl",
+        "split": "train"
+      }
+    },
+    {
+      "id": "ragtruth_tr",
+      "repo": "newmindai/RAGTruth-TR",
+      "url": "https://huggingface.co/datasets/newmindai/RAGTruth-TR",
+      "role": "rag_response_adaptation",
+      "requested": true,
+      "readiness": "direct",
+      "source_splits": [
+        "train"
+      ],
+      "languages": [
+        "tr"
+      ],
+      "label_quality": "translated_span_annotations",
+      "license_notice": "Dataset card MIT; keep original RAGTruth source identity and translation lineage.",
+      "conversion_notice": "Sentence spans retain support/conflict gold; other unsupported labels retain the allowed contradiction/unknown set.",
+      "remote": {
+        "format": "parquet",
+        "repo": "newmindai/RAGTruth-TR",
+        "path": "data/train-00000-of-00001.parquet",
+        "revision": "930930e51bfb83abaee2a7bbc930ee9ee553c68a",
+        "split": "train"
+      },
+      "alignment": {
+        "format": "jsonl",
+        "url": "https://raw.githubusercontent.com/ParticleMedia/RAGTruth/c103204b9ce28d6bbad859304bf30de72b8ed8fe/dataset/response.jsonl",
+        "split": "train"
+      }
+    },
+    {
+      "id": "fctr",
+      "url": "https://github.com/firatcekinel/FCTR",
+      "role": "native_turkish_fact_checking",
+      "requested": true,
+      "readiness": "direct",
+      "source_splits": [
+        "train"
+      ],
+      "languages": [
+        "tr"
+      ],
+      "label_quality": "human_fact_check_verdict_requires_relation_review",
+      "license_notice": "No explicit source-repository data license verified. Keep source terms unresolved in preparation report; do not infer rights from availability.",
+      "conversion_notice": "Original world-veracity labels are preserved; evidence-withheld abstention examples are explicitly constructed, not human NLI gold.",
+      "remote": {
+        "format": "csv",
+        "delimiter": "\t",
+        "revision": "e9a02240d2ece121f9fafede7968c4f219504aca",
+        "url": "https://raw.githubusercontent.com/firatcekinel/FCTR/e9a02240d2ece121f9fafede7968c4f219504aca/data/fctr.csv",
+        "split": "train"
+      }
+    },
+    {
+      "id": "facturk",
+      "repo": "ealtuncu/FACTurk",
+      "url": "https://huggingface.co/datasets/ealtuncu/FACTurk",
+      "role": "native_turkish_fact_checking",
+      "requested": true,
+      "readiness": "direct",
+      "source_splits": [
+        "train"
+      ],
+      "languages": [
+        "tr"
+      ],
+      "label_quality": "human_fact_check_verdict_requires_relation_review",
+      "license_notice": "Dataset card MIT does not resolve source article rights. Card and viewer differ on full-content publication; verify evidence availability.",
+      "conversion_notice": "Keep original report/claim clusters. World verdicts produce marked evidence-withheld abstention, never automatic contradiction gold.",
+      "remote": {
+        "format": "csv",
+        "repo": "ealtuncu/FACTurk",
+        "path": "FACTurk.csv",
+        "revision": "93f4accdb16833afac84e0ce63d122866ffcf902",
+        "split": "train"
+      }
+    },
+    {
+      "id": "tr_factbench",
+      "url": "https://github.com/EngindalgaMaku/tr-factbench",
+      "role": "turkish_finance_legal_medical",
+      "requested": true,
+      "readiness": "direct",
+      "source_splits": [
+        "train"
+      ],
+      "languages": [
+        "tr"
+      ],
+      "label_quality": "synthetic_silver_with_audits",
+      "license_notice": "Annotations CC BY 4.0; contexts retain source-dependent terms. Gold480 is reserved evaluation data.",
+      "conversion_notice": "Four-label source semantics retained: partially_supported -> allowed contradiction/unknown; unverifiable -> unknown.",
+      "remote": {
+        "format": "jsonl",
+        "revision": "8217c6de98f1d7040d1143eadd25ba4eb88c8584",
+        "urls": [
+          "https://raw.githubusercontent.com/EngindalgaMaku/tr-factbench/8217c6de98f1d7040d1143eadd25ba4eb88c8584/data/derived/train_domain/train_1600_finance.jsonl",
+          "https://raw.githubusercontent.com/EngindalgaMaku/tr-factbench/8217c6de98f1d7040d1143eadd25ba4eb88c8584/data/derived/train_domain/train_1600_legal.jsonl",
+          "https://raw.githubusercontent.com/EngindalgaMaku/tr-factbench/8217c6de98f1d7040d1143eadd25ba4eb88c8584/data/derived/train_domain/train_1600_medical.jsonl"
+        ],
+        "split": "train"
+      }
+    },
+    {
+      "id": "x_fact",
+      "repo": "utahnlp/x-fact",
+      "url": "https://huggingface.co/datasets/utahnlp/x-fact",
+      "role": "multilingual_real_world_claims",
+      "requested": true,
+      "readiness": "direct",
+      "source_splits": [
+        "train"
+      ],
+      "languages": [
+        "tr",
+        "ar",
+        "de",
+        "es",
+        "hi",
+        "id",
+        "it",
+        "ka",
+        "pl",
+        "pt",
+        "ro",
+        "sr",
+        "ta"
+      ],
+      "label_quality": "human_fact_check_verdict_requires_relation_review",
+      "license_notice": "Repository MIT; original publishers' content terms also apply. Preserve test/OOD/zero-shot sets as heldout.",
+      "conversion_notice": "All original training languages retained. World-veracity judgments remain metadata; explicit evidence-withheld abstention task.",
+      "remote": {
+        "format": "csv",
+        "delimiter": "\t",
+        "quoting": "none",
+        "quotechar": null,
+        "revision": "c58b1ea78753977528485469428ff356a4b837e4",
+        "url": "https://raw.githubusercontent.com/utahnlp/x-fact/c58b1ea78753977528485469428ff356a4b837e4/data/x-fact/train.all.tsv",
+        "split": "train"
+      }
+    },
+    {
+      "id": "fever",
+      "repo": "fever/fever",
+      "url": "https://fever.ai/dataset/fever.html",
+      "role": "general_fact_verification",
+      "requested": true,
+      "readiness": "direct",
+      "source_splits": [
+        "train"
+      ],
+      "languages": [
+        "en"
+      ],
+      "label_quality": "human_three_class_claims",
+      "license_notice": "Wikipedia terms / CC BY-SA 3.0 fallback in official release. Keep page attribution and data version.",
+      "conversion_notice": "Published FEVER gold evidence text; NEI uses the release's retrieved candidates. Preserve original_id and 2017 snapshot lineage.",
+      "remote": {
+        "format": "jsonl",
+        "repo": "copenlu/fever_gold_evidence",
+        "path": "train.jsonl",
+        "revision": "a6b8d891d393e97a4efac791afffb2d7de5e57c6",
+        "split": "train"
+      },
+      "adapter": "global",
+      "processing_provider": "copenlu/fever_gold_evidence"
+    },
+    {
+      "id": "vitaminc",
+      "repo": "tals/vitaminc",
+      "url": "https://huggingface.co/datasets/tals/vitaminc",
+      "role": "contrastive_evidence_relations",
+      "requested": true,
+      "readiness": "direct",
+      "source_splits": [
+        "train"
+      ],
+      "languages": [
+        "en"
+      ],
+      "label_quality": "published_three_class_pairs",
+      "license_notice": "Wikipedia terms / CC BY-SA 3.0; FEVER-derived synthetic annotations require shared lineage tracking.",
+      "conversion_notice": "Keep contrastive case/revision families in one connected group; preserve source evidence rather than sourcing a present-day replacement.",
+      "remote": {
+        "format": "jsonl",
+        "repo": "tals/vitaminc",
+        "path": "train.jsonl",
+        "split": "train"
+      }
+    },
+    {
+      "id": "feverous",
+      "url": "https://fever.ai/dataset/feverous.html",
+      "role": "table_and_multi_evidence_verification",
+      "requested": true,
+      "readiness": "direct",
+      "source_splits": [
+        "train"
+      ],
+      "languages": [
+        "en"
+      ],
+      "label_quality": "human_three_class_claims",
+      "license_notice": "Wikipedia terms / CC BY-SA 3.0 official release; preserve page attribution.",
+      "conversion_notice": "Published resolved FEVEROUS text/table representation. Retain [ROW]/[SEP] context, original claim id and explicit numeric-label mapping; provider is a third-party repackaging.",
+      "adapter": "global",
+      "remote": {
+        "format": "parquet",
+        "repo": "KingTechnician/feverous-label-evidence",
+        "path": "data/train-00000-of-00001.parquet",
+        "revision": "304d4edba5f42a819918880ec8fc3ed2c0e01fae",
+        "split": "train"
+      },
+      "processing_provider": "KingTechnician/feverous-label-evidence",
+      "lineage": {
+        "format": "parquet",
+        "repo": "fever/feverous",
+        "path": "default/train/0000.parquet",
+        "revision": "b1c48a2c08499e923ad63d2e4e02f26b9a4ce0f8",
+        "split": "train"
+      }
+    },
+    {
+      "id": "ragbench",
+      "repo": "galileo-ai/ragbench",
+      "url": "https://huggingface.co/datasets/galileo-ai/ragbench",
+      "role": "multi_domain_rag_responses",
+      "requested": true,
+      "readiness": "direct",
+      "source_splits": [
+        "train"
+      ],
+      "languages": [
+        "en"
+      ],
+      "label_quality": "model_annotated_adherence",
+      "license_notice": "Dataset card CC BY 4.0; retain original sub-dataset provenance and terms.",
+      "conversion_notice": "Sentence support maps to support; unsupported sentences carry allowed_labels=[contradiction,unknown], not a fabricated contradiction target. Judge explanations are excluded from evidence.",
+      "remote": {
+        "format": "hf",
+        "repo": "galileo-ai/ragbench",
+        "configs": [
+          "covidqa",
+          "cuad",
+          "delucionqa",
+          "emanual",
+          "expertqa",
+          "finqa",
+          "hagrid",
+          "hotpotqa",
+          "msmarco",
+          "pubmedqa",
+          "tatqa",
+          "techqa"
+        ],
+        "revision": "97808f3e5fd16ede40bbff6c2949af8139b2eb7b",
+        "split": "train"
+      },
+      "adapter": "global"
+    },
+    {
+      "id": "healthver",
+      "url": "https://github.com/sarrouti/HealthVer",
+      "role": "health_evidence_relations",
+      "requested": true,
+      "readiness": "direct",
+      "source_splits": [
+        "train"
+      ],
+      "languages": [
+        "en"
+      ],
+      "label_quality": "human_three_class_pairs",
+      "license_notice": "Author repository CC BY 4.0. Preserve claim IDs and scientific evidence attribution.",
+      "conversion_notice": "Use original sentence-pair release or reconstructed abstract release, not both as independent examples. All pairs of a claim share one group.",
+      "remote": {
+        "format": "csv",
+        "url": "https://raw.githubusercontent.com/sarrouti/HealthVer/master/data/healthver_train.csv",
+        "split": "train"
+      }
+    },
+    {
+      "id": "scifact",
+      "url": "https://github.com/allenai/scifact",
+      "role": "scientific_fact_verification",
+      "requested": true,
+      "readiness": "direct",
+      "source_splits": [
+        "train"
+      ],
+      "languages": [
+        "en"
+      ],
+      "label_quality": "human_claim_evidence_rationales",
+      "license_notice": "Claim/evidence annotations CC BY 4.0; abstracts ODC-By1.0. Original test gold is not public.",
+      "conversion_notice": "Stream original small tarball to RAM, resolve official abstracts without filesystem extraction, retain archive SHA256.",
+      "adapter": "global",
+      "remote": {
+        "format": "scifact_archive",
+        "url": "https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz",
+        "split": "train"
+      },
+      "processing_provider": "allenai/scifact original release"
+    },
+    {
+      "id": "averitec",
+      "url": "https://fever.ai/dataset/averitec.html",
+      "role": "open_web_claim_verification",
+      "requested": true,
+      "readiness": "direct",
+      "source_splits": [
+        "train"
+      ],
+      "languages": [
+        "en"
+      ],
+      "label_quality": "human_web_evidence_four_class",
+      "license_notice": "CC BY-NC 4.0. Track noncommercial restriction in output provenance.",
+      "conversion_notice": "Original QA evidence and source URLs; omit fact-checking article/justification. Conflict/cherry-picking is preserved as unknown subtype.",
+      "adapter": "global",
+      "remote": {
+        "format": "parquet",
+        "repo": "pminervini/averitec",
+        "path": "data/train-00000-of-00001.parquet",
+        "revision": "9cb0950aa1efe1d7dcba909e0e1d075b0c42f392",
+        "split": "train"
+      },
+      "processing_provider": "pminervini/averitec original-format mirror"
+    },
+    {
+      "id": "climate_fever",
+      "url": "https://github.com/tdiggelm/climate-fever-dataset",
+      "role": "climate_claim_evidence",
+      "requested": true,
+      "readiness": "direct",
+      "source_splits": [
+        "test"
+      ],
+      "preserve_official_holdouts": true,
+      "languages": [
+        "en"
+      ],
+      "label_quality": "human_pair_relations_and_claim_dispute",
+      "license_notice": "Author Hugging Face card has unknown license; verify original data terms. Do not infer from third-party retrieval repackaging.",
+      "conversion_notice": "Each evidence sentence carries its own original three-way relation. Do not substitute the whole-claim DISPUTED label. Official test rows remain test-only.",
+      "adapter": "global",
+      "remote": {
+        "format": "parquet",
+        "repo": "tdiggelm/climate_fever",
+        "path": "data/test-00000-of-00001.parquet",
+        "revision": "ae61ccb9320a78109a246414139ff3a2bd677b8b",
+        "split": "test"
+      }
+    },
+    {
+      "id": "halluverse_m3",
+      "repo": "sabdalja/HalluVerse-M3",
+      "url": "https://huggingface.co/datasets/sabdalja/HalluVerse-M3",
+      "role": "multilingual_hallucination_stress_cases",
+      "requested": true,
+      "readiness": "direct",
+      "source_splits": [
+        "train"
+      ],
+      "languages": [
+        "tr",
+        "en",
+        "ar",
+        "hi"
+      ],
+      "label_quality": "controlled_edits_with_human_validation",
+      "license_notice": "CC BY-NC 4.0 and explicit card usage restrictions. Preserve original split and reference lineage.",
+      "conversion_notice": "RAM-only spreadsheet parsing; original references + edited claims use explicit partial labels. Aligned languages stay grouped; invalid label0 rows excluded.",
+      "remote": {
+        "format": "xlsx",
+        "repo": "sabdalja/HalluVerse-M3",
+        "revision": "be9fe0cf5d49b0692c4783a0acbd66ae2a2af992",
+        "split": "train",
+        "path": [
+          "FINAL_DATASET/QA/QA_tr.xlsx",
+          "FINAL_DATASET/QA/QA_en.xlsx",
+          "FINAL_DATASET/QA/QA_ar.xlsx",
+          "FINAL_DATASET/QA/QA_hi.xlsx",
+          "FINAL_DATASET/summarization/summ_tr.xlsx",
+          "FINAL_DATASET/summarization/summ_en.xlsx",
+          "FINAL_DATASET/summarization/summ_ar.xlsx",
+          "FINAL_DATASET/summarization/summ_hi.xlsx"
+        ]
+      }
+    },
+    {
+      "id": "regulation_retrieval",
+      "repo": "newmindai/regulation-retrieval",
+      "url": "https://huggingface.co/datasets/newmindai/regulation-retrieval",
+      "role": "evidence_pool",
+      "requested": true,
+      "readiness": "direct",
+      "source_splits": [
+        "train"
+      ],
+      "languages": [
+        "tr"
+      ],
+      "label_quality": "relevance_only_not_truth_labels",
+      "license_notice": "Dataset card CC BY 4.0; keep underlying document source and dates.",
+      "conversion_notice": "Join relevance IDs to actual query/document text in RAM. Retain legal documents as evidence pool; withheld-evidence unknown records have training_weight=0. Relevance is never a truth label.",
+      "remote": {
+        "format": "regulation_join",
+        "repo": "newmindai/regulation-retrieval",
+        "revision": "67c36ccd736d6a9dba46f75b9d2fcbb15bd7b9fa",
+        "split": "train"
+      },
+      "adapter": "global"
+    }
+  ],
+  "first_n": null,
+  "streaming": true,
+  "persist_dataset": false,
+  "annotation_policy": "evidence_relative_partial_labels_v1"
+}

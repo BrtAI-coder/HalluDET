@@ -1,0 +1,17 @@
+{
+  "mode": "T",
+  "train_target": "answer",
+  "train_csv": "../data/raw/psiloqa/train.csv",
+  "test_csv": "../data/raw/psiloqa/test.csv",
+  "calibrator": "../artifacts/psiloqa/calibrator.json",
+  "output_dir": "../artifacts/psiloqa",
+  "model": "LiquidAI/LFM2.5-230M",
+  "revision": "40cb2ad3b3044d5a41eee083a6103c8b523afa45",
+  "epochs": 1250,
+  "no_hidden_states": true,
+  "extract_signals": true,
+  "signal_cache": "../artifacts/psiloqa/signals",
+  "evaluation_report": "../artifacts/psiloqa/evaluation.json",
+  "eval_scoring": "both",
+  "threshold": 0.5
+}

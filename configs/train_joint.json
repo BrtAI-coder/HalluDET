@@ -1,0 +1,17 @@
+{
+  "mode": "T",
+  "train_target": "both",
+  "train_csv": "../data/prepared/merged.csv",
+  "calibrator": "../artifacts/calibrator.json",
+  "token_calibrator": "../artifacts/token_calibrator.json",
+  "model_bundle": "../artifacts/model_bundle.json",
+  "output_dir": "../artifacts",
+  "model": "LiquidAI/LFM2.5-230M",
+  "epochs": 1250,
+  "token_epochs": 250,
+  "token_feature_mode": "hybrid",
+  "token_loss": "bce_span",
+  "token_span_weight": 0.8,
+  "token_entity_weight": 10.0,
+  "no_hidden_states": false
+}

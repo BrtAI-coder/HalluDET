@@ -1,0 +1,10 @@
+{
+  "sources": [
+    {
+      "name": "local",
+      "adapter": "generic",
+      "path": "../data/raw/train.csv",
+      "split": "train"
+    }
+  ]
+}

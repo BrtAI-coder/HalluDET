@@ -1,0 +1,4 @@
+-r requirements-data.txt
+torch>=2.6,<3
+safetensors>=0.4,<1
+numpy>=1.26,<3

@@ -1,0 +1,8 @@
+# Portable notebook/runtime dependencies. Keep a compatible preinstalled CUDA Torch.
+# Colab GPU runtimes provide their own CUDA build: do not install the v1 Windows wheel.
+torch>=2.6,<3
+transformers>=4.57,<6
+datasets>=3.2,<6
+pyarrow>=15,<25
+safetensors>=0.4,<1
+numpy>=1.26,<3

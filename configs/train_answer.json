@@ -1,0 +1,10 @@
+{
+  "mode": "T",
+  "train_target": "answer",
+  "train_csv": "../data/prepared/merged.csv",
+  "calibrator": "../artifacts/answer_only/calibrator.json",
+  "output_dir": "../artifacts/answer_only",
+  "model": "LiquidAI/LFM2.5-230M",
+  "epochs": 1250,
+  "no_hidden_states": true
+}
