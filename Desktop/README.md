@@ -4,7 +4,7 @@ V2'nin Qwen → web araması → NLI doğrulama hattını kullanan masaüstü uy
 
 ## GitHub sürümü ile kurulum
 
-Hazır Windows paketi ve uzantı [v2.0.0 sürüm sayfasından](https://github.com/BrtAI-coder/HalluDET/releases/tag/v2.0.0) indirilebilir. `HalluGuard.exe.part1`, `HalluGuard.exe.part2` ve `HalluGuard-Kur.cmd` dosyalarını aynı klasöre kaydedin. Kurulum komut dosyasını çift tıklayarak bütünlüğü SHA-256 ile doğrulanan `HalluGuard.exe` dosyasını oluşturun. `HalluGuard-Extension.zip` arşivini ayrı bir klasöre çıkarın. İlk çalışma için aşağıdaki adımları uygulayın.
+Hazır Windows paketi ve uzantı [v2.0.0 sürüm sayfasından](https://github.com/BrtAI-coder/HalluDET/releases/tag/v2.0.0) indirilebilir. `HalluGuard.exe.part1`, `HalluGuard.exe.part2`, `HalluGuard.exe.part3`, `HalluGuard.exe.part4` ve `HalluGuard-Kur.cmd` dosyalarını aynı klasöre kaydedin. Kurulum komut dosyasını çift tıklayarak bütünlüğü SHA-256 ile doğrulanan `HalluGuard.exe` dosyasını oluşturun. `HalluGuard-Extension.zip` arşivini ayrı bir klasöre çıkarın. İlk çalışma için aşağıdaki adımları uygulayın.
 
 ## Başlangıç
 

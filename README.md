@@ -6,8 +6,8 @@ Yapay zekâ yanıtlarındaki olgusal iddiaları web kaynakları ve doğal dil ç
 
 [**v2.0.0 sürümünü indir**](https://github.com/BrtAI-coder/HalluDET/releases/tag/v2.0.0)
 
-1. Sürüm sayfasından `HalluGuard.exe.part1`, `HalluGuard.exe.part2` ve `HalluGuard-Kur.cmd` dosyalarını aynı klasöre indirin. Dosya adlarını koruyun. Toplam indirme yaklaşık 2,32 GB'dır.
-2. `HalluGuard-Kur.cmd` dosyasını çift tıklayın. İki parça birleştirilir, SHA-256 kontrolü yapılır ve `HalluGuard.exe` oluşturulur. Uygulamayı açın. İlk açılış çalışma ortamını kullanıcı profiline çıkarır. Python kurulumu gerekmez.
+1. Sürüm sayfasından `HalluGuard.exe.part1`, `HalluGuard.exe.part2`, `HalluGuard.exe.part3`, `HalluGuard.exe.part4` ve `HalluGuard-Kur.cmd` dosyalarını aynı klasöre indirin. Dosya adlarını koruyun. Toplam indirme yaklaşık 2,32 GB'dır.
+2. `HalluGuard-Kur.cmd` dosyasını çift tıklayın. Dört parça birleştirilir, SHA-256 kontrolü yapılır ve `HalluGuard.exe` oluşturulur. Uygulamayı açın. İlk açılış çalışma ortamını kullanıcı profiline çıkarır. Python kurulumu gerekmez.
 3. `HalluGuard-Extension.zip` dosyasını indirin ve bir klasöre çıkarın. Chrome'da `chrome://extensions` veya Edge'de `edge://extensions` sayfasını açın. Geliştirici modunu açın, **Paketlenmemiş öğe yükle** seçeneğiyle `manifest.json` dosyasının bulunduğu klasörü seçin.
 4. Masaüstü uygulamasında **Tarayıcı uzantısı** bölümündeki eşleştirme anahtarını kopyalayın. Uzantı açılır penceresine yapıştırıp bağlantıyı kaydedin ve açık sohbet sekmelerini yenileyin.
 5. ChatGPT, Claude, Gemini veya DeepSeek üzerinde bir yanıtı denetleyin. Masaüstü uygulaması açık olmalıdır. İlk denetimde model ağırlıkları internetten indirilir. Süre, kullanılan modele ve donanıma bağlıdır.
