@@ -12,7 +12,7 @@ if exist HalluGuard.exe.tmp (
     goto failed
 )
 echo Combining the two parts. This may take a moment...
-copy /b "HalluGuard.exe.part1"+"HalluGuard.exe.part2" "HalluGuard.exe.tmp" >nul
+copy /b HalluGuard.exe.part1+HalluGuard.exe.part2 HalluGuard.exe.tmp >nul
 if errorlevel 1 goto failed
 echo Verifying SHA-256...
 powershell.exe -NoProfile -Command "if ((Get-FileHash -Algorithm SHA256 -LiteralPath 'HalluGuard.exe.tmp').Hash -ne '8D74D9AD6E83F516CFFD74EE8A686A0BBC86844C3AFF37728E0238884FE52321') { exit 1 }"
