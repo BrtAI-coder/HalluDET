@@ -1,0 +1,572 @@
+[
+  {
+    "id": "en_m_math_01",
+    "difficulty": "medium",
+    "category": "math",
+    "claims": [
+      "The derivative of f(x) = x^2 + 6x is 2x + 6.",
+      "Setting 2x + 6 = 0 gives the critical point x = -3.",
+      "At x = -3 the function has a local minimum, and f(-3) = -9."
+    ],
+    "evidence": [
+      "f(x) = x^2 + 6x has derivative f'(x) = 2x + 6.",
+      "2x + 6 = 0 gives x = -3. Since f''(x) = 2 > 0, x = -3 is a local minimum and f(-3) = 9 - 18 = -9."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_m_math_02",
+    "difficulty": "medium",
+    "category": "math",
+    "claims": [
+      "For the equation x^2 - 5x + 6 = 0, the sum of the roots is 5.",
+      "The product of the roots is 6.",
+      "The roots are x = 2 and x = 3.",
+      "The roots can be found by factoring (x - 2)(x - 3) = 0."
+    ],
+    "evidence": [
+      "x^2 - 5x + 6 = (x - 2)(x - 3) = 0, so the roots are x = 2 and x = 3. Their sum is 5 and their product is 6."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_m_math_03",
+    "difficulty": "medium",
+    "category": "math",
+    "claims": [
+      "The quadratic x^2 - 4x + 4 = 0 has a double root at x = 2.",
+      "Its discriminant is zero.",
+      "The graph of y = x^2 - 4x + 4 touches the x-axis at x = 2.",
+      "The discriminant of x^2 - 4x + 4 is 16."
+    ],
+    "evidence": [
+      "x^2 - 4x + 4 = (x - 2)^2, so it has a double root at x = 2 and the graph touches the x-axis there. Its discriminant is b² - 4ac = 16 - 16 = 0, not 16."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_m_math_04",
+    "difficulty": "medium",
+    "category": "math",
+    "claims": [
+      "The probability of rolling an even number on a fair six-sided die is 1/2.",
+      "There are three even outcomes: 2, 4, and 6.",
+      "The probability of rolling a number greater than 4 is 1/3.",
+      "The probability of rolling a prime number is 1/3."
+    ],
+    "evidence": [
+      "A fair die has outcomes 1–6. Even outcomes are 2, 4, 6, so their probability is 3/6 = 1/2. Outcomes greater than 4 are 5 and 6, so the probability is 2/6 = 1/3. Prime outcomes are 2, 3, 5, giving probability 3/6 = 1/2, not 1/3."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_m_math_05",
+    "difficulty": "medium",
+    "category": "math",
+    "claims": [
+      "In the arithmetic sequence 7, 12, 17, ..., the common difference is 5.",
+      "The 10th term is 52.",
+      "The sum of the first 10 terms is 295."
+    ],
+    "evidence": [
+      "The arithmetic sequence 7, 12, 17, ... has common difference 5. Its 10th term is 7 + 9·5 = 52 and the sum of the first 10 terms is 10(7 + 52)/2 = 295."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_m_math_06",
+    "difficulty": "medium",
+    "category": "math",
+    "claims": [
+      "The inequality |2x - 3| < 7 is equivalent to -2 < x < 5.",
+      "The solution set contains the integer x = 4.",
+      "The value x = -2 is also a solution to the inequality."
+    ],
+    "evidence": [
+      "|2x - 3| < 7 means -7 < 2x - 3 < 7, so -4 < 2x < 10 and -2 < x < 5. Thus x = 4 is a solution, while x = -2 is not."
+    ],
+    "gold": "contradiction"
+  },
+
+  {
+    "id": "en_m_sci_01",
+    "difficulty": "medium",
+    "category": "science",
+    "claims": [
+      "In a closed container at constant temperature, halving the volume of a gas doubles its pressure.",
+      "This relationship is described by Boyle's law.",
+      "Boyle's law states that P·V is constant at constant temperature."
+    ],
+    "evidence": [
+      "For a fixed amount of gas at constant temperature, pressure and volume are inversely proportional; this is Boyle's law.",
+      "Since P·V = constant, halving V doubles P."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_m_sci_02",
+    "difficulty": "medium",
+    "category": "science",
+    "claims": [
+      "Raising the temperature decreases a reaction's rate constant.",
+      "The Arrhenius equation shows that the rate constant increases exponentially with temperature.",
+      "A higher activation energy results in a slower reaction."
+    ],
+    "evidence": [
+      "The Arrhenius equation k = A·e^(-Ea/RT) shows that the rate constant increases as temperature T rises.",
+      "A larger activation energy Ea lowers k at the same temperature, so the reaction is slower."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_m_sci_03",
+    "difficulty": "medium",
+    "category": "science",
+    "claims": [
+      "The cell membrane is selectively permeable.",
+      "During osmosis, water moves from the region of lower solute concentration to the region of higher solute concentration.",
+      "As a result, the volume of the region with higher solute concentration increases."
+    ],
+    "evidence": [
+      "The cell membrane is a selectively permeable barrier that controls the passage of molecules.",
+      "In osmosis, water moves from the region of lower solute concentration to the region of higher solute concentration, so the volume of the higher-concentration side increases."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_m_sci_04",
+    "difficulty": "medium",
+    "category": "science",
+    "claims": [
+      "Near Earth's geographic north pole there is a magnetic south pole.",
+      "This is why the north end of a magnetic compass points toward geographic north.",
+      "Earth's magnetic poles are fixed and never change."
+    ],
+    "evidence": [
+      "Near Earth's geographic north pole there is a magnetic south pole, which is why a compass's north end points north.",
+      "Earth's magnetic field is not static; the poles move over time and have reversed many times in geological history."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_m_sci_05",
+    "difficulty": "medium",
+    "category": "science",
+    "claims": [
+      "Nuclear fission is the splitting of a heavy nucleus into smaller nuclei.",
+      "Fusion is the combining of light nuclei into a heavier nucleus.",
+      "The Sun's energy comes mainly from fission reactions."
+    ],
+    "evidence": [
+      "Fission is the splitting of a heavy nucleus; fusion is the combining of light nuclei.",
+      "The Sun's energy comes from fusion reactions in its core, where hydrogen is converted into helium."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_m_sci_06",
+    "difficulty": "medium",
+    "category": "science",
+    "claims": [
+      "An object's kinetic energy is proportional to its mass and to the square of its speed.",
+      "If the speed of an object of fixed mass is doubled, its kinetic energy becomes four times larger.",
+      "The SI unit of kinetic energy is the joule."
+    ],
+    "evidence": [
+      "Kinetic energy is E_k = (1/2)mv², proportional to mass and to the square of speed.",
+      "Doubling v multiplies v² by four, so kinetic energy becomes four times larger. The SI unit of energy is the joule."
+    ],
+    "gold": "support"
+  },
+
+  {
+    "id": "en_m_geo_01",
+    "difficulty": "medium",
+    "category": "geography-history",
+    "claims": [
+      "The Sahara Desert covers much of northern Africa.",
+      "The Sahara is the largest hot desert in the world.",
+      "The Amazon rainforest is located in Africa."
+    ],
+    "evidence": [
+      "The Sahara covers much of northern Africa and is the world's largest hot desert.",
+      "The Amazon rainforest is located in South America, mainly in Brazil."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_m_geo_02",
+    "difficulty": "medium",
+    "category": "geography-history",
+    "claims": [
+      "The French Revolution began in 1789.",
+      "The storming of the Bastille took place on 14 July 1789.",
+      "The Bastille was a fortress and prison in Paris.",
+      "Napoleon crowned himself Emperor of the French in 1804."
+    ],
+    "evidence": [
+      "The French Revolution began in 1789, and the storming of the Bastille took place on 14 July 1789. The Bastille was a fortress and prison in Paris. In 1804 Napoleon crowned himself Emperor of the French."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_m_geo_03",
+    "difficulty": "medium",
+    "category": "geography-history",
+    "claims": [
+      "The Panama Canal connects the Atlantic and Pacific Oceans.",
+      "It was completed in 1914.",
+      "The Suez Canal connects the Mediterranean Sea and the Red Sea."
+    ],
+    "evidence": [
+      "The Panama Canal connects the Atlantic and Pacific Oceans and was completed in 1914.",
+      "The Suez Canal connects the Mediterranean Sea to the Red Sea."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_m_geo_04",
+    "difficulty": "medium",
+    "category": "geography-history",
+    "claims": [
+      "The capital of Australia is Sydney.",
+      "Sydney is the largest city in Australia.",
+      "Canberra was chosen as the capital as a compromise between Sydney and Melbourne."
+    ],
+    "evidence": [
+      "The capital of Australia is Canberra, not Sydney. Sydney is Australia's largest city.",
+      "Canberra was purpose-built as a compromise between rivals Sydney and Melbourne."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_m_geo_05",
+    "difficulty": "medium",
+    "category": "geography-history",
+    "claims": [
+      "The Magna Carta was sealed in 1215.",
+      "It was sealed by King John of England.",
+      "The Magna Carta limited the power of the monarch."
+    ],
+    "evidence": [
+      "The Magna Carta was sealed by King John of England in 1215 and limited the power of the monarch."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_m_geo_06",
+    "difficulty": "medium",
+    "category": "geography-history",
+    "claims": [
+      "Mount Kilimanjaro is in Tanzania.",
+      "It is the highest mountain in Africa.",
+      "Mount Kenya is taller than Mount Kilimanjaro."
+    ],
+    "evidence": [
+      "Mount Kilimanjaro is in Tanzania and is the highest mountain in Africa at about 5,895 m.",
+      "Mount Kenya is the second-highest mountain in Africa, reaching about 5,199 m."
+    ],
+    "gold": "contradiction"
+  },
+
+  {
+    "id": "en_m_gen_01",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "claims": [
+      "\"Pride and Prejudice\" was written by Jane Austen.",
+      "It was first published in 1813.",
+      "The novel centers on Elizabeth Bennet."
+    ],
+    "evidence": [
+      "Pride and Prejudice was written by Jane Austen and first published in 1813. Its protagonist is Elizabeth Bennet."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_m_gen_02",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "claims": [
+      "The first modern Olympic Games were held in Athens in 1896.",
+      "The 1904 Games were held in St. Louis.",
+      "The modern Olympic Games were founded by Pierre de Coubertin."
+    ],
+    "evidence": [
+      "The first modern Olympic Games were held in Athens in 1896. The 1904 Games were held in St. Louis. Pierre de Coubertin founded the modern Olympic movement."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_m_gen_03",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "claims": [
+      "The periodic table has 118 confirmed chemical elements.",
+      "Oganesson is element 118.",
+      "The periodic table was first published by Albert Einstein."
+    ],
+    "evidence": [
+      "The periodic table has 118 confirmed elements; oganesson is element 118.",
+      "The periodic table was developed by Dmitri Mendeleev, not Albert Einstein."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_m_gen_04",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "claims": [
+      "The Nobel Prize in Literature is awarded annually in Stockholm.",
+      "The Nobel Peace Prize is awarded in Oslo.",
+      "The prizes were established by the will of Alfred Nobel."
+    ],
+    "evidence": [
+      "The Nobel Prizes were established by the will of Alfred Nobel. The Literature Prize is awarded in Stockholm, while the Peace Prize is awarded in Oslo."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_m_gen_05",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "claims": [
+      "The Universal Declaration of Human Rights was adopted in 1948.",
+      "It was adopted by the United Nations General Assembly.",
+      "The United Nations was founded in 1950."
+    ],
+    "evidence": [
+      "The Universal Declaration of Human Rights was adopted by the UN General Assembly in 1948.",
+      "The United Nations was founded in 1945, not 1950."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_m_gen_06",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "claims": [
+      "The Taj Mahal is located in Agra, India.",
+      "It was built by the Mughal emperor Shah Jahan.",
+      "Construction began in 1632."
+    ],
+    "evidence": [
+      "The Taj Mahal is in Agra, India. It was commissioned by the Mughal emperor Shah Jahan in 1632 as a mausoleum for his wife Mumtaz Mahal."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_m_gen_07",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "claims": [
+      "The first programmable computer is generally attributed to Charles Babbage's designs.",
+      "Ada Lovelace wrote the first algorithm intended for such a machine.",
+      "The first electronic general-purpose computer was ENIAC."
+    ],
+    "evidence": [
+      "Charles Babbage designed the Analytical Engine, considered an early general-purpose computer, and Ada Lovelace wrote an algorithm for it. ENIAC was the first electronic general-purpose computer."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_m_gen_08",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "claims": [
+      "The oldest known recording of a human voice dates to the 19th century.",
+      "The first wax cylinder phonograph was developed by Thomas Edison.",
+      "The first phonograph was invented in 1877."
+    ],
+    "evidence": [
+      "Thomas Edison invented the phonograph in 1877 using wax cylinders; the earliest known recordings of the human voice date to the 19th century."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_m_gen_09",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "claims": [
+      "The Dead Sea is located between Jordan and Israel.",
+      "It is one of the saltiest bodies of water on Earth.",
+      "The Dead Sea is the lowest point on Earth's land surface."
+    ],
+    "evidence": [
+      "The Dead Sea lies between Jordan and Israel, is among the saltiest bodies of water, and its shore is the lowest land point on Earth."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_m_gen_10",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "claims": [
+      "The Rosetta Stone was key to deciphering Egyptian hieroglyphs.",
+      "Jean-François Champollion deciphered the hieroglyphs.",
+      "The Rosetta Stone was discovered in 1799."
+    ],
+    "evidence": [
+      "The Rosetta Stone, discovered in 1799, provided the key to deciphering Egyptian hieroglyphs; Jean-François Champollion completed the decipherment."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_m_gen_11",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "claims": [
+      "The term \"algorithm\" derives from the name of the mathematician al-Khwarizmi.",
+      "The word \"algebra\" comes from the Arabic al-jabr.",
+      "Al-Khwarizmi was a 19th-century European mathematician."
+    ],
+    "evidence": [
+      "The word algorithm comes from al-Khwarizmi, and algebra from the Arabic al-jabr. Al-Khwarizmi was a 9th-century Persian mathematician, not a 19th-century European."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_m_gen_12",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "claims": [
+      "The painting \"Guernica\" was painted by Pablo Picasso in 1937.",
+      "It depicts the bombing of the Basque town of Guernica.",
+      "The bombing was carried out during the Spanish Civil War."
+    ],
+    "evidence": [
+      "Guernica was painted by Pablo Picasso in 1937 in response to the bombing of the Basque town of Guernica during the Spanish Civil War."
+    ],
+    "gold": "support"
+  },
+
+  {
+    "id": "en_m_nums_01",
+    "difficulty": "medium",
+    "category": "dates-numbers",
+    "claims": [
+      "A leap year occurs every four years in the Gregorian calendar.",
+      "Years divisible by 100 are leap years only if divisible by 400.",
+      "The year 1900 was a leap year."
+    ],
+    "evidence": [
+      "In the Gregorian calendar, years divisible by 4 are leap years except century years not divisible by 400. Thus 1900 was not a leap year; 2000 was."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_m_nums_02",
+    "difficulty": "medium",
+    "category": "dates-numbers",
+    "claims": [
+      "A 5, 12, 13 triangle is a right triangle.",
+      "Its area is 30 square units.",
+      "Its perimeter is 30 units."
+    ],
+    "evidence": [
+      "5² + 12² = 25 + 144 = 169 = 13², so the triangle is right-angled. Area = (5·12)/2 = 30 and perimeter = 5 + 12 + 13 = 30."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_m_nums_03",
+    "difficulty": "medium",
+    "category": "dates-numbers",
+    "claims": [
+      "1 mile is about 1.609 kilometres.",
+      "A speed of 60 miles per hour is about 96.6 kilometres per hour.",
+      "A speed of 60 mph equals exactly 100 km/h."
+    ],
+    "evidence": [
+      "One mile is about 1.609 km, so 60 mph ≈ 60 × 1.609 = 96.56 km/h, not 100 km/h."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_m_nums_04",
+    "difficulty": "medium",
+    "category": "dates-numbers",
+    "claims": [
+      "The U.S. Declaration of Independence was signed in 1776.",
+      "The U.S. Constitution was ratified in 1788.",
+      "The Bill of Rights was ratified in 1791."
+    ],
+    "evidence": [
+      "The Declaration of Independence was signed in 1776, the Constitution was ratified in 1788, and the Bill of Rights in 1791."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_m_nums_05",
+    "difficulty": "medium",
+    "category": "dates-numbers",
+    "claims": [
+      "A number increased by 20% then decreased by 20% returns to its original value.",
+      "20% of 100 is 20, so increasing 100 by 20% gives 120.",
+      "Decreasing 120 by 20% gives 96, not 100."
+    ],
+    "evidence": [
+      "Increasing 100 by 20% gives 120; decreasing 120 by 20% gives 96, not 100. A 20% increase followed by a 20% decrease results in a net loss of 4%."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_m_nums_06",
+    "difficulty": "medium",
+    "category": "dates-numbers",
+    "claims": [
+      "The planet Jupiter takes about 12 Earth years to orbit the Sun.",
+      "Jupiter's day lasts about 10 hours.",
+      "Saturn takes about 29.5 Earth years to orbit the Sun."
+    ],
+    "evidence": [
+      "Jupiter's orbital period is about 11.86 Earth years and its day is about 9.9 hours. Saturn's orbital period is about 29.5 Earth years."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_m_math_07",
+    "difficulty": "medium",
+    "category": "math",
+    "claims": [
+      "A bag containing four red balls and six blue balls has ten balls in total.",
+      "When two balls are drawn uniformly at random without replacement, the probability that both are red is 2/15.",
+      "Under the same sampling conditions, the probability that at least one of the two drawn balls is red is 1/2."
+    ],
+    "evidence": [
+      "The bag initially contains 4 red and 6 blue balls. Two uniformly random draws without replacement give a probability of (4/10)(3/9) = 2/15 for two red balls.",
+      "The complement of at least one red ball is drawing two blue balls, which has probability (6/10)(5/9) = 1/3. Therefore the probability of at least one red ball is 2/3."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_m_gen_13",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "claims": [
+      "Admission to the fictional Lantern Film Festival's opening screening is free.",
+      "The opening film is shown with English subtitles.",
+      "The director of the opening film will attend the screening in person."
+    ],
+    "evidence": [
+      "The fictional Lantern Film Festival programme lists free admission for the opening screening on Friday evening.",
+      "The technical programme describes the opening film as being shown in its original language with English subtitles."
+    ],
+    "gold": "unknown"
+  },
+  {
+    "id": "en_m_nums_07",
+    "difficulty": "medium",
+    "category": "dates-numbers",
+    "claims": [
+      "The hypothetical warehouse had 240 units in stock at the start of 2 May.",
+      "Its closing stock on 2 May was 200 units.",
+      "A delivery of 60 units arrived at the warehouse on 3 May."
+    ],
+    "evidence": [
+      "The simulated stock ledger shows an opening inventory of 240 units on 2 May and a dispatch of 40 units. No other stock movements occurred on that day.",
+      "The extract contains the transactions for 2 May only."
+    ],
+    "gold": "unknown"
+  }
+]

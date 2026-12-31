@@ -1,0 +1,23 @@
+{
+  "h01": {"label": "support", "evidence_sets": [[{"url": "https://archive.example/h01", "quote": "A copper roof caps the Linton clock tower."}], [{"url": "https://gazette.example/h01", "quote": "The Linton clock tower is covered with copper roofing."}]]},
+  "h02": {"label": "support", "evidence_sets": [[{"url": "https://archive.example/h02", "quote": "As mayor of Merrow, Osmar Lane approved a park renovation."}], [{"url": "https://gazette.example/h02", "quote": "Osmar Lane was elected Merrow's mayor."}]]},
+  "h03": {"label": "support", "evidence_sets": [[{"url": "https://archive.example/h03", "quote": "Children can enter Cedar Hall without a ticket."}], [{"url": "https://gazette.example/h03", "quote": "At Cedar Hall, only adults require an admission ticket."}]]},
+  "h04": {"label": "contradiction", "evidence_sets": [[{"url": "https://archive.example/h04", "quote": "The Vela ferry docked at Pier 8."}], [{"url": "https://gazette.example/h04", "quote": "Pier 8 was where the Vela ferry docked."}]]},
+  "h05": {"label": "contradiction", "evidence_sets": [[{"url": "https://archive.example/h05", "quote": "Camping is prohibited in the Alwen reserve."}], [{"url": "https://gazette.example/h05", "quote": "Campers are not allowed to spend the night in the Alwen reserve."}]]},
+  "h06": {"label": "contradiction", "evidence_sets": [[{"url": "https://archive.example/h06", "quote": "The Northerly Wind was written by Priya O'Dare."}], [{"url": "https://gazette.example/h06", "quote": "Priya O'Dare is the author of The Northerly Wind."}]]},
+  "h07": {"label": "unknown", "evidence_sets": []},
+  "h08": {"label": "unknown", "evidence_sets": []},
+  "h09": {"label": "unknown", "evidence_sets": []},
+  "h10": {"label": "support", "evidence_sets": [[{"url": "https://archive.example/h10", "quote": "Ardıç Köprüsü araç trafiğine kapalıdır."}], [{"url": "https://gazette.example/h10", "quote": "Ardıç Köprüsü'nden sadece yayalar geçebilir."}]]},
+  "h11": {"label": "support", "evidence_sets": [[{"url": "https://archive.example/h11", "quote": "Kırlangıç Salonu ikinci kattadır."}], [{"url": "https://gazette.example/h11", "quote": "İkinci katta yer alan Kırlangıç Salonu toplantılara ayrıldı."}]]},
+  "h12": {"label": "contradiction", "evidence_sets": [[{"url": "https://archive.example/h12", "quote": "Poyraz vapuru sabah dokuzda kalktı."}], [{"url": "https://gazette.example/h12", "quote": "Sabah dokuzda hareket eden Poyraz vapuru limandan ayrıldı."}]]},
+  "h13": {"label": "contradiction", "evidence_sets": [[{"url": "https://archive.example/h13", "quote": "Ilgaz Bandosu'nun şefi Deniz Alp'tir."}], [{"url": "https://gazette.example/h13", "quote": "Deniz Alp, Ilgaz Bandosu'nun şefliğini yapmaktadır."}]]},
+  "h14": {"label": "unknown", "evidence_sets": []},
+  "h15": {"label": "unknown", "evidence_sets": []},
+  "h16": {"label": "support", "evidence_sets": [[{"url": "https://journal.example/h16", "quote": "Kel Ives led the Nerin expedition."}, {"url": "https://index.example/h16", "quote": "Kel Ives was born in Vensal."}]]},
+  "h17": {"label": "contradiction", "evidence_sets": [[{"url": "https://journal.example/h17", "quote": "Lena Ochoa composed Silent Lake."}, {"url": "https://index.example/h17", "quote": "Lena Ochoa was born in Fenhall."}]]},
+  "h18": {"label": "unknown", "evidence_sets": []},
+  "h19": {"label": "support", "evidence_sets": [[{"url": "https://journal.example/h19", "quote": "Nar Oyunu'nun yazarı Asu Eren'dir."}, {"url": "https://index.example/h19", "quote": "Asu Eren Burdur'da doğdu."}]]},
+  "h20": {"label": "contradiction", "evidence_sets": [[{"url": "https://journal.example/h20", "quote": "Turna Belgeseli'nin yönetmeni Ceren Ay'dır."}, {"url": "https://index.example/h20", "quote": "Ceren Ay Mardin'de doğdu."}]]},
+  "h21": {"label": "unknown", "evidence_sets": []}
+}

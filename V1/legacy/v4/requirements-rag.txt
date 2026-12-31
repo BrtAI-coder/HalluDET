@@ -1,0 +1,7 @@
+# Portable RAG additions. Reuse the compatible base runtime and installed Torch.
+-r requirements.txt
+sentence-transformers>=3,<6
+sentencepiece>=0.2,<1
+trafilatura>=2,<3
+fsspec[http]>=2024.6
+scipy>=1.9,<2

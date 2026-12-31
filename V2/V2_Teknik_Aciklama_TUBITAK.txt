@@ -1,0 +1,701 @@
+V2 — WEB KANITIYLA BÜYÜK DİL MODELİ YANITLARININ DOĞRULANMASI
+Mimari, çalışma akışı, veri, matematik ve deneysel durum
+
+Hazırlanma tarihi 14 Aralık 2026
+İncelenen uygulama sürümü web_verifier 2.0.0
+İncelenen çalışma klasörü V2/
+Belge dili Türkçe
+
+0. BELGENİN KAPSAMI VE DAYANAĞI
+
+Bu belge, projenin güncel V2 klasöründeki kaynak kodunu teknik bir araştırma metnine dönüştürmek için hazırlanmıştır. Soru ve önceden üretilmiş yanıtı alan uygulamanın, Qwen ile iddia çıkarmasından web kanıtlarını bulmasına ve nihai JSON raporuna kadar bütün ana aşamaları açıklanır. TÜBİTAK için hazırlanacak makalenin amaç, yöntem, veri, bulgular ve tartışma kısımlarında yararlanılabilecek ayrıntılar verilir.
+
+Kodun davranışı için birincil dayanak V2/web_verifier/ içindeki Python dosyalarıdır. README.md ve VALIDATION.md yardımcı açıklama olarak incelenmiştir. Kayıtlı gerçek model sonuçları, bu bilgisayardaki V2/results/runtime-smoke.json ve components.json dosyalarından okunmuştur. Bu belge hazırlanırken 111 yazılım testi yeniden çalıştırılmıştır. Gerçek model/web denemelerine ilişkin sayılar 10 Aralık 2026 tarihli kayıtlardan alınmıştır.
+
+Hazır modellerin yapısı ve geçmiş eğitim verisi için üreticilerin model kartları ve yapılandırma dosyaları çevrim içi kontrol edilmiştir. Bu kaynaklara ilişkin bağlantılar ilgili paragrafların sonunda bulunur. Kaynaklara erişim tarihi 14 Aralık 2026'dır. Belgede açıklanan eşikler ve bütçeler, aksi belirtilmedikçe mevcut kodun varsayılanlarıdır.
+
+Çalışma kopyasında Git'e henüz kaydedilmemiş V2 dosyaları vardır. Bu nedenle uygulamayı yalnızca depo dalının adıyla tanımlamak yeterli olmayabilir. Belgenin sonunda, incelenen çekirdek dosyaların SHA-256 özetleri verilmiştir. Deneyde kullanılan ağırlık sürümleri ayrıca raporlanmalıdır.
+
+İÇİNDEKİLER
+
+1. Araştırma problemi, amaç ve kararların anlamı
+2. Sistem mimarisi ve hazır modeller
+3. Veri kaynakları, veri temsilleri ve yaşam döngüsü
+4. Atomik iddiaların çıkarılması ve sorguların planlanması
+5. Web araması, kaynak okuma ve kanıt seçimi
+6. Kanıt sıralama, puanlama ve karar matematiği
+7. Astronomik süre ve birim denetimi
+8. Girdi sözleşmesi, çıktı alanları ve hata kayıtları
+9. Kurulum, kullanım, parametreler ve işlem maliyeti
+10. Doğrulama ve mevcut bulgular
+11. Sınırlılıklar ve bilimsel değerlendirme tasarımı
+12. Makalede kullanılabilecek yöntem anlatımı ve araştırma soruları
+13. Kaynak kod haritası, kaynakça ve sürüm izleri
+
+1. ARAŞTIRMA PROBLEMİ, AMAÇ VE KARARLARIN ANLAMI
+
+1.1. Problem
+
+Büyük dil modeli yanıtı akıcı olsa da içindeki ad, tarih, sayı, birim veya ilişkiler dış kaynaklarla uyuşmayabilir. Tek yanıt birkaç bağımsız bilgi taşıyabilir. Bir cümledeki bazı bilgiler desteklenirken diğerleri çelişkili veya araştırma sonunda belirsiz kalabilir. V2, kullanıcı tarafından verilen yanıtı küçük olgusal iddialara ayırarak her birini dış metinlerle karşılaştırır.
+
+Sistem için temel araştırma problemi, bir yanıtın hangi iddialarının erişilebilen web kanıtları tarafından desteklendiğini, hangileriyle çelişki bulunduğunu ve hangileri hakkında karar verilemediğini izlenebilir biçimde belirlemektir. Araştırma sırasında üretilen sorgular, seçilen kaynak parçaları, model skorları ve bileşen hataları rapora yazılır.
+
+1.2. Amaç ve kapsam
+
+Amaç, Türkçe dahil doğal dildeki mevcut yanıtlar üzerinde kaynak gösterilebilir bir olgusal denetim hattı kurmaktır. Girdi bir soru ve bir yanıt metnidir. Soru boş bırakılabilir. Doğrulanan içerik yanıt metninden çıkarılır. Soru, özne ve bağlamın anlaşılmasına yardım eder.
+
+Uygulama, hazır bir üretici modelin planlama yeteneğini, canlı aramayı, metin seçimini ve hazır bir doğal dil çıkarımı sınıflandırıcısını bir araya getirir. Araştırma turları ve sayfa bütçesi sınırlıdır. Nihai ürün, yanıt ve iddia düzeyindeki kararlarla birlikte bunların dayandığı kanıtları taşıyan bir JSON dosyasıdır.
+
+Kullanıcı bu rapordan hangi önermenin hangi metinle karşılaştırıldığını inceleyebilir. Mevcut uygulamanın yürüttüğü görev doğrulamadır. Yanıtın soru için yeterliliği, eksik bilgi içerip içermediği, üslubu ve yararlılığı ayrıca değerlendirilmelidir.
+
+1.3. Üç kararın operasyonel anlamı
+
+support, seçilen kanıtlarla karşılaştırmada destek yönündeki karar koşullarının sağlandığını bildirir. Yanıt düzeyinde bu etiket için bütün çıkarılmış iddiaların desteklenmesi ve gerekli metin kapsamının sağlanması gerekir.
+
+contradiction, seçilen kanıtta iddiayla çelişki skorunun eşiğe ulaştığı veya dar astronomik süre kuralının açık bir uyuşmazlık yakaladığı ve aynı turda eşik kadar güçlü destek çatışmasının bulunmadığı durumu bildirir. Yanıttaki tek çelişkili iddia bütün yanıtın etiketini belirleyebilir.
+
+unknown, kanıtın veya karar koşullarının yeterli olmadığı durumları toplar. NLI'nin nötr bulduğu çiftler, eşik altında kalan dağılımlar, güçlü kanıt çatışması, eksik metin kapsamı ve bazı bileşen hataları bu etikete yol açabilir. Etiketin nedenini yorumlamak için reason, label_reason ve errors alanları birlikte okunmalıdır.
+
+Kararlar, erişilen kaynaklar ve kullanılan modellerin bu metinler üzerindeki davranışıyla koşulludur. Doğrulamanın bilimsel değeri, kanıt kalitesi ve Türkçe değerlendirme örneklemi üzerinde ayrıca ölçülebilir.
+
+1.4. Araştırma bağlamı
+
+FEVER çalışması, metinsel kanıtla iddia doğrulamayı destek, çürütme ve yetersiz bilgi sınıflarıyla ele alır. V2'nin üç sınıflı karar uzayı bu tür kanıta dayalı değerlendirmeyle ilişkilendirilebilir. [FEVER, Thorne ve arkadaşları, 2018](https://aclanthology.org/N18-1074/)
+
+FActScore çalışması, uzun yanıtları atomik olgulara ayırıp desteklenen olgular üzerinden değerlendirme yapar. V2'nin iddia düzeyinde incelemesi, makalenin ilgili çalışmalar bölümünde bu yaklaşım üzerinden tartışılabilir. V2'nin kendi karar hesabı 6. bölümde açıklanır. [FActScore, Min ve arkadaşları, 2023](https://aclanthology.org/2023.emnlp-main.741/)
+
+2. SİSTEM MİMARİSİ VE HAZIR MODELLER
+
+2.1. Uçtan uca akış
+
+    Kullanıcının sorusu ve mevcut yanıtı
+                    |
+                    v
+    Qwen ile atomik iddialar ve özgün metin alıntıları
+                    |
+                    v
+    Her iddia için Qwen ile 1–2 arama sorgusu
+                    |
+                    v
+    DuckDuckGo / Brave / SearXNG / snapshot
+                    |
+                    v
+    Sayfa okuma, ana metni çıkarma ve 200 sözcüklük parçalar
+                    |
+                    v
+    Sözcüksel sıralama veya BGE-M3
+                    |
+                    v
+    İsteğe bağlı BGE yeniden sıralayıcı ve kanıt seçimi
+                    |
+                    v
+    Hazır NLI ile kanıt–iddia ilişki skorları
+                    |
+                    v
+    Açıksa dar astronomik süre/birim kuralı
+                    |
+                    v
+    Çatışma ve eşik kurallarıyla tur kararı
+                    |
+         Karar koşulu sağlandı mı?
+          /                     \
+        Evet             Hayır ve tur hakkı var
+         |                       |
+         |          Önceki sorgular ve kısa kanıtlarla
+         |          yeni sorgu üretimine geri dön
+         v
+    İddia kararı, yanıt kararı ve metin aralıklarına yansıtma
+                    |
+                    v
+    UTF-8 JSON raporu
+
+2.2. Bileşenlerin görevleri
+
+Planlayıcı, yanıtın içindeki iddiaları ve araştırma sorgularını üretir. QwenPlanner, model çıktısının biçimini ve alıntıların özgün yanıta bağlanmasını denetler. İddia çıkarımı bütün yanıt için bir kez yapılır. Her iddia için araştırma döngüsü ayrı yürür.
+
+Arama sağlayıcısı URL, başlık ve özet içeren sonuçlar döndürür. Okuyucu, URL'nin gerçek metnini alır ve metin üstverisini oluşturur. Parçalama ve sıralama, her iddiaya uygun pasajları seçer. NLI sağlayıcısı her pasajı iddiayla karşılaştırır. İşlem hattı, karar kurallarıyla bu çıktıları bir araya getirir.
+
+WebVerifier nesnesi planlayıcı, arama, okuyucu, NLI, isteğe bağlı retriever ve reranker bileşenleriyle kurulur. Bileşenlerin ayrılması, testlerde sabit kanıt ve sabit model çıktılarıyla tek bir aşamanın davranışını sınamaya olanak verir. CLI, bu bileşenleri kullanıcının seçeneklerine göre bağlar.
+
+2.3. Qwen planlayıcı seçenekleri
+
+Komut satırı adı          Hazır model kimliği           Varsayılan kullanım
+qwen3.5-2b               Qwen/Qwen3.5-2B                Ana seçenek
+qwen3-1.7b               Qwen/Qwen3-1.7B                Seçilebilir seçenek
+qwen3.5-0.8b             Qwen/Qwen3.5-0.8B              Seçilebilir seçenek
+
+Qwen3.5-2B'nin resmî kartı, dil bileşeni için yaklaşık 2 milyar parametre, 24 katman ve 2.048 gizli boyut bildirir. Katman düzeni altı kez tekrarlanan üç Gated DeltaNet ve bir Gated Attention bloğudur. DeltaNet tarafı doğrusal dikkat, diğer blok kapılı dikkat kullanır. Karttaki doğal bağlam uzunluğu 262.144 belirteçtir. [Qwen3.5-2B model kartı](https://huggingface.co/Qwen/Qwen3.5-2B)
+
+Qwen3.5-0.8B'nin dil bileşeni yaklaşık 0,8 milyar parametre, 24 katman ve 1.024 gizli boyut taşır. Aynı hibrit blok düzenini kullanır. İki Qwen3.5 modelinin kartları görsel encoder içeren tam modelleri tanımlar. V2'de Qwen3_5ForCausalLM ile metin bileşeni yüklenir. [Qwen3.5-0.8B model kartı](https://huggingface.co/Qwen/Qwen3.5-0.8B)
+
+Qwen3-1.7B, Qwen3 ailesinden yaklaşık 1,7 milyar parametreli nedensel dil modelidir. Resmî kartında 28 katman, gruplanmış sorgu dikkatinde 16 sorgu ve 8 anahtar/değer başlığı, 32.768 belirteç bağlam bildirilir. Bu seçenek AutoModelForCausalLM ile yüklenir. [Qwen3-1.7B model kartı](https://huggingface.co/Qwen/Qwen3-1.7B)
+
+V2'nin yerel istem bütçesi varsayılan 16.384 belirteçtir. Bu bütçe, model kartındaki mimari bağlam kapasitesinden ayrı bir uygulama ayarıdır. Yerel üretimde do_sample=False kullanılır ve düşünme kipi kapatılır. Her iki planlama görevi aynı yüklenmiş model örneğini kullanır.
+
+Bir üretici modelin dizi hesabı genel olarak P(y|x) = Π_t P(y_t|x,y_<t) biçiminde yazılabilir. x, görev yönergesi ile giriş verisini, y üretilen JSON metnini gösterir. Yerel örneklemesiz üretimde bir sonraki belirteç için en yüksek puanlı aday seçilir. İlk tamamlanmış JSON nesnesi bulunduğunda durdurma ölçütü üretimi bitirir. Uygulama, modelin iç katmanlarını Transformers aracılığıyla çalıştırır.
+
+2.4. NLI modeli
+
+Varsayılan NLI modeli MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli'dır. Model kartına göre temel DeBERTa-v3-large, çok dilli veri ve NLI/doğal dil çıkarımı veri kümeleri (MNLI, FEVER, ANLI, LingNLI, WANLI) üzerinde eğitilmiş; bu hazır ağırlıklar V2'de kanıt–iddia ilişkisini sınıflandırır. [DeBERTa-v3-large NLI model kartı](https://huggingface.co/MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli)
+
+Resmî yapılandırmada 24 encoder katmanı, 1024 gizli boyut ve 512 konum sınırı bulunur. Sınıflar entailment, neutral ve contradiction biçiminde kayıtlıdır. V2 bunları support, unknown ve contradiction alanlarına eşler. Hesaplanan skorların karar sürecine katılması 6. bölümde açıklanır. [NLI yapılandırması](https://huggingface.co/MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli/raw/main/config.json)
+
+NLI, aynı metin çiftini birlikte işleyen bir sınıflandırıcı olarak kullanılır. Her iddiaya seçilen her pasaj için ayrı çıkarım yapılır. Uzun çiftlerde kanıt tarafı kırpılır ve iddia korunur. Tek başına giriş penceresini dolduran bir iddia, çiftin oluşturulmasını engelleyebilir ve hata raporuna yol açabilir.
+
+2.5. İsteğe bağlı kanıt modelleri ve aygıtlar
+
+--dense seçeneği BAAI/bge-m3 ile metinleri vektöre dönüştürerek ilk sıralamayı yapar. --rerank seçeneği BAAI/bge-reranker-v2-m3 ile iddia–pasaj çiftlerine ilgililik puanı verir. İki seçenek bağımsızdır ve birlikte kullanılabilir. Projede bunların nasıl puanlandığı 6. bölümde verilir. [BGE-M3 model kartı](https://huggingface.co/BAAI/bge-m3), [BGE yeniden sıralayıcı model kartı](https://huggingface.co/BAAI/bge-reranker-v2-m3)
+
+Ana CLI'da Qwen ve isteğe bağlı kanıt modellerinin aygıtı --device ile, NLI'ninki --nli-device ile seçilir. Varsayılan Qwen aygıtı auto, NLI aygıtı cpu'dur. Qwen için uygun CUDA aygıtında bfloat16, diğer koşullarda float32 kullanılır. Model eval kipine alınır, gradyanları kapatılır ve çıkarım torch.inference_mode içinde yürür. NLI de eval ve inference_mode ile çalışır.
+
+Yerel Qwen yükleyicisi trust_remote_code=False kullanır. Paket başlatılırken TORCH_DISABLE_NATIVE_JIT ve TORCH_COMPILE_DISABLE ortam değişkenleri setdefault ile ayarlanır. Uygun PyTorch sürümünde CUDA native dispatch kapatma yolu da uygulanabilir. Bu ayarlar, mevcut çalışma ortamında çıkarımı yürütmek içindir.
+
+3. VERİ KAYNAKLARI, VERİ TEMSİLLERİ VE YAŞAM DÖNGÜSÜ
+
+3.1. Kullanıcı verisi
+
+Temel girdiler question ve answer dizgeleridir. question varsayılan olarak boş dizgedir. answer boşluklardan ibaret olamaz. JSON dosyasından girişte UTF-8 ve UTF-8 BOM kabul edilir. İncelenen metin, alıntı ve konum eşlemesi boyunca özgün yanıt olarak tutulur.
+
+Konumlar Python dizgesinin karakter indisleridir. Bir alıntı [start,end) aralığıyla gösterilir. Bu indisler, ham dosyanın bayt sayısından veya model tokenizer'ının belirteç sayısından farklı ölçülerdir. Türkçe karakterleri içeren UTF-8 dosyada bir karakter birden fazla bayt tutabilir. Kaynak metne bağlama, bu ayrımı gözeterek yapılır.
+
+3.2. Eğitim verisinin rolü
+
+V2 hazır model ağırlıklarıyla çıkarım yapar. Çalıştırma için projeye özgü etiketli eğitim dosyası, optimizer, epoch veya öğrenme oranı ayarlama aşaması bulunmaz. Qwen'in ve NLI'nin geçmiş eğitimi model geliştiricileri tarafından yapılmıştır. Bu hazır modellerin eğitim verisi ile kullanıcının doğrulama anında verdiği soru/yanıt farklı aşamalara aittir.
+
+Bu uygulama sürümünün araştırma verisi, doğrulama için verilen yanıtlar ve erişilen kanıt metinleridir. Eski sürümlerin eğitim dosyaları V1 ve V1/legacy altında tutulur. Güncel V2'nin yöntem bölümünde kullanılacak veri açıklaması, V2'nin gerçekten tükettiği bu girdilere dayanmalıdır.
+
+3.3. Canlı web verisi
+
+Canlı akışta arama hizmeti sorguya karşılık sonuç URL'leri getirir. Karar hesabında kullanılan kanıt, bu URL'lerden okunup metne dönüştürülen sayfaların seçili parçalarıdır. Bir doğrulamada farklı dillerde kanıtlar bulunabilir. Yayın tarihi çıkarılabilirse saklanır, erişim tarihi UTC olarak kaydedilir.
+
+Kaynak metin, web sayfasının o anda okunabilen temsilidir. Arama sırası, erişim engelleri, sayfa değişiklikleri veya ağ koşulları daha sonraki çalıştırmada farklı kanıtlara yol açabilir. Bu yüzden bir deney raporuna zaman, URL ve kullanılan pasaj birlikte alınmalıdır.
+
+3.4. Snapshot verisi
+
+Snapshot, kullanıcının önceden belirlediği URL–metin kayıtlarıyla denetimli karşılaştırma yapmasını sağlar. Her kayıtta url ve text metni gerekir. İsteğe bağlı title, published_at, retrieved_at, source_id ve independence_id gibi alanlar korunabilir. Aynı URL'ye ait birden fazla metin, SnapshotReader tarafından birleştirilebilir.
+
+Snapshot araması da Qwen'in ürettiği sorguları kullanır. Bu sorgularla sözcük ortaklığı taşımayan bir kayıt, elde bulunmasına rağmen arama sonucuna girmeyebilir. Böylece snapshot uçtan uca denemesi, iddia çıkarımını, sorgu üretimini ve kanıt seçimini de kapsar. NLI'nin tek başına ölçülmesi için kontrollü kanıt–iddia çiftlerini doğrudan NLI sağlayıcısına vermek gerekir.
+
+3.5. Ara temsiller
+
+İddia kaydı c1 gibi bir kimlik, text ve source_spans taşır. Sayfa kaydı URL, başlık, metin, zaman ve kaynak kimliklerini taşır. Parça kaydı bunlara parça kimliği, sayfa metnindeki konumlar ve içerik özeti ekler. Sıralama sırasında retrieval_score, varsa embedding_score ve reranker_score eklenir. NLI aşamasında nli üçlüsü, gerekiyorsa original_nli ve numeric_check alanları eklenir.
+
+İddialar için sayfa parçaları ve kullanılan sorgular araştırma turu boyunca birikir. Bir verify çağrısı içindeki başarılı sayfa okumaları, yanıtın başka iddialarında da tekrar kullanılabilir. Bu bellek önbelleği URL anahtarlıdır. Kaynakların güvenilirlik puanını veya zamanla değişen bir olgunun geçerlilik dönemini ayrıca hesaplayan bir veri yapısı mevcut akışta bulunmaz.
+
+3.6. Kalıcı kayıt ve tekrar üretilebilirlik
+
+Model ağırlıkları varsayılan V2/.cache/models altında saklanır. Bir doğrulama sonucu --output ile seçilen dosyaya yazılır. Mevcut sonuç dosyasında yanıt metni ve seçilen kanıt parçaları açık biçimde yer alır. V2/results klasörü bu çalışma kopyasında Git tarafından dışlanır.
+
+Rapor, en son yapılan kanıt seçiminden saklanan parçaların metnini taşır. Son turun sorgu üretimi başarısız olursa önceki turun parçaları raporda kalabilir. O turun kararı ve hata gerekçesi ayrıca kaydedilir. Önceki turlar için sorgular ve sayaçlar tutulur. Ham HTML gövdelerini ve bütün ara pasaj listelerini kapsayan bir arşiv için ayrıca kayıt gerekir. Aynı deneyi daha sonra karşılaştırmak için kullanılan giriş, seçilmiş kanıtlar, model revision'ları, yapılandırma ve yazılım sürümleri deney kaydına birlikte alınabilir.
+
+Yerel planlayıcıda soru/yanıt planlama modeliyle yerel işlenir. Canlı arama sırasında üretilen sorgular seçilen arama hizmetine gider. Uzak planlayıcı seçilirse istemdeki soru, yanıt ve sonraki turların kısa kanıtları o sunucuya gönderilir. Snapshot kipinde kanıt URL'lerine istek yapılmaz. Yerel ağırlıkları ilk kez edinmek ayrıca ağ erişimi gerektirebilir.
+
+4. Atomik iddiaların çıkarılması ve sorguların planlanması
+
+Bir yanıt aynı cümlede doğru ve yanlış iki bilgi içerebilir. Sistem, kanıt aramadan önce Qwen'den her biri tek başına sınanabilen iddialar çıkarmasını ister. Soru, göndermeleri ve özneyi çözmeye yardımcı olur. İncelenen metin kullanıcının verdiği yanıttır. Örneğin “A laboratuvarı 2010'da açıldı ve Ankara'dadır.” cümlesinden kuruluş yılı ve konum hakkında iki iddia çıkarılabilir. İkisi de özgün cümleye bağlanabilir ve sonrasında ayrı kanıtlarla karşılaştırılabilir. Bu, modelin yönergesindeki biçim örneğidir.
+
+4.1. Model ve üretim ayarları
+
+Varsayılan planlayıcı Qwen/Qwen3.5-2B'dir. Qwen/Qwen3-1.7B ve Qwen/Qwen3.5-0.8B de seçilebilir. Seçilen model bir kez yüklenir. İddia çıkarımı ve sorgu yazımı, aynı model örneğine farklı yönergelerle yapılan ayrı çağrılardır. Yerel yüklemede Qwen3.5'in metin bileşeni kullanılır. Qwen3 için AutoModelForCausalLM kullanılır. Model değerlendirme kipinde, gradyan hesaplanmadan çalışır. Otomatik aygıt seçimi CUDA varsa GPU'yu, diğer durumda CPU'yu kullanır. Uygun CUDA aygıtında bfloat16, diğer durumlarda float32 seçilir.
+
+Yerel üretimde sohbet şablonunda düşünme kipi kapalıdır. Örnekleme kapatılır, üretim “{” ile başlatılır ve ilk eksiksiz JSON nesnesi okununca durur. Girdi bütçesi varsayılan 16.384 model belirteci, bir çağrıdaki yeni çıktı bütçesi 2.048 belirteçtir. Girdi sınırını aşan istem veya bütçe içinde bitmeyen JSON bir planlama hatası doğurur. Eksik bir iddia listesinin sessizce işlenmesi böylece önlenir.
+
+Planlayıcı, isteğe bağlı olarak OpenAI uyumlu bir sunucunun /chat/completions yoluyla çağrılabilir. İstemci aynı model kimliğini, sıfır sıcaklığı, JSON çıktı isteğini ve çıktı bütçesini gönderir. Gerekirse QWEN_API_KEY kullanılır. Bu durumda soru, yanıt ve sonraki turlarda seçilen kanıtın kısa bölümleri belirtilen sunucuya gider. Yerel girdi belirteci sayımı yalnızca Transformers yolunda uygulanır. Sunucudaki ağırlık sürümü istemciden doğrulanamadığı için raporda ilgili sürüm alanı null olur. NLI çıkarımı yerel kalır.
+
+4.2. Kaynak metne bağlama
+
+Yönerge, iddianın yanıtın dilinde kurulmasını, birden fazla olgunun ayrılmasını ve sayı, birim, tarih, olumsuzluk, belirsizlik ve koşulların korunmasını ister. Selam, başlık veya olgu içermeyen görüş “non_factual_quotes” alanında bildirilebilir. Doğrulayıcı, varsayılan olarak en çok 64 iddia ve ayrıca en çok 64 olgusal olmayan alıntı kabul eder.
+
+Her iddia çıktı sırasına göre c1, c2, … kimliğini alır. İddiaya özgün yanıttan 1–16 birebir alıntı bağlanır. İddia metninin kendisi yanıtta aynen yer alıyorsa aynı alıntıyı ayrıca yazmak gerekmez. Yeniden ifade edilen iddiada alıntı zorunludur. Tekrarlanan bir alıntının hangi geçişinin kullanılacağı “occurrence” alanıyla sıfırdan başlayarak gösterilebilir. Tekrarlanan alıntı yalnızca metin dizgesi biçiminde verilmişse belirsizlik hatası oluşur. Konumlar Python karakter indisleridir. [start, end) aralığında başlangıç dahildir, bitiş hariçtir ve answer[start:end] alıntının kendisini vermelidir.
+
+Planlayıcının kendiliğinden eklediği karar, olasılık veya kanıt alanları atılır. Geçersiz JSON ya da bulunamayan alıntı için model hata bilgisiyle yeniden çağrılabilir. Varsayılan iki deneme, ilk çağrıyı da içerir. Ayarlanabilir aralık 1–3'tür. Çıkarım başarısız kalırsa hata raporlanır, arama yapılmaz ve yanıt “unknown” kalır. Alıntının karakter düzeyinde doğrulanması, modelin sayı ve koşulları anlamca koruduğunu veya cümledeki her olguyu gerçekten ayırdığını kanıtlamaz. Aynı tam cümlenin birden çok iddiaya kaynak gösterilebilmesi, karakter kapsamını yorumlarken önemlidir.
+
+4.3. Arama sorgularının üretimi
+
+Qwen her iddia için, tur başına 1 veya 2 sorgu üretir. Her sorgu en çok 500 karakterdir. Yönerge özneyi, ilişkiyi, sayı ve birimleri, zaman koşullarını korumayı ve iddiayı çürütebilecek kaynakları da aramayı ister. İddianın dili tercih edilir, yararlıysa İngilizce bir sorgu eklenebilir. Sorguların gerçekten tarafsız veya sorguladıkları önermenin doğru olması, biçim doğrulamasının ölçtüğü bir özellik değildir.
+
+İlk turda modele soru ve iddia iletilir. Sonraki turlarda önceki sorgular ve son seçili kanıtlardan en fazla üçünün URL'si, NLI dağılımı ve metninin ilk 1.200 karakteri eklenir. Böylece yeni arama eksik kalan tarafı hedefleyebilir. Aynı turdaki tam metin tekrarları ve önceki turlarda kullanılmış sorgular, kenar boşlukları temizlendikten sonra ayıklanır. Karşılaştırma büyük/küçük harfe duyarlıdır. Sözcükleri değişmiş ama anlamca aynı bir sorgu bu kontrolden geçebilir. O tur için hiç yeni sorgu kalmazsa “query_generation_failure” kaydedilir ve kalan tur hakkı kullanılabilir. Planlayıcı hatasının yerine otomatik anahtar sözcük sorgusu üretilmez.
+
+5. Web araması, kaynak okuma ve kanıt seçimi
+
+5.1. Canlı arama ve sabit kaynak seçenekleri
+
+Her çalıştırmada bir arama sağlayıcısı seçilir. Canlı sağlayıcılardan gelen başlık ve özet, arama sonucunun alanlarıdır. Doğrulayıcı sonuçtaki URL'yi okuyucuya verir ve karar için o sayfadan çıkarılan metin parçalarını kullanır. Arama özetindeki bir cümle, okunamayan sayfanın yerine kanıt olarak geçirilmez.
+
+• DuckDuckGo Lite varsayılan canlı seçenektir. API anahtarı gerektirmeden HTML sonuç sayfasındaki bağlantıları okur, yönlendirme bağlantılarından hedef URL'yi çıkarır ve yinelenen URL'leri ayıklar. Sonuç sayfası için 1.000.000 bayt sınırı vardır. Bot kontrolü veya tanınamayan bir yanıt sağlayıcı hatası olarak kaydedilir.
+• Brave Search için BRAVE_SEARCH_API_KEY gerekir. Sorgu web arama API'sine gider, anahtar HTTP başlığında iletilir. İstek başına “count” en çok 20 olabilir. Standart doğrulama akışı sorgu başına beş sonuç ister.
+• SearXNG için JSON çıktısı sunan bir örneğin adresi --searxng-url ile verilir. Sağlayıcı /search yoluna sorgu gönderir ve yapılandırılan sonuç sınırına kadar geçerli URL'leri alır.
+• Snapshot kipinde kullanıcı, giriş JSON'una URL ve metin içeren “evidence” kayıtları ekler. Arama yalnızca bu kayıtların başlık ve metinlerindeki sözcükler üzerinden yapılır. Eşleşme yoksa sonuç boş olur. Eşit skorda önceki giriş kaydı öne gelir ve aynı URL en fazla bir kez döner. Okuyucu, aynı URL'ye ait ilave bir metni birikmiş metinde bulunmuyorsa sonuna ekler. Başlık ve diğer üstveri için ilk kayıt esas alınır. Bu kip kanıt URL'lerine bağlanmaz. İlk çalıştırmada yerel modellerin yüklenmesi için ayrıca internet erişimi gerekebilir.
+
+Sağlayıcı seçimi çalışma boyunca sabittir. Örneğin DuckDuckGo bot kontrolü uyguladığında sistem otomatik olarak Brave'e geçmez. Bir sorgudaki arama veya sayfa okuma hatası kayda alınır. Aynı iddia başka bir sorgudan ya da sayfadan gelen kanıtla yine de değerlendirilebilir.
+
+5.2. Sayfa okuma ve izlenebilirlik
+
+WebReader, HTTP(S) üzerinden alınan HTML, XHTML ve düz metni işler. Varsayılan HTTP zaman aşımı 15 saniye, sayfa gövdesi sınırı 2.000.000 bayttır. Bu süre, tüm doğrulamanın uçtan uca süre sınırı değildir. DNS çözümleme beklemesi ayrıca 5 saniye, eşzamanlı DNS işi sayısı 4 ile sınırlandırılır. Kanıt URL'sinin ve yönlendirme hedefinin genel ağa ait adresleri göstermesi gerekir. Okuyucu doğrulanmış bağlantı adresini kullanır. Sıkıştırılmış HTTP gövdeleri kabul edilmez.
+
+Yerleşik HTML ayrıştırıcı gövde metnini ve başlığı çıkarır, betik ve biçem gibi alanları atlar. Kurulu olduğunda trafilatura ana metni, başlığı ve bulabildiği yayın tarihini çıkarır. Okuyucu PDF'yi işlemez, JavaScript çalıştırmaz. JavaScript gerektiren veya doğrudan okunamayan bir sayfanın arama sonuçlarında görünmesi, içeriğinin değerlendirildiği anlamına gelmez. Sayfadaki talimat görünümlü metin de kanıt verisi olarak işlenir.
+
+Canlı kayıtta son URL'nin # sonrasındaki parçası kaldırılır. Başlık, çıkarılan metin, bulunabildiyse yayın tarihi (published_at), UTC erişim zamanı (retrieved_at), kaynak kimliği (source_id, son URL) ve kaynak grubu (independence_id, sunucu adı) oluşturulur. Erişim zamanı belgenin yayın tarihinden farklıdır. Snapshot kipinde kaynak kimlikleri sağlanabilir, eksik tarihler null kalır. Kaynak grubu, tarih ve site itibarı karar kuralında ağırlık olarak kullanılmaz. İki ayrı alan adının aynı haberi aktarması mümkündür.
+
+5.3. Kanıt havuzu ve seçim bütçesi
+
+Her iddia için en fazla üç araştırma turu vardır. Varsayılanlarla tur başına en çok iki sorgu ve sorgu başına beş sonuç, üç turda en çok 30 sonuç konumu demektir. Okuyucunun bütçesi daha dardır. İddia başına bütün turlarda toplam en çok 10 farklı sonuç URL'si denenir. Okunamayan adres de bütçeden düşer. Başarılı okumalar aynı yanıtın diğer iddialarında URL üzerinden yeniden kullanılabilir. Her iddianın parça havuzu ve araştırma geçmişi ise kendisine aittir. Karar koşulu erken sağlanırsa sonraki turlar çalışmaz.
+
+Sayfa, boşlukla ayrılan en fazla 200 sözcüklük parçalara bölünür. Ardışık parçalar 40 sözcük örtüşür, pencere 160 sözcük ilerler. Son parça daha kısa olabilir. Her parça çıkarılmış sayfa metnine göre başlangıç ve bitiş karakter indisleri taşır. Bunlar ham HTML'nin bayt konumları değildir. Parçanın kimliği URL, konumlar ve metinden üretilen SHA-256 özetinin ilk 20 onaltılık karakteridir. Salt metin için ayrıca tam SHA-256 özeti tutulur.
+
+Her turda o ana kadar biriken parçalar iddiaya göre yeniden sıralanır. Varsayılan yöntem benzersiz sözcük örtüşmesini kullanır. --dense seçilirse bunun yerini BAAI/bge-m3 vektör benzerliği alır. İlk aşamada en fazla 20 aday kalır. Bağımsız bir seçenek olan --rerank, adayları BAAI/bge-reranker-v2-m3 ile ikinci kez sıralar. En fazla beş parça seçilir. Ardından birebir aynı metin özetine sahip kopyalar ayıklanır. Bu yüzden NLI'ye giden farklı parça sayısı beşten az olabilir. Tekrarların ayıklanması, aynı haberin yeniden yazılmış sürümlerini tespit etmez. İlgililik puanlarının ve karar için kullanılan NLI puanlarının matematiksel tanımları 6. bölümdedir.
+
+İlgili uygulama dosyaları
+V2/web_verifier/planner.py — üretim, alıntı eşleme ve sorgu doğrulaması
+V2/web_verifier/json_output.py — tamamlanmış JSON nesnesinde durdurma
+V2/web_verifier/providers.py — arama, okuma ve model sağlayıcıları
+V2/web_verifier/pipeline.py — bütçeler, parça oluşturma, seçim ve tur döngüsü
+V2/web_verifier/__main__.py — komut satırı varsayılanları ve sağlayıcı seçimi
+
+6. KANIT SIRALAMA, PUANLAMA VE KARAR MATEMATİĞİ
+
+6.1. Bir pasajın seçilme puanı
+
+c bir atomik iddiayı, e bir sayfa parçasını (pasajı), T(x) metindeki farklı terimlerin kümesini göstersin. Varsayılan sözcüksel yöntemde metne Unicode casefold uygulanır, Türkçe büyük İ harfinden kalabilen birleştirici nokta temizlenir ve alt çizgi hariç alfasayısal terimler çıkarılır. Terim tekrarları küme içinde bir kez sayılır.
+
+    r_lex(c,e) = |T(c) ∩ T(e)| / max(1, |T(c)|)
+
+Örneğin “Mars iki uydu” ile “Mars uydu” için puan 2/3’tür. Bu puan, iddiadaki farklı terimlerin hangi oranının pasajda geçtiğini gösterir. Kök bulma, eş anlam çözümleme veya olumsuzluğu ayrıca tartma işlemi yoktur. Sıralama puana göre azalan, eşitlikte parça kimliğine göre artan sıradadır. Sıfır puanlı bir pasaj, aday sayısı azsa listeye girebilir.
+
+Yerel kanıt dosyasında ilk URL seçimi için ayrı bir hesap yapılır. q arama sorgusu, d başlık ile kayıt metninin birleşimi olmak üzere r_dosya(q,d) = |T(q) ∩ T(d)| / √max(1, |T(d)|) kullanılır. En az bir terim ortak olmalıdır. Eşitlikte dosyada önce gelen kayıt önceliklidir. Aynı URL sonuç listesine bir kez girer. Canlı sağlayıcılarda URL sıralaması ilgili arama hizmetinden gelir.
+
+İsteğe bağlı yoğun aramada BGE-M3, iddiayı ve her pasajı birer birim uzunluklu vektöre dönüştürür. u iddia, v pasaj vektörü olduğunda r_dense = clip((u·v + 1)/2, 0, 1) kullanılır. Birim vektörlerde skaler çarpım kosinüs benzerliğidir. İsteğe bağlı yeniden sıralayıcı, [iddia, pasaj] çiftini birlikte işleyip tek bir z ilgililik değeri üretir. Saklanan puan σ(z) = 1/(1 + exp(−z)) olur. Standart ayarlarda en fazla 20 adaydan en fazla 5 pasaj seçilir. Yeniden sıralayıcı 8 çiftlik gruplarla ve en fazla 1.024 model belirteciyle çalışır. İlk puan embedding_score alanına kopyalanabilir. Yeniden sıralayıcı sözcüksel seçim üzerine çalıştırıldığında bu alan ilk sözcüksel puanı taşır. retrieval_score güncel sıralama puanıdır. İçeriği birebir aynı pasajlar son seçimden sonra SHA-256 özetiyle elenir. Bu nedenle beş aday seçildiğinde NLI’ye beşten az pasaj ulaşabilir.
+
+6.2. Pasajın iddiayla ilişkisi
+
+NLI (doğal dil çıkarımı) girdisinde öncül sayfa pasajı, hipotez atomik iddiadır. Hazır sınıflandırıcı çift için üç ham sınıf puanı (logit) üretir. Varsayılan birleşik giriş sınırı 512 model belirtecidir. Uzun çiftlerde yalnızca kanıt tarafı kırpılır (only_first). İddianın kendisi bütçeye sığmıyorsa işlem hata verebilir. Ham puanlar z_k ise
+
+    p_k = exp(z_k) / Σ_j exp(z_j),    k ∈ {S, C, U}.
+
+S destek (support), C çelişki (contradiction), U belirsizlik (unknown) anlamındadır. Sınıf indeksleri modelin etiket haritasından çözülür. İşlem hattı, sağlayıcıdan gelen üç değerin her birinin sonlu ve [0,1] içinde, toplamlarının pozitif olduğunu denetler. Ardından her değeri bu toplama böler. Astronomik süre kuralı açıksa ve eşleşen bir çelişki bulursa ilgili pasajın üçlüsünü birleştirmeden önce değiştirir (Bölüm 7). İlgililik puanı pasaj seçimini etkiler. Son kararda NLI puanıyla çarpılmaz. Rapordaki probabilities alanının yorumu, seçilen metin ile iddia arasındaki model ilişkisidir. Örneğin 0,90 destek, dünya hakkındaki iddiaların %90’ının doğru çıktığını gösterecek bir kalibrasyon ölçümü sunmaz.
+
+6.3. Bir araştırma turunda kanıtları birleştirme
+
+E o turda seçilip tekilleştirilen pasajları, τ karar eşiğini göstersin. Varsayılan τ = 0,70 olup 0,50 < τ ≤ 1 koşulu aranır. u₀ = (0, 0, 1) belirsizlik kararında kullanılan sabit üçlüdür. İşlem sırası şöyledir.
+
+    1) E boşsa P = u₀, gerekçe no_evidence.
+    2) Aksi durumda S_max = max_e p_e,S ve C_max = max_e p_e,C hesaplanır.
+       Her ikisi de ≥ τ ise P = u₀, gerekçe conflicting_evidence.
+    3) Diğer durumlarda e* = argmax_e max(p_e,S, p_e,C) seçilir.
+       P = (p_e*,S, p_e*,C, p_e*,U), gerekçe evidence_available.
+       Eşit ağırlıktaki adaylardan sıralamada ilk gelen seçilir.
+
+Bu yöntemde her pasajın ayrı oyu veya ortalama ağırlığı yoktur. Tek güçlü pasaj karar için yeterli olabilir. Kaynak alan adı, yayın tarihi ve kaynak sayısı birleştirme formülüne girmez. Aynı bilginin farklı sözcüklerle kopyalanması, birebir içerik özeti denetimini geçebilir.
+
+Sıralama işlemi hata verirse ya da seçilen pasajlardan birinin NLI değerlendirmesinde hata oluşursa tur sonucu u₀ olur ve ilgili hata kaydedilir. Tekil arama veya sayfa okuma hatası kalan kanıtların kullanılmasını engellemez. Sorgu üretimi başarısız olursa o turun sonucu u₀ ve gerekçesi query_generation_failure olur. Sistem, yalnızca evidence_available durumunda max(P_S, P_C) ≥ τ koşuluyla erken durur. Çatışma, kanıtsızlık, düşük puan ve güçlü nötr sınıf durumlarında tur bütçesi elverdiğince araştırmaya devam eder. Birikmiş pasajlar yeni turda yeniden sıralanır. Çıktıya son işlenen turun kararı yazılır.
+
+6.4. İddia, yanıt ve metin aralığı kararları
+
+Geçerli birleştirme sonucunda k* = argmax_k P_k alınır. Gerekçe evidence_available ve P_k* ≥ τ ise iddiaya k* verilir. Diğer durumlarda etiket unknown olur. Geçerli kanıt bulunmuş ancak en yüksek puan eşiğin altında kalmışsa label_reason = below_decision_threshold yazılır. Böyle bir durumda P üçlüsü korunur. Örneğin P = (0,61, 0,24, 0,15) için çıktı etiketi unknown, kayıtlı en büyük puan 0,61’dir. İki pasajın üçlüleri (0,80, 0,10, 0,10) ve (0,08, 0,83, 0,09) ise her iki yönde eşik geçildiği için birleştirme sonucu (0, 0, 1) olur. Bunlar karar kuralını açıklayan sayısal örneklerdir.
+
+Yanıtın kapsamasını ölçmek için çıkarılan iddiaların ve olgusal olmayan ifadelerin özgün yanıttaki [başlangıç, bitiş) karakter aralıklarının birleşimi alınır. Dışarıda kalan herhangi bir harf veya rakam uncovered_answer_text alanını doğru yapar. Boşluk veya noktalama işaretinin tek başına dışarıda kalması bu alanı etkilemez. Yanıt düzeyinde öncelik sırası şöyledir.
+
+    En az bir iddia contradiction                           → contradiction
+    Aksi halde en az bir unknown iddia, sıfır iddia
+    veya dışarıda kalmış bir harf/rakam                    → unknown
+    Geri kalan durumda                                      → support
+
+Özgün yanıttaki boşlukla ayrılmış her kesintisiz parça ayrıca işaretlenir. Parçaya değen en az bir çelişkili iddia varsa etiket contradiction olur. Parçaya en az bir iddia değiyor ve değenlerin tümü destekleniyorsa support verilir. Geri kalan parçalar unknown olur. Örneğin “Merhaba!” olgusal olmayan bir giriş olarak kapsanabilir ve sözcük etiketi unknown kalabilir. Diğer iddialar destekliyse tam yanıt yine support alabilir. span_scores bu karakter aralıklarını ve etiketleri taşır. Bir sözcüğün kendisi için bağımsız olarak hesaplanmış bir yanlışlık olasılığı sunmaz.
+
+Kod dayanağı — V2/web_verifier/pipeline.py içindeki LexicalRetriever, normalize_probabilities, combine_evidence ve WebVerifier.verify. Dosya araması ile model hesapları V2/web_verifier/providers.py içindeki SnapshotSearch, BGERetriever, BGEReranker ve TransformersNLI sınıflarındadır.
+
+7. ASTRONOMİK SÜRE VE BİRİM DENETİMİ
+
+7.1. Kuralın kapsamı ve hesabı
+
+astronomical-time-v1, sözel olarak birbirine benzeyen süre ifadelerindeki açık sayısal çelişkiyi yakalamak için tanımlanmış bir kuraldır. Bir iddiada ve bir kanıt pasajında, aynı gökcisminin aynı özelliğini anlatan ölçümleri arar. Tanınan iki özellik yörünge dönemi ve kendi ekseni etrafındaki dönüş dönemidir. Sözlük Merkür, Venüs, Dünya, Mars, Jüpiter, Satürn, Uranüs, Neptün, Ay, Güneş ve Plüton için İngilizce/Türkçe ad biçimleri içerir. Yörünge ifadelerinde Güneş, çevresinde dolanılan referans cismi sayılarak aday öznelerden çıkarılır. Metin eşleşmesi sözlük ve düzenli ifade kalıplarının kapsamıyla sınırlıdır.
+
+İddia tek cümle olmalı ve tanınan bir cisim, bir özellik ve en az bir tanınabilir süre vermelidir. Rakamla yazılmış 0 < x < 10¹² büyüklükleri alınır. Ondalık ve binlik işaretleri birimin Türkçe veya İngilizce yazımına göre yorumlanır. Yıl, ay, gün ve saat için gün cinsinden d = x·b elde edilir.
+
+    b(yıl)  = 365,25       b(ay)   = 365,25/12 = 30,4375
+    b(gün)  = 1            b(saat) = 1/24
+
+Bu dönüşümde yıl ve ay sabit süre kabul edilir. Eşdeğerlik testi yakın(a,b) = [|a−b| / max(a,b) ≤ 0,03] biçimindedir. Aynı ifadede geçen birden fazla tanınmış miktarın her biri ilk miktara yakın olmalıdır. Tanınan olumsuzluk, aralık, sınır veya olasılık kalıpları o ölçümün kullanılmasını engeller. Kanıtın her cümlesi ayrı incelenir. Özne ve özellik tek tek yeniden belirtilmişse, virgülden sonra “and” veya “ve” ile bağlanan bir dönüş ve bir yörünge tümcesi de ayrı işlenebilir.
+
+İddiayla aynı cisim ve özelliği taşıyan kullanılabilir kanıt ölçümü yoksa kural işlem yapmaz. Ölçümlerden biri iddiaya yakınsa veya aday kanıt ölçümleri kendi ilk değerleriyle %3 toleransında uyuşmuyorsa yine işlem yapmaz. Kalan durumda a iddianın, b ilk eşleşen kanıtın gün değeridir.
+
+    R = max(a,b) / min(a,b)
+    R ≥ 1,25 ise ilgili pasajın NLI üçlüsü (0, 1, 0) olur.
+
+Orijinal model üçlüsü original_nli alanında korunur. numeric_check içinde cisim, özellik, miktarlar, karakter konumları, kanıt aralığı, oran, toleranslar ve kural sürümü tutulur. Konumlar, kuralın aldığı iddia metni ve kanıt pasajına göredir. Sayıların uyuşması destek etiketini zorlamaz. Oranın eşik altında kalması, metindeki sayının geçerli olduğunu kanıtlamaz. Kural yalnızca tanıdığı açık çelişkilere müdahale eder, diğer olguları NLI aşamasına bırakır.
+
+7.2. İşlem iziyle doğrulanmış örnek
+
+Projenin testindeki sabit NLI sağlayıcısıyla yürütülen örnek aşağıdadır. Buradaki sayılar kuralın ara işlemlerini gösterir.
+
+    İddia metni        Jupiter has an orbital period of 12 days.
+    Kanıt pasajı       Jupiter has an orbital period of 12 years.
+    İlk NLI            S = 0,98       C = 0,01       U = 0,01
+    İddia              12 × 1 = 12 gün
+    Kanıt              12 × 365,25 = 4.383 gün
+    Oran               4.383 / 12 = 365,25
+    Son pasaj üçlüsü   S = 0          C = 1          U = 0
+    Son yanıt etiketi  contradiction
+
+İki metinde de cisim Jüpiter, özellik yörünge dönemidir. Tek pasaj olduğundan ikinci bir güçlü destek bu örnekte çatışma üretmez. Aynı birim testinde sayısal denetim kapatıldığında ilk model üçlüsü korunur ve karar support olur. Bu karşılaştırmada 0,98 değeri test kodunda atanmıştır. Hazır NLI modelinin gerçek örnekler üzerindeki başarımı ayrıca ölçülür.
+
+Kod ve test dayanağı — V2/web_verifier/numeric_checks.py, V2/tests/test_numeric_checks.py ve V2/tests/test_pipeline.py içindeki test_numeric_guard_preserves_original_nli_and_can_be_disabled.
+
+8. GİRDİ SÖZLEŞMESİ, ÇIKTI ALANLARI VE HATA KAYITLARI
+
+8.1. Giriş biçimleri
+
+Komut satırında --question ve --answer kullanılabilir. Alternatif olarak --input ile tek JSON nesnesi içeren bir dosya verilir. --input ve --answer aynı anda kabul edilmez. Dosyada question atlanırsa boş dizge kullanılır, answer zorunludur. Dosya yoluyla verilen soru esas alınır.
+
+Temel JSON örneği aşağıdadır.
+
+    {
+      "question": "Jüpiter'in yörünge süresi nedir?",
+      "answer": "Jüpiter Güneş etrafındaki bir turunu yaklaşık 12 Dünya yılında tamamlar."
+    }
+
+Kontrollü kaynak karşılaştırması için aşağıdaki biçim --search snapshot ile kullanılır. example.org adresi bu örnekte kanıt kaydının kimliğidir.
+
+    {
+      "question": "Jüpiter'in yörünge süresi nedir?",
+      "answer": "Jüpiter Güneş etrafındaki bir turunu 12 Dünya gününde tamamlar.",
+      "evidence": [
+        {
+          "url": "https://example.org/controlled-jupiter",
+          "text": "Jüpiter Güneş etrafındaki bir turunu yaklaşık 12 Dünya yılında tamamlar."
+        }
+      ]
+    }
+
+evidence bir liste olmalıdır. Her kayıtta boş olmayan bir url dizgesi ve text dizgesi aranır. Snapshot kipinde --input ve evidence alanı zorunludur. Boş evidence listesi biçimsel olarak geçerli olabilir ve kanıt bulunamamasına yol açabilir. Verilen kayıtlar, sorgu eşleşmesi ve kanıt seçimi aşamalarından geçer.
+
+8.2. Raporun üst düzey alanları
+
+format alanı web-verifier-v2 değerini taşır. question ve answer özgün girdileri, answer_verdict nihai yanıt kararını taşır. claims, iddia sonuçlarını sıralar. claim_counts, üretilen iddia etiketlerinin sayısını tutar. Sayısı sıfır olan bir etiket bu sözlükte yer almayabilir.
+
+non_factual_spans, Qwen'in olgu içermeyen metin olarak işaretlediği alıntıların konumlarını taşır. uncovered_answer_text, iddialar ve bu alıntıların dışında kalmış harf/rakam bulunup bulunmadığını gösteren bir booleandır. span_scores, özgün yanıtın boşlukla ayrılan metin parçalarına yansıtılmış karar listesidir. Her kayıtta start, end, text ve label vardır.
+
+errors üst düzeyde iddia çıkarımında oluşan hataları taşır. İddialar araştırılırken oluşan hatalar ilgili iddianın errors listesine yazılır. Bu iki düzey birlikte incelenmelidir.
+
+Yöntemi tanımlayan alanlar kodda aşağıdaki değerlerle tutulur.
+
+    span_score_kind   = claim_projection_not_trained_token_classifier
+    claim_extractor   = qwen_atomic_claims
+    query_generator   = qwen_evidence_aware_queries
+    risk_combiner     = nli_threshold_baseline
+    probability_kind = uncalibrated_nli_scores
+
+retriever alanında LexicalRetriever veya BGERetriever gibi sınıf adı bulunur. config alanı PipelineConfig değerlerini kaydeder. CLI ayrıca search ve models alanlarını ekler. models içinde planner, planner_revision, planner_backend, nli ve nli_revision bulunur. Doğrudan WebVerifier.verify çağrısı temel raporu döndürür. Bu kullanımda model üstverisini çağıran kod eklemelidir. Verify.ipynb model kimliklerini ve revision'ları ekler, planner_backend alanını ayrıca yazmaz.
+
+8.3. Bir iddianın alanları
+
+Her iddia id, text ve source_spans ile özgün yanıta bağlanır. label son etikettir. probabilities üç sınıfın kayıtlı dağılımını taşır. reason son turun kanıt birleştirme durumunu, label_reason etiketin son seçim gerekçesini tutar. Eşik altında kalındığında reason=evidence_available ve label_reason=below_decision_threshold birlikte görülebilir.
+
+evidence en son seçimden saklanan parçaları taşır. Son turun sorgu üretimi başarısızsa önceki turun parçaları burada kalabilir. Bir parçada url, title, text, id, page_start, page_end, content_sha256, zaman/kaynak üstverisi, retrieval_score ve nli bulunabilir. --rerank kullanıldığında ek sıralama alanları da bulunur. Sayısal müdahalede original_nli ve numeric_check korunur.
+
+research tur kayıtlarını taşır. Olağan bir turda round, queries, pages_attempted, candidate_chunks, selected_evidence ve reason bulunur. pages_attempted, iddianın o ana kadar denediği farklı URL sayısıdır. candidate_chunks o ana kadar havuzda biriken parça sayısıdır. Bu alan, sıralama sonrasında tutulan 20 adayın sayısını göstermeyebilir. Sorgu üretimi başarısız olan turda kayıt daha kısadır ve queries boş liste olur.
+
+errors kayıtları aşamayı, hata türünü ve en çok 1.000 karakterlik mesajı taşır. reader hatasında URL, nli hatasında evidence_id gibi ek bilgiler olabilir. Ağ sağlayıcılarının hata mesajları, API anahtarını veya HTTP yanıt gövdesini hata metnine koymayacak biçimde oluşturulur.
+
+8.4. Hata davranışı
+
+İddia çıkarımı başarısız olursa iddialar ve non_factual aralıkları boşaltılır. Yanıt unknown olur ve çıkarım hatası üst düzeyde görünür. Başarısız sorgu üretimi yalnız ilgili tur için belirsizlik doğurur. Kalan tur hakkı kullanılabilir.
+
+Arama ve tekil sayfa okuma hataları kayda alınır. Diğer sorgulardan veya önceden okunmuş sayfalardan kalan parçalarla değerlendirme sürebilir. Bu nedenle bir raporda support ile reader hatası bir arada bulunabilir. Kaynak eksilmesinin etkisi errors listesi ve kanıtlar üzerinden yorumlanır.
+
+Sıralama veya seçilen pasajlardan birinin NLI hesabındaki hata o turun kararını unknown üçlüsüne götürür. İlgili hatadan sonra başka tur varsa yeni deneme yapılabilir. Son turun etiket mantığı geçerlidir. Araştırmanın önceki bütün turlarındaki skorların ortalaması hesaplanmaz.
+
+Model yükleme, bağımlılık, başlangıç ayarları veya çıktı dosyasına yazma aşamasında hata oluşursa CLI hata mesajıyla sıfırdan farklı süreç kodu döndürebilir. Böyle bir durumda kullanılabilir bir yeni raporun oluştuğu ayrıca kontrol edilmelidir. Olağan tamamlanan süreç, karar unknown olsa bile raporu yazabilir.
+
+8.5. Rapor yorumlarken dikkat edilen ayrımlar
+
+İddianın probabilities alanı ile etiketi birlikte okunur. Eşik yüzünden etiket unknown olduğunda kayıtlı dağılımın en büyük değeri support olabilir. Kanıt çatışması, kanıtsızlık veya yürütme hatasında (0,0,1) dağılımı karar kuralı tarafından atanmış olabilir.
+
+Yanıt düzeyinde üç sınıflı tek bir olasılık dağılımı üretilmez. answer_verdict, iddia etiketleri ve kapsam kurallarıyla elde edilir. non_factual alanına alınmış bir metin, yanıt kapsamına katılırken sözcük projeksiyonunda unknown kalabilir. Aynı özgün cümlenin tamamı birkaç iddiaya kaynak gösterildiğinde, o cümledeki sözcükler bu iddiaların bütün kararlarından etkilenir.
+
+9. KURULUM, KULLANIM, PARAMETRELER VE İŞLEM MALİYETİ
+
+9.1. Yazılım gereksinimleri
+
+Proje açıklaması Python 3.11 ve üzerini öngörür. V2/requirements.txt aşağıdaki paket aralıklarını içerir.
+
+    torch >= 2.6, < 3
+    transformers >= 5.24.1, < 6
+    sentencepiece >= 0.2, < 1
+    safetensors >= 0.4, < 1
+    trafilatura >= 2, < 3
+
+Yoğun arama veya yeniden sıralama için V2/requirements-search.txt ayrıca sentence-transformers >= 5, < 6 ekler. Geliştirme/test gereksinimi V2/requirements-dev.txt içinde pytest >= 8, < 10 olarak tanımlanır. Bunlar paketlerin depo tarafından kabul edilen sürüm aralıklarıdır. 10. bölümde test edilen somut sürümler verilir.
+
+9.2. Komut satırından çalıştırma
+
+Aşağıdaki komutlar proje kökünde, kullanılacak Python ortamı etkin durumdayken yürütülebilir.
+
+    python -m pip install -r V2/requirements.txt
+    python V2/verify.py models
+    python V2/verify.py verify --planner-model qwen3.5-2b --question "Jüpiter'in yörünge süresi nedir?" --answer "Jüpiter Güneş etrafındaki bir turunu yaklaşık 12 Dünya yılında tamamlar." --output V2/results/verification.json
+
+models komutu üç model seçeneğini listeler. Ağırlık indirme veya model yükleme başlatmaz. İlk doğrulama çağrısında seçilmiş Qwen ve NLI için ağırlık indirme gerekebilir. V2 klasörü içinden python -m web_verifier verify komutu da kullanılabilir.
+
+JSON dosyasından ve snapshot ile kullanım aşağıdaki gibidir. input_snapshot.json dosyası 8. bölümdeki evidence alanını içermelidir.
+
+    python V2/verify.py verify --input input_snapshot.json --search snapshot --planner-model qwen3.5-0.8b --output V2/results/snapshot.json
+
+İsteğe bağlı modellerin bağımlılıkları ve ana çağrısı aşağıdadır.
+
+    python -m pip install -r V2/requirements-search.txt
+    python V2/verify.py verify --input input.json --dense --rerank --output V2/results/dense_rerank.json
+
+Uzak planlayıcı kullanımı örneği aşağıdadır.
+
+    python V2/verify.py verify --planner-model qwen3.5-0.8b --planner-endpoint http://localhost:8000/v1 --input input.json --output V2/results/endpoint.json
+
+Endpoint, seçilen resmî model adını sunmalı ve JSON isteğiyle enable_thinking=False ayarını desteklemelidir. İstemci /chat/completions yoluna POST yapar. İstek zaman aşımı varsayılan 120 saniye, yanıt boyutu sınırı 1.000.000 bayttır. HTTP yönlendirmesi reddedilir. Uzak sunucunun yüklediği ağırlık sürümünü sunucu yönetir. --planner-revision, --planner-endpoint ile birlikte kabul edilmez.
+
+9.3. Komut satırı ayarları
+
+Giriş ve çıkış ayarları
+
+    --question               Varsayılan boş soru metni
+    --answer                 Doğrudan verilecek boş olmayan yanıt
+    --input                  Tek JSON nesnesi içeren dosya
+    --output                 Sonuç dosyası, verify komutunda zorunlu
+
+Planlayıcı ayarları
+
+    --planner-model          Varsayılan qwen3.5-2b, üç tanımlı seçenek
+    --planner-endpoint       İsteğe bağlı HTTP(S) taban adresi
+    --planner-revision       Yerel modelin isteğe bağlı ağırlık sürümü
+    --max-input-tokens       16384, yerel planlayıcı istem bütçesi
+    --max-new-tokens         2048, tek model çağrısının çıktı bütçesi
+    --planner-attempts       2, izin verilen değerler 1, 2, 3
+    --max-claims             64, pozitif tam sayı
+
+Kanıt, NLI ve aygıt ayarları
+
+    --search                 duckduckgo, brave, searxng veya snapshot
+    --searxng-url            SearXNG seçildiğinde gerekli adres
+    --nli-model              MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli
+    --nli-revision           NLI ağırlıkları için isteğe bağlı sürüm
+    --device                 auto, cpu veya cuda, varsayılan auto
+    --nli-device             auto, cpu veya cuda, varsayılan cpu
+    --model-cache-dir        Varsayılan V2/.cache/models
+    --dense                  BGE-M3 ile ilk sıralamayı etkinleştirir
+    --rerank                 BGE yeniden sıralayıcıyı etkinleştirir
+    --max-rounds             3, izin verilen üst sınır 3
+    --threshold              0.70, 0.50 < eşik <= 1 koşulu
+    --no-numeric-checks      Astronomik süre kuralını kapatır
+
+BRAVE_SEARCH_API_KEY, Brave anahtarı için kullanılır. QWEN_API_KEY, uzak planlayıcının isteğe bağlı kimlik doğrulaması içindir. --nli-model başka uyumlu bir üç sınıflı model veya yerel klasör olabilir. Sınıf haritası açık ve üç etiketin tamamını kapsar durumda olmalıdır. Python API'si belirsiz model etiketleri için açık label_map almaya uygundur. CLI bu haritayı ayrı bir bayrakla almaz.
+
+Sorgu başına beş sonuç, iddia başına 10 sayfa, 20 aday, beş kanıt ve 200/40 sözcük parça ayarları PipelineConfig içindedir. Bunların her biri CLI bayrağı olarak sunulmaz. Python API'sinden yapılandırma nesnesiyle değiştirilebilirler. Araştırma turunun üçü aşması yapılandırma denetiminde reddedilir.
+
+9.4. Jupyter kullanımı
+
+V2/Verify.ipynb önce V2 klasörünü bulur, ayar değişkenlerini tanımlar ve bağımlılıkları yükler. Sonraki hücrede modeller kurulur, doğrulama hücresinde soru ve yanıt işlenir. QWEN_MODEL, DEVICE, NLI_DEVICE, PLANNER_ENDPOINT, SEARCH, SEARXNG_URL, QUESTION, ANSWER, MAX_ROUNDS, THRESHOLD ve OUTPUT_PATH düzenlenebilir.
+
+Aynı modelle yeni bir yanıt denenecekse soru/yanıt değişkenleri güncellenip doğrulama hücresi tekrar çalıştırılabilir. Model nesneleri oturum belleğinde kalır. build_notebooks.py, V2 defteriyle birlikte V1 defterini de üreten yardımcı dosyadır. Var olan V2 defterini kullanmak için bu üreticiyi çalıştırmak gerekmez.
+
+9.5. Maliyet ve üst sınırlar
+
+n iddia sayısı, R araştırma turu üst sınırı, Q tur başına sorgu sayısı, E seçili kanıt üst sınırı ve A planlayıcı deneme sayısı olsun. R en fazla 3, Q en fazla 2'dir. En fazla planlayıcı üretim çağrısı A(1+nR), arama çağrısı nRQ, NLI çift değerlendirmesi nRE olur. Planlayıcı denemelerinin çoğu ilk çağrıda geçerse gerçek sayı düşer. Kanıt kopyalarının ayıklanması ve erken durma da işi azaltır.
+
+Varsayılan iddia üst sınırına ulaşıldığında n=64, R=3, A=2, Q=2 ve E=5 için teorik üst sayılar 386 planlayıcı çağrısı, 384 arama çağrısı ve 960 NLI çiftidir. İddia başına 10 URL sınırı, en fazla 640 URL denemesi verir. Aynı yanıtın ortak sayfaları bellekten kullanılabildiği için URL denemesi ile gerçek HTTP bağlantı sayısı farklılaşabilir. Yönlendirme ve DNS işlemleri de ağ isteğinin ayrıntılarını etkiler.
+
+L sözcüklük boş olmayan bir sayfada parça sayısı, varsayılan pencereyle L <= 200 için 1, daha uzunsa 1 + ceil((L-200)/160) olur. Her turda havuzdaki bütün parçalar yeniden sıralanır. Sözcüksel yöntemde terim çıkarma metin uzunluğuna, sıralama ise M parça için yaklaşık O(M log M) karşılaştırmaya bağlıdır. BGE-M3 kullanıldığında iddia ve havuzdaki pasajların vektörleri rank çağrısında yeniden hesaplanır.
+
+Mevcut akışta iddialar, sorgular, sayfa okumaları ve NLI çiftleri işlem hattında sırayla yürütülür. DNS beklemesini sınırlayan yardımcı iş parçacıkları ayrıdır. Toplam süreyi model üretimi, sayfa gecikmeleri, metin uzunluğu, seçilen cihaz ve ilk ağırlık indirmeleri etkiler. Tek bir HTTP zaman aşımı veya üç tur sınırı, bütün doğrulamaya sabit bir saniye sınırı koymaz.
+
+9.6. Tekrar üretim için kaydedilecek bilgiler
+
+Bir deney kaydı giriş soru/yanıtını, model kimliklerini ve açık revision'ları, paket sürümlerini, donanımı, aygıt/dtype seçimini, bütün eşik ve bütçeleri, arama sağlayıcısını, sorgu/erişim zamanlarını ve seçilmiş kanıtları birlikte içerebilir. --planner-revision ve --nli-revision yerel ağırlıkları sabitlemeye yardımcı olur.
+
+Mevcut CLI raporu cihaz, paket sürümleri, dtype, planlayıcı üretim bütçeleri ve isteğe bağlı BGE modellerinin revision'larının tamamını otomatik yazmaz. Bu bilgiler deney günlüğünde tamamlanmalıdır. --dense ve --rerank modellerinin kimlikleri kodda varsayılan olarak tanımlıdır. Sunucu kipindeki model revision'ı için sunucunun kendi kayıtları gerekir.
+
+10. Doğrulama ve mevcut bulgular
+--------------------------------
+
+10.1. Yazılım testleri | 14 Aralık 2026
+
+Bu belge hazırlanırken V2'nin sekiz test dosyası, projenin Windows AMD64 sanal ortamında yeniden çalıştırıldı. Python 3.11.9, pytest 9.2.0, PyTorch 2.15.0+cu132 ve Transformers 5.24.1 kullanıldı. V2/tests altındaki parametreli durumlar dahil 111 testin tümü geçti. Son çalıştırmada pytest süresi 3,83 saniyeydi. Bu süre test paketine aittir. Proje kökünden eşdeğer test komutu şöyledir.
+
+    python -m pytest -c V2/pytest.ini V2/tests -q
+
+Testler üç Qwen seçeneğinin doğru yükleme yoluna bağlanmasını, özgün cevapta alıntı konumlarını, bozuk JSON sonrasında yeniden denemeyi, iddia ve sorgu biçimini, kanıt bütçesini, NLI'ye verilen kanıt–iddia sırasını, sayı/birim kuralını, eşikleri, kaynak çatışmasını ve hata kayıtlarını kapsar. Örneğin yapay kanıtlardan biri iddiayı güçlü biçimde desteklerken diğeriyle güçlü çelişki bulunduğunda sonucun unknown kalması sınanır. Ağ okuyucusu için süre, boyut ve hedef adres sınırları da kontrollü koşullarda sınanır.
+
+Taşınabilirlik testi yalnız verify.py ve web_verifier klasörünü boş bir geçici dizine kopyalayıp “models” komutunun üç seçenek döndürdüğünü denetler. Defter testi Python hücrelerini sözdizimi açısından inceler ve ayar/yükleme/doğrulama çağrılarını denetler. Bu testlerde veri sağlayıcıları ve model çıktıları denetlenebilir örneklerle taklit edilebilir. 111 sayısı yazılım testini sayar. Türkçe yanıt doğruluğunu veya hata oranını hesaplamak için insan etiketli ayrı bir örneklem gerekir.
+
+10.2. Önceden kaydedilmiş gerçek model denemesi | 10 Aralık 2026
+
+V2/VALIDATION.md ve yerel V2/results/runtime-smoke.json, RTX 4050 Laptop GPU üzerinde Qwen3.5-0.8B ile hazır NLI'nin birlikte çalıştığı bir denemeyi belgeler (bu arşiv koşusu mDeBERTa-v3-base ağırlıklarıyla yapılmıştır; varsayılan daha sonra DeBERTa-v3-large olarak değiştirilmiştir). Raporun benchmark alanı false'tur. Her iki model de CUDA'da çalışmıştır. Model yükleme süreleri, önbellekteki ağırlıklarla Qwen için 15,28 ve NLI için 2,61 saniyedir. Toplam süre 60,33 saniyedir. Aşağıdaki skorlar ilgili iddianın seçilen kanıt karşısındaki sınıf skorlarıdır. Virgülden sonra dört basamağa yuvarlanmıştır.
+
+  1) Sabit kanıtla ilk denemede Jüpiter'in gaz devi olduğunu ve Güneş çevresindeki turunu yaklaşık 12 Dünya yılında tamamladığını belirten cevap iki iddiaya ayrıldı. Destek skorları sırasıyla 0,9973 ve 0,9988, cevap kararı support, süre 14,33 saniyeydi.
+  2) Aynı sabit kanıtla ikinci denemede yörünge süresini 12 Dünya günü olarak veren cevap tek iddiaya ayrıldı. Çelişki skoru 0,8966, cevap kararı contradiction, süre 5,33 saniyeydi.
+  3) Canlı DuckDuckGo aramasında yaklaşık 12 Dünya yılı iddiası iki turda incelendi. Toplam sekiz URL denendi. Son turdaki beş parça üç ayrı URL'den geldi. Bir sayfa boyut sınırını aştı. En yüksek destek skorunu (0,9962) Ekşi Sözlük'teki bir parçadan alan sistem, 22,78 saniyede support üretti. Bu örnekte bir kaynağın iddiayı desteklemesi ile kaynağın bilimsel güvenilirliğinin ayrıca incelenmesi arasındaki fark görülebilir.
+
+İlk iki denemede aynı kısa Türkçe kanıt metni snapshot yoluyla sağlandı ve astronomik sayı/birim kontrolü kapatıldı. İkinci örnekte çelişki NLI'dan geldi. Canlı koşuda olağan ayarlar kullanıldı. Üç cevap da Jüpiter hakkındadır. Bu kapsam, farklı alanlardaki isabet oranını ya da 2B, 1.7B ve 0.8B modellerinin göreli başarısını ölçmeye yetmez. Tarihsel JSON kaydında iki modelin revision alanı da null'dır. VALIDATION.md, kullanılan 0.8B ağırlık dosyası için SHA-256 özeti verir. NLI ağırlıkları mevcut yerel önbellekten yüklenmiştir.
+
+10.3. Kanıt seçiminin sınırını gösteren ayrı bileşen denemesi
+
+Aynı tarihteki V2/results/components.json kaydı, iki NASA sayfasından birer parça seçildiğini gösterir. Seçilen İngilizce parçalarda NLI'nin unknown skorları yaklaşık 0,9835 ve 0,9391'dir. Parçalardan biri Jüpiter'in yörünge süresini açıkça içerir. Ayrı kontrollü Türkçe kanıt–iddia çiftinde destek skoru 0,9972'dir. Metin seçimi, dil veya bağlamın katkısını birbirinden ayırmak için karşılaştırmalı deney gerekir. Yapılan ölçüm bileşenlerin bu girdilerdeki davranışını gösterir. NASA parçaları, yukarıdaki uçtan uca canlı koşunun kanıtlarıyla karıştırılmamalıdır.
+
+Dayanak dosyalar V2/tests/, V2/VALIDATION.md, V2/validate_runtime.py, V2/results/runtime-smoke.json ve V2/results/components.json olarak sıralanır. Son iki dosya bu çalışma kopyasında mevcuttur. V2/results/ Git tarafından dışlanır. Bu belgenin hazırlanması sırasında gerçek model/web koşusu tekrarlanmadı.
+
+
+11. SINIRLILIKLAR VE BİLİMSEL DEĞERLENDİRME TASARIMI
+
+11.1. Mevcut sürümün sınırları
+
+Kaynağın otoritesi ve güncelliği. Yanlış bilgi yayımlayan bir sayfa da iddiayla tamamen uyumlu olabilir. Canlı okuyucu alan adını, erişim zamanını ve varsa yayın tarihini kaydeder. Karar kuralında yayıncı itibarı, birincil kaynak olma, güncellik veya editoryal bağımsızlık için bir ağırlık yoktur. Kanıtlar birebir metin özetiyle tekilleştirilir. Farklı sözcüklerle yeniden yayımlanmış bir haber birden çok pasaj olarak kalabilir.
+
+İddia çıkarımı ve kapsam. Alıntının karakter aralığının doğrulanması, sözlerin yanıtta bulunduğunu gösterir. Yeniden yazılan iddia, alıntıyla aynı kişiyi, zamanı, olumsuzluğu veya koşulu bildirmeyebilir. Uzun bir alıntının tamamı tek iddiaya bağlanırsa içerdiği ikinci önerme atlandığı halde bütün harfler kapsanabilir. Benzer biçimde olgusal bir ifade yanlışlıkla olgusal olmayan aralığa taşınabilir. Bu nedenle uncovered_answer_text ve span_scores alanları, çıkarılan iddiaların anlam bakımından eksiksiz olduğunu ölçmez.
+
+Kanıt seçimi ve karar. Sorgu dili, indekslenen sayfalar, okuyucunun erişebildiği biçimler ve sınırlı aday sayısı kanıt havuzunu belirler. NLI girdisinin 512 belirteçlik varsayılan sınırı nedeniyle pasajın sonundaki koşul veya istisna değerlendirme dışında kalabilir. Güçlü destek ve güçlü çelişki aynı turda bulunursa sistem belirsiz kalır. Böyle bir çatışma görülmediğinde en güçlü destek ya da çelişkiyi veren tek pasaj sonucu belirleyebilir. İlk turda erken durma koşulu gerçekleşirse sonraki bir sorgunun getirebileceği karşı kanıt hiç aranmaz. Kanıt yokluğu, erişim hatası ve modelin nötr bulduğu kanıt aynı unknown etiketine yol açabildiğinden hata çözümlemesinde reason, label_reason, research ve errors alanlarına birlikte bakılmalıdır.
+
+Dil ve sayı kapsamı. Türkçenin ekleri ve farklı anlatımlar varsayılan sözcüksel sıralamada eşleşmeyi azaltabilir. Türkçe bir iddia ile İngilizce bir kaynağı eşleştirme başarısı ayrı ölçüm gerektirir. Yörünge ve dönüş sürelerindeki sayı/birim kuralı sınırlı dil kalıpları kullanır. Fiyat, nüfus, tarih, yüzde, başka fiziksel nicelikler veya bağlama göre değişen değerlerde benzer bir aritmetik denetim bulunmaz. Bu tür sorularda verilen karar, kullanılan pasajlara ve hazır NLI modeline bağlıdır.
+
+11.2. Önerilen deney düzeni
+
+Aşağıdaki tasarım gelecekteki karşılaştırmalı deney içindir. Önerilen araştırma sorusu şudur. “Türkçe LLM yanıtlarında sistem hangi iddiaları çıkarabiliyor, bunlar için geçerli kanıtı bulabiliyor mu ve destek, çelişki ve belirsizlik kararlarında ne sıklıkta doğru sonuca ulaşıyor?”
+
+Bağımsız değerlendirme kümesi hazırlanırken soru, değiştirilmemiş yanıt, yanıtın kaynağı ve tarihi kaydedilebilir. Yanıtlar konuya, tek ya da çok iddialı oluşuna, kaynak diline, tarih veya sayısal ifade içerip içermemesine göre çeşitlendirilebilir. Her yanıt için en az iki değerlendirici, sistem çıktısını görmeden ayrı ayrı atomik iddiaları, metindeki yerlerini, kabul edilebilir kanıt pasajlarını ve altın standardı oluşturan üç sınıftan birini belirleyebilir. Tarihe duyarlı iddialarda geçerlilik tarihi belirtilmelidir. unknown için “belirlenen kanıt koleksiyonu ve tarihe göre karara yetecek kanıt yok veya kaynaklar çatışıyor” gibi yazılı bir ölçüt kullanılabilir. Değerlendiricilerin uzlaşma öncesi uyumu, anlaşmazlıkların nasıl çözüldüğü ve her sınıftaki örnek sayısı raporlanmalıdır.
+
+Aynı sorunun yeniden yazımları veya aynı olayı kullanan yakın kopyalar tek bölmede tutulabilir. Eşik ve seçenek karşılaştırmaları geliştirme bölümünde yapılır. Ayrı tutulan test bölümü son ayarlarla değerlendirilir. Sabit web kopyalarıyla yapılan koşuda tüm yöntemler aynı kaynaklara erişir. Canlı koşu arama hizmetinin erişilebilirliğini ve sonuçların zamanla değişimini de ölçer. İki koşula ait tablolar ayrı verilmelidir. Sözcüksel ve yoğun arama, yeniden sıralayıcı açık/kapalı, sayı kuralı açık/kapalı ve seçilen Qwen modelleri aynı örnekler ve bütçelerle karşılaştırılabilir. Altın kanıtı doğrudan NLI'ye veren ek bir koşu, kanıt bulma hatalarını sınıflandırma hatalarından ayırmaya yardımcı olur.
+
+11.3. Önerilen ölçütler ve paydaları
+
+N değerlendirilen birim sayısı, yᵢ insan etiketi ve ŷᵢ sistem etiketi olsun. Birim “yanıt” veya “iddia” olarak baştan belirlenir ve bu iki düzey ayrı tablolarda verilir. İddia sınıflandırması yalnız insan iddiasıyla eşleşen sistem iddialarında ölçülürse tabloda bu alt kümenin büyüklüğü ve aşağıdaki iddia kapsaması birlikte gösterilir.
+
+  • Üç sınıflı doğruluk (accuracy) = Σᵢ 1[ŷᵢ = yᵢ] / N. Burada 1[koşul], koşul sağlandığında 1, diğer durumda 0 değerini alır. İnsan ve sistem birlikte unknown dediğinde bu da eşleşmedir.
+
+  • Makro F1 = (F1_S + F1_C + F1_U)/3. Her sınıf k için F1_k = 2TP_k/(2TP_k + FP_k + FN_k). TP doğru verilen, FP yanlış verilen, FN ise o sınıfta olduğu halde kaçırılan etiket sayısıdır. Paydası sıfır sınıflar için kullanılacak kural önceden belirtilir. Üç sınıflı karışıklık matrisi ve sınıf sayıları da sunulur.
+
+  • Belirsizlik oranı = #{i: ŷᵢ = U}/N. Karar verilenlerde doğruluk = #{i: ŷᵢ ∈ {S,C} ve ŷᵢ = yᵢ}/#{i: ŷᵢ ∈ {S,C}}. Bu ikinci oran, çok sık çekimser kalan bir sistemde yüksek çıkabilir. Bu yüzden iki oran birlikte okunur. Hiç kesin karar verilmemişse ikinci oran tanımsızdır.
+
+  • İddia kapsaması = anlamı ve kaynak yanıtı bakımından bir sistem iddiasıyla eşleştirilen referans atomik iddia sayısı / toplam referans atomik iddia sayısı. Eşleştirme bire bir yapılır. Aynı iddianın iki kez üretilmesi kapsama payını büyütmez. Fazladan çıkarılan iddiaları görünür kılmak için eşleşen sistem iddiası sayısı / çıkarılan sistem iddiası sayısı da raporlanabilir.
+
+  • Kanıt bulma (Evidence Recall@k). Gᵢ, i iddiası için önceden işaretlenmiş ilgili kanıt pasajlarının kümesi, Rᵢ,k ise ilk k bulunan pasaj olsun. Altın kanıtı bulunan M iddiada ortalama = (1/M) Σᵢ |Gᵢ ∩ Rᵢ,k|/|Gᵢ|. Eşleşme için kaynak sürümü ile pasaj konumu veya önceden kararlaştırılmış eşdeğer pasaj eşlemesi kullanılabilir. Kaç iddianın en az bir kanıt bulduğu farklı bir ölçümdür. Altın kanıtların tamlığı sonucu etkiler. Kapsam dışı kalan iddia sayısı verilmelidir.
+
+  • Olasılık değerlendirmesi. Etiketlenmiş pasaj–iddia çiftlerinde ham NLI üçlüleri için çok sınıflı Brier skoru = (1/N) Σᵢ Σ_{k∈{S,C,U}} (pᵢ,k − 1[yᵢ = k])². Burada sınıflara göre toplam alınır, sonuç 0 ile 2 arasındadır ve küçük değer daha iyidir. Ham NLI üçlüleri, kuralın zorladığı üçlüler ve kanıt yokluğunda üretilen sabit kararlar ayrı izlenmelidir. Brier skoru hem ayırt etme gücünden hem kalibrasyondan etkilenir. Kalibrasyonu incelemek için her skor aralığındaki ortalama model puanı ile gözlenen sınıf sıklığı ve örnek sayısı karşılaştırılabilir. Yanıt düzeyinde yalnız etiket üretildiği için bu çıktıdan yanıt düzeyinde Brier skoru hesaplanamaz.
+
+Nihai tablolar pay ve paydaları, arama/okuma hata sayılarını ve belirsizlik nedenlerini de içerebilir. Aynı yanıttan çıkarılan iddialar birbirine bağlı olduğundan belirsizlik aralığı hesaplanacaksa soru/yanıt grupları üzerinden yeniden örnekleme yapılabilir. Bu bölümdeki formüller deney planıdır. Bölüm 10'daki test ve örnek çalıştırmaları bu ölçütlerin sayısal sonucu olarak kullanılamaz.
+12. MAKALEDE KULLANILABİLECEK YÖNTEM ANLATIMI VE ARAŞTIRMA SORULARI
+
+12.1. Başlık ve amaç için taslak
+
+Önerilen başlık “Büyük Dil Modeli Yanıtlarının Atomik İddia Çıkarımı ve Web Kanıtlarıyla Doğrulanması” olarak yazılabilir. Kullanılacak başlık, araştırmada gerçekten ölçülen kapsamı yansıtmalıdır.
+
+Amaç paragrafı için aşağıdaki metin uyarlanabilir.
+
+“Bu çalışmada, büyük dil modellerinin ürettiği yanıtlardaki olgusal ifadeleri web kaynakları üzerinden inceleyen bir doğrulama sistemi geliştirilmiştir. Sistem, yanıtı atomik iddialara ayırarak her iddia için araştırma sorguları oluşturur. Erişilen sayfalardan seçilen kanıt parçaları ile iddialar doğal dil çıkarımı modeli aracılığıyla karşılaştırılır. İddia ve yanıt düzeyindeki kararlar, kanıt metinleri ve araştırma geçmişiyle birlikte raporlanır. Böylece bir yanıtın desteklenen, çelişkili veya belirsiz kalan içeriğinin kullanıcı tarafından incelenmesi amaçlanır.”
+
+12.2. Yöntem için taslak
+
+“Önerilen sistemin girdisi, soru ve denetlenecek yanıt metnidir. Hazır Qwen planlayıcısı, yanıttaki olgusal içeriği atomik iddialara ayırır ve her iddiayı özgün yanıttan birebir alıntılara bağlar. Her iddia için araştırma turu başına en fazla iki arama sorgusu üretilir. Canlı arama sonuçlarındaki URL'ler okunur ve çıkarılan metinler 40 sözcük örtüşmeli, en fazla 200 sözcüklük parçalara bölünür. Parçalar ilgililiğe göre sıralanır ve seçilen en fazla beş farklı metin hazır çok dilli NLI modeliyle değerlendirilir. NLI'de kanıt öncül, iddia hipotez olarak kullanılır.”
+
+“Destek ve çelişki yönündeki kanıtlar karar eşiğiyle değerlendirilir. Her iki yönde güçlü kanıt bulunduğunda iddia belirsiz bırakılır. Karar koşulu sağlanırsa araştırma erken sonlandırılır, aksi durumda bütçe elverdiğince yeni sorgular üretilir. Varsayılan eşik 0,70 ve araştırma turu üst sınırı üçtür. İddiaların etiketleri ve özgün yanıtın kapsaması üzerinden yanıt kararı elde edilir. Uygulama sorguları, kaynak parçalarını, model skorlarını ve hataları JSON biçiminde saklar.”
+
+Bu anlatı, varsayılan sözcüksel akış için hazırlanmıştır. Deneyde --dense, --rerank, --no-numeric-checks veya farklı bir eşik kullanılmışsa yöntem paragrafı kullanılan ayarlarla tamamlanmalıdır. Deneydeki model kimliği ve revision'ı, aygıt, paket sürümleri ve veri örneklemi yöntem bölümüne ayrıca eklenmelidir.
+
+12.3. Bulgular için bugün desteklenen ifade
+
+“Yazılım doğrulamasında 111 otomatik test başarıyla tamamlanmıştır. Önceden kaydedilmiş Qwen3.5-0.8B ve mDeBERTa-v3-base denemesinde, Jüpiter hakkındaki iki kontrollü yanıt ile bir canlı web yanıtı işlenmiştir. Kontrollü doğru yanıt destek, süre birimi değiştirilmiş yanıt çelişki etiketi almıştır. Canlı arama örneği de destekle sonuçlanmıştır. Bu denemeler sistemin belirtilen girdilerde uçtan uca çalıştığını göstermektedir. Alanlar arası başarımın ölçülmesi için insan etiketli bir değerlendirme kümesi üzerinde ek deneyler gereklidir.”
+
+Makalenin bulgular tablosuna deney kapsamı, kararlar, süreler ve hata bilgileri 10. bölümdeki dayanaklarla alınabilir. Daha kapsamlı deneyler tamamlandığında burada verilen dar örneklemin yanına yeni veri kümesinin sonuçları eklenebilir. Mevcut üç yanıttan bütün Türkçe yanıtları kapsayan bir doğruluk yüzdesi hesaplamak, örneklemin temsil gücünü aşar.
+
+12.4. Araştırma soruları ve karşılaştırmalar
+
+Birinci soru, aynı insan etiketli yanıtlarda Qwen3.5-2B, Qwen3-1.7B ve Qwen3.5-0.8B seçiminin iddia çıkarımı, biçim hatası, son karar başarımı ve çalışma süresini nasıl etkilediğidir. Bu karşılaştırmada diğer bileşenler ve kanıt koşulları eşit tutulabilir.
+
+İkinci soru, sözcüksel sıralama, BGE-M3 ve BGE yeniden sıralayıcının yararlı kanıtın bulunmasına ve son karara katkısıdır. Sözcüksel, yalnız --dense, yalnız --rerank ve iki seçeneğin birlikte olduğu koşullar aynı örnekler üzerinde karşılaştırılabilir.
+
+Üçüncü soru, bir araştırma turuyla üç tura kadar araştırmanın başarım, belirsizlik oranı, sorgu sayısı ve gecikme bakımından nasıl ayrıştığıdır. İlk turda karar verilen örnekler ayrıca incelenebilir.
+
+Dördüncü soru, dar astronomik süre kuralının tanıdığı ve tanımadığı sayısal hatalarda etkisinin ne olduğudur. Aynı girdiler kural açık ve kapalı çalıştırılabilir. Bu sonuçlar astronomi kapsamına göre raporlanabilir.
+
+Beşinci soru, karar eşiğinin yanlış destek, çelişki saptama ve belirsizlik oranı üzerindeki etkisidir. Eşik incelemesi için ayrı geliştirme örnekleri kullanılabilir. Nihai test kümesinin kararları, seçilmiş eşik sabitlendikten sonra bir kez raporlanabilir.
+
+Bu karşılaştırmalar araştırma tasarımı seçenekleridir. Kaynak kodda bulunan --dense, --rerank, --max-rounds, --threshold ve --no-numeric-checks ayarları ilgili koşulları kurmaya yardım eder. Bu belgenin hazırlanması sırasında bu karşılaştırmaların sayısal sonuçları üretilmemiştir.
+
+12.5. Katkının ifade edilmesi
+
+Mevcut uygulamanın somut katkısı, hazır üretici planlama, özgün yanıta alıntıyla bağlama, sınırlı web araştırması, hazır çok dilli NLI, açık karar kuralları ve izlenebilir raporlamanın tek uygulamada birleştirilmesidir. Türkçe girdilerin işlenmesi ve kaynak metin üzerindeki konumların korunması proje kapsamında açıklanabilir.
+
+Bilimsel yenilik ve üstünlük iddiası, ilgili çalışmalarla yöntem ve deney karşılaştırmasına dayanmalıdır. Makale, kullanılan hazır modellerin adlarını ve kaynaklarını açıkça belirtip projede geliştirilen iş akışı ve karar mantığını ayrıntılandırabilir. Araştırma sorularının sonuçları elde edildiğinde katkının hangi koşullarda başarı getirdiği somut olarak tartışılabilir.
+
+13. KAYNAK KOD HARİTASI, KAYNAKÇA VE SÜRÜM İZLERİ
+
+13.1. Dosyaların sorumlulukları
+
+V2/verify.py, proje klasörü dışından da çalıştırılabilen giriş dosyasıdır. web_verifier.__main__.main fonksiyonunu çağırır.
+
+V2/web_verifier/__main__.py, komut satırı ayrıştırma, giriş doğrulama, sağlayıcı/model kurma ve JSON dosyası yazma işlemlerini içerir.
+
+V2/web_verifier/planner.py, üç Qwen seçeneğini, yerel/uzak üreticileri, JSON doğrulamasını, alıntı eşlemesini, iddia çıkarımı ve sorgu yönergelerini içerir.
+
+V2/web_verifier/json_output.py, üretimin ilk tamamlanmış JSON nesnesinde durmasına yardımcı olur.
+
+V2/web_verifier/providers.py, ağ erişimi, arama hizmetleri, sayfa okuyucu, snapshot bileşenleri, NLI sağlayıcısı ve isteğe bağlı BGE modellerini içerir.
+
+V2/web_verifier/pipeline.py, parça oluşturma, sözcüksel sıralama, kanıt birleştirme, araştırma döngüsü, kapsam denetimi, yanıt kararı ve metin projeksiyonunu içerir.
+
+V2/web_verifier/numeric_checks.py, astronomical-time-v1 adlı astronomik süre kuralını içerir.
+
+V2/web_verifier/__init__.py, paket sürümünü 2.0.0 olarak tanımlar ve ilgili çalışma ortamı ayarlarını yapar.
+
+V2/Verify.ipynb, düzenlenebilir ayarlar ve çıkarım hücreleriyle Jupyter arayüzüdür. V2/build_notebooks.py, defterleri oluşturan yardımcı kaynak dosyasıdır.
+
+V2/validate_runtime.py, seçilen gerçek Qwen ve NLI ile iki kontrollü ve isteğe bağlı bir canlı örnek çalıştırır. Raporunda benchmark=false bulunur. Varsayılan planlayıcısı qwen3.5-0.8b ve varsayılan cihazı cuda'dır. Bu yardımcı betik NLI'yi de aynı cihaza yerleştirir. Ana verify CLI'sının NLI aygıt varsayılanı cpu'dur.
+
+V2/tests/, sekiz dosyada planlayıcı, sağlayıcı, işlem hattı, sayısal kural, JSON üretimi, CLI, taşınabilirlik ve defter testlerini içerir.
+
+V2/README.md, kullanım açıklamasıdır. V2/VALIDATION.md, tarihsel doğrulama kapsamını açıklar. V2/requirements*.txt, bağımlılık aralıklarını tanımlar. V2/pytest.ini, V2 test yollarını ayarlar.
+
+13.2. Deney kayıtlarının yeri
+
+V2/results/runtime-smoke.json ve V2/results/components.json, bu belge hazırlanırken yerel çalışma kopyasında bulunan tarihsel kayıtlardır. results/ çalışma çıktısı olarak Git tarafından dışlanır. Paylaşılan bir araştırma paketinde bu kayıtlara erişim sağlanacaksa hangi çıktının hangi çalıştırmaya ait olduğu ayrıca belgelenebilir.
+
+Kayıtlı 0.8B ağırlık dosyasının VALIDATION.md'de verilen SHA-256 özeti aşağıdadır.
+
+    04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696
+
+Bu özet belirli bir dosyayı tanımlar. Qwen/NLI tokenizer, yapılandırma ve diğer ağırlık dosyalarının sürüm bilgileri deney tekrarı için ayrıca önem taşır. Tarihsel raporda planner_revision ve nli_revision alanları null'dır.
+
+13.3. İncelenen çekirdek dosyaların SHA-256 özetleri
+
+Aşağıdaki özetler 14 Aralık 2026'da bu çalışma kopyasındaki dosyaların baytlarından hesaplanmıştır. Satır sonu dönüşümü dosya baytlarını ve dolayısıyla özeti değiştirebilir.
+
+    planner.py
+    92bd7c582d98b91e3690806bedc149ee9ca231ca1925a964f2abec79cc144d67
+
+    providers.py
+    a1b1628625ea0ee15a97ced629f19f143bf2ee59cb30c8292a008e8bdeee552a
+
+    pipeline.py
+    b2ea909aa3f7823473f679369ade2332885c219ab1aa1275604c9c50c4459f9a
+
+    numeric_checks.py
+    ca88b480006d0da12d1f0269239f15adda348e3de2dbc0b5f0f2ab1469316456
+
+    __main__.py
+    32db3c7c378d262c773310034953108b17e20a5751ccc3ac4caa0be6c885a9f8
+
+    json_output.py
+    17e0497ffda13a86fef182342c1312d5a31ec60b08accd074b16bc812e995370
+
+    __init__.py
+    fa835db7292524014aee087b0fd566cf6fc39a3f08081c2ccbba0244a5a046ee
+
+13.4. Çevrim içi kaynakça
+
+Qwen ekibinin üç model kartı, seçilebilir planlayıcıların ailelerini ve mimari özelliklerini doğrulamak için incelenmiştir. [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B), [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B), [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B)
+
+Moritz Laurer tarafından yayımlanan model kartı ve yapılandırma, hazır NLI'nin eğitim geçmişi ve sınıf yapısı için incelenmiştir. [DeBERTa-v3-large-mnli-fever-anli-ling-wanli](https://huggingface.co/MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli), [config.json](https://huggingface.co/MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli/raw/main/config.json)
+
+BAAI model kartları, isteğe bağlı kanıt erişim ve yeniden sıralama bileşenlerinin resmî kaynaklarıdır. [BGE-M3](https://huggingface.co/BAAI/bge-m3), [BGE reranker v2 M3](https://huggingface.co/BAAI/bge-reranker-v2-m3)
+
+Thorne, J., Vlachos, A., Christodoulopoulos, C. ve Mittal, A. (2018). FEVER. Metinsel kanıtla üç sınıflı iddia doğrulama için ilgili çalışma olarak kullanılmıştır. [FEVER, ACL Anthology](https://aclanthology.org/N18-1074/)
+
+Min, S. ve arkadaşları (2023). FActScore. Uzun yanıtları atomik olgular üzerinden değerlendirme için ilgili çalışma olarak kullanılmıştır. [FActScore, ACL Anthology](https://aclanthology.org/2023.emnlp-main.741/)
+
+Bu kaynaklar hazır modelleri ve araştırma bağlamını açıklar. V2'ye özgü eşik, tur, kapsam, kural ve hata davranışlarının dayanağı 13.1'de listelenen kaynak koddur.

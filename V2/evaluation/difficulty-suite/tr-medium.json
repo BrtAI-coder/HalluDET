@@ -1,0 +1,574 @@
+[
+  {
+    "id": "tr_m_math_01",
+    "difficulty": "medium",
+    "category": "matematik",
+    "claims": [
+      "f(x) = x^3 - 6x^2 + 9x + 4 fonksiyonunun türevi 3x^2 - 12x + 9'dur.",
+      "f'(x) = 3(x - 1)(x - 3) olduğundan fonksiyon x = 1'de yerel maksimum yapar.",
+      "f(1) = 8 olduğundan bu yerel maksimumun değeri 8'dir."
+    ],
+    "evidence": [
+      "f(x) = x^3 - 6x^2 + 9x + 4 fonksiyonunun türevi 3x^2 - 12x + 9'dur.",
+      "3x^2 - 12x + 9 = 3(x - 1)(x - 3) biçiminde çarpanlara ayrılır. Türev işareti +'dan −'ye x = 1'de geçtiğinden bu nokta yerel maksimumdur.",
+      "f(1) = 1 - 6 + 9 + 4 = 8 bulunur, yani yerel maksimumun değeri 8'dir."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_m_math_02",
+    "difficulty": "medium",
+    "category": "matematik",
+    "claims": [
+      "A = {1, 2, 3, 4} kümesinin alt kümelerinden kaç tanesinin eleman toplamı 5'tir?",
+      "Toplamı 5 yapan alt kümeler {1,4}, {2,3} ve {5} olmak üzere üç tanedir.",
+      "A kümesinde 5 elemanı bulunmadığından, toplamı 5 olan alt kümeler yalnızca {1,4} ve {2,3} olmak üzere iki tanedir."
+    ],
+    "evidence": [
+      "Soru A = {1, 2, 3, 4} kümesindeki eleman toplamı 5 olan alt kümeleri soruyor.",
+      "A'da 5 elemanı yoktur. 1 + 4 = 5 ve 2 + 3 = 5 olduğundan yalnızca {1,4} ve {2,3} alt kümeleri toplamı 5 yapar. Dolayısıyla cevap iki tanedir."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_m_math_03",
+    "difficulty": "medium",
+    "category": "matematik",
+    "claims": [
+      "x ve y birer pozitif tam sayı olmak üzere x + y = 20'dir.",
+      "x ve y pozitif olduğundan denklemin kaç farklı (x, y) çözümü olduğu bilinmemektedir.",
+      "Sıralı çözüm sayısı 19'dur."
+    ],
+    "evidence": [
+      "x + y = 20 denkleminin pozitifleri incelemek için x'in 1'den 19'a kadar değerleri ele alınır.",
+      "Her x değerine y = 20 - x karşılık gelir. Bu nedenle sıralı (x, y) çözüm çifti sayısı 19'dur."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_m_math_04",
+    "difficulty": "medium",
+    "category": "matematik",
+    "claims": [
+      "İki adil zar atıldığında toplamın 7 gelme olasılığı, toplamın 6 gelme olasılığına eşittir.",
+      "Toplam 6 için 5 durum, toplam 7 için 6 durum vardır.",
+      "Bu nedenle 7 gelme olasılığı 6/36 iken 6 gelme olasılığı 5/36'dır."
+    ],
+    "evidence": [
+      "İki zarda toplam 6 için (1,5), (2,4), (3,3), (4,2), (5,1) olmak üzere 5 durum, toplam 7 için ise (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) olmak üzere 6 durum vardır.",
+      "36 eş olasılı durum olduğundan P(6) = 5/36 ve P(7) = 6/36 hesaplanır. Toplam 7 gelme olasılığı daha büyüktür."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_m_math_05",
+    "difficulty": "medium",
+    "category": "matematik",
+    "claims": [
+      "n kenarlı çokgenin iç açıları toplamı (n - 2)·180° formülüyle bulunur.",
+      "Beş kenarlı çokgenin iç açıları toplamı 540°'dir.",
+      "Düzgün beşgende her bir iç açı 108° ölçer."
+    ],
+    "evidence": [
+      "(n - 2)·180° formülü n kenarlı çokgenin iç açıları toplamını verir.",
+      "n = 5 için (5 - 2)·180° = 540° olur. Düzgün beşgende iç açılar eşit olduğundan her biri 540°/5 = 108°'dir."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_m_math_06",
+    "difficulty": "medium",
+    "category": "matematik",
+    "claims": [
+      "log2(8) + log2(4) ifadesinin değeri 5'tir.",
+      "log2(8) = 3 ve log2(4) = 2 olduğundan toplam log2(32) = 5 olur.",
+      "log2(32) ifadesi 32'nin 2 tabanındaki logaritmasıdır."
+    ],
+    "evidence": [
+      "log2(8) = 3 ve log2(4) = 2'dir. Aynı tabanda logaritmaların toplamı, çarpımın logaritmasına eşittir: log2(8) + log2(4) = log2(32) = 5."
+    ],
+    "gold": "support"
+  },
+
+  {
+    "id": "tr_m_sci_01",
+    "difficulty": "medium",
+    "category": "fen",
+    "claims": [
+      "Sabit sıcaklıkta kapalı bir kapta bulunan gazın hacmi yarıya indirilirse basıncı iki katına çıkar.",
+      "Bu ilişki Boyle yasasıyla ifade edilir.",
+      "Boyle yasasına göre P·V çarpımı sabittir."
+    ],
+    "evidence": [
+      "Sabit sıcaklık ve sabit miktarda gaz için basınç ile hacim ters orantılıdır; bu ilişki Boyle yasası olarak adlandırılır.",
+      "P·V = sabit olduğundan hacim yarıya indiğinde basınç iki katına çıkar."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_m_sci_02",
+    "difficulty": "medium",
+    "category": "fen",
+    "claims": [
+      "Bir tepkimenin hız sabitini sıcaklık artışı azaltır.",
+      "Arrhenius denklemi hız sabitinin sıcaklıkla üstel olarak arttığını gösterir.",
+      "Aktivasyon enerjisi yükseldikçe tepkime hızı azalır."
+    ],
+    "evidence": [
+      "Arrhenius denklemine göre hız sabiti k = A·e^(-Ea/RT) biçimindedir ve sıcaklık T arttıkça hız sabiti artar.",
+      "Aktivasyon enerjisi Ea büyüdükçe aynı sıcaklıkta hız sabiti küçülür; tepkime yavaşlar."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_m_sci_03",
+    "difficulty": "medium",
+    "category": "fen",
+    "claims": [
+      "Hücre zarı seçici geçirgen bir yapıdır.",
+      "Su, osmosis sırasında yarı geçirgen zardan derişimi düşük ortamdan yüksek ortama geçer.",
+      "Böylece derişimi yüksek olan ortamın hacmi artar."
+    ],
+    "evidence": [
+      "Hücre zarı, moleküllerin geçişini seçici olarak denetleyen yarı geçirgen bir tabakadır.",
+      "Osmosis sırasında su derişimi fazla olan (%'si düşük) ortamdan derişimi yüksek ortama doğru hareket eder; derişimi yüksek ortamın hacmi artar."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_m_sci_04",
+    "difficulty": "medium",
+    "category": "fen",
+    "claims": [
+      "Dünya'nın manyetik alanı, kuzey coğrafi kutbu yakınında güney manyetik kutbu gibi davranır.",
+      "Bu nedenle manyetik pusulanın kuzey ucu coğrafi kuzeyi gösterir.",
+      "Manyetik kutuplar yer değiştirmez ve sabittir."
+    ],
+    "evidence": [
+      "Dünya'nın kuzey coğrafi kutbu yakınında bir güney manyetik kutbu vardır; pusulanın kuzey ucu bu nedenle kuzeye yönelir.",
+      "Dünya'nın manyetik alanı statik değildir; kutuplar zaman içinde yer değiştirir ve jeolojik geçmişte defalarca ters yön değiştirmiştir."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_m_sci_05",
+    "difficulty": "medium",
+    "category": "fen",
+    "claims": [
+      "Nükleer fisyon, ağır bir çekirdeğin daha küçük çekirdeklere bölünmesidir.",
+      "Füzyon ise hafif çekirdeklerin birleşerek daha ağır çekirdek oluşturmasıdır.",
+      "Güneş'in enerjisi temel olarak fisyon tepkimelerinden kaynaklanır."
+    ],
+    "evidence": [
+      "Fisyon ağır çekirdeğin bölünmesi, füzyon ise hafif çekirdeklerin birleşmesidir.",
+      "Güneş'in enerjisi, çekirdeğinde hidrojenin helyuma dönüştüğü füzyon tepkimelerinden sağlanır."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_m_sci_06",
+    "difficulty": "medium",
+    "category": "fen",
+    "claims": [
+      "Bir cismin kinetik enerjisi kütlesiyle ve hızının karesiyle doğru orantılıdır.",
+      "Aynı kütleli bir cismin hızı iki katına çıkarılırsa kinetik enerjisi dört katına çıkar.",
+      "Bu nedenle kinetik enerjinin birimi joules'dır."
+    ],
+    "evidence": [
+      "Kinetik enerji E_k = (1/2)mv^2 formülüyle hesaplanır; bu formül enerjinin kütle ve hızın karesiyle orantılı olduğunu gösterir.",
+      "Hız iki katına çıkarıldığında v^2 dört katına çıkar, dolayısıyla kinetik enerji de dört katına çıkar. Enerjinin SI birimi joule'dür."
+    ],
+    "gold": "support"
+  },
+
+  {
+    "id": "tr_m_geo_01",
+    "difficulty": "medium",
+    "category": "cografya-tarih",
+    "claims": [
+      "Türkiye'de yaz mevsiminde kıyı bölgelerinde sıcaklık karasal bölgelerden düşük olabilir.",
+      "Bu durum denizel etkiden kaynaklanır.",
+      "Ege kıyıları yaz aylarında Akdeniz ikliminin etkisi altındadır."
+    ],
+    "evidence": [
+      "Türkiye'de karasal bölgelerde yaz sıcaklıkları kıyılara göre daha yüksek olabilir; deniz etkisi kıyı bölgelerin sıcaklığını yumuşatır.",
+      "Ege kıyı kuşağı yazları sıcak ve kurak geçen Akdeniz iklimi etkisi altındadır."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_m_geo_02",
+    "difficulty": "medium",
+    "category": "cografya-tarih",
+    "claims": [
+      "Türkiye'de nüfusun en yoğun olduğu bölge Marmara'dır.",
+      "Marmara Bölgesi'ndeki nüfus yoğunluğu 2019'da km² başına 300'ün üzerine çıkmıştır.",
+      "Ankara, İstanbul'dan daha yoğun nüfuslu bir ildir."
+    ],
+    "evidence": [
+      "Marmara Bölgesi, nüfus yoğunluğu en yüksek bölgedir; 2019 verilerine göre bölge nüfus yoğunluğu km² başına 300'ün üzerindedir.",
+      "İstanbul, nüfus yoğunluğu en yüksek iller arasındadır ve Ankara'nın nüfus yoğunluğu İstanbul'dan belirgin biçimde düşüktür."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_m_geo_03",
+    "difficulty": "medium",
+    "category": "cografya-tarih",
+    "claims": [
+      "Lozan Barış Antlaşması 24 Temmuz 1923'te imzalanmıştır.",
+      "Bu antlaşma Türkiye'nin sınırlarını büyük ölçüde belirlemiştir.",
+      "Kapitülasyonlar Lozan'da kaldırılmıştır."
+    ],
+    "evidence": [
+      "Lozan Barış Antlaşması 24 Temmuz 1923'te imzalanmıştır; Türkiye'nin sınırları ve bağımsızlığı bu antlaşmayla düzenlenmiştir.",
+      "Kapitülasyonların kaldırılması Lozan'da kabul edilen hükümler arasındadır."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_m_geo_04",
+    "difficulty": "medium",
+    "category": "cografya-tarih",
+    "claims": [
+      "Kıtaların kayması teorisine göre Afrika, Avrupa'dan uzaklaşmaktadır.",
+      "Bu hareket Akdeniz'in genişlemesine yol açmaktadır.",
+      "Atlas Okyanusu ise daralmaktadır."
+    ],
+    "evidence": [
+      "Levha hareketleri Afrika'nın Avrupa'dan uzaklaşmasına ve Akdeniz'in kapanmamasına hatta genişlemesine yol açmaktadır. Atlas Okyanusu ise Orta Atlantik Sırtı'nda sürekli genişlemektedir."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_m_geo_05",
+    "difficulty": "medium",
+    "category": "cografya-tarih",
+    "claims": [
+      "Çanakkale Boğazı üzerine 18 Mart 1915'te başlatılan deniz saldırısı başarısızlıkla sonuçlanmıştır.",
+      "Bu saldırının ardından Gelibolu Yarımadası'na kara çıkarması planlanmıştır.",
+      "25 Nisan 1915'te kara çıkarması yapılmıştır."
+    ],
+    "evidence": [
+      "Çanakkale'de 18 Mart 1915'te başlatılan boğaz saldırısı başarısız olmuştur. Bunun ardından Gelibolu Yarımadası'na kara çıkarması planlanmıştır.",
+      "Kara çıkarmaları 25 Nisan 1915'te başlamıştır."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_m_geo_06",
+    "difficulty": "medium",
+    "category": "cografya-tarih",
+    "claims": [
+      "Bir bölgenin iklimi, o bölgedeki tarımsal ürün seçimini belirleyen etmenler arasındadır.",
+      "Buğday genellikle kurak ve yarı kurak, yağış rejimi düzensiz bölgelerde yetiştirilir.",
+      "Çay ise genellikle yüksek yağışlı ve nemli yörelerde yetişir."
+    ],
+    "evidence": [
+      "Tarımın iklimle ilişkisi: Buğday kuraklığa dayanıklı olup yarı kurak alanlarda yetişir; çay ise sürekli nem ve bol yağış ister, Türkiye'de Doğu Karadeniz kıyıları bu koşullara uygundur."
+    ],
+    "gold": "support"
+  },
+
+  {
+    "id": "tr_m_gen_01",
+    "difficulty": "medium",
+    "category": "genel-kultur",
+    "claims": [
+      "Karamazov Kardeşler romanı Dostoyevski tarafından yazılmıştır.",
+      "Roman üç kardeşin, babalarının öldürülmesi çevresindeki ilişkilerini anlatır.",
+      "Roman 1880 yılında yayımlanmıştır."
+    ],
+    "evidence": [
+      "Karamazov Kardeşler, Fyodor Dostoyevski'nin 1880 yılında yayımlanan romanıdır. Roman, aile içi çatışmalarıyla tanınır ve dört kardeşin hayatına odaklanır."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_m_gen_02",
+    "difficulty": "medium",
+    "category": "genel-kultur",
+    "claims": [
+      "Bir olimpiyat yarışı olan maratonun standart uzunluğu 42,195 kilometredir.",
+      "Bu mesafe, 1908 Londra Olimpiyatları'nda ortaya çıkan düzeltmelerle standartlaşmıştır.",
+      "Maraton 1896 Atina Olimpiyatları'nda ilk kez olimpiyat programına girdi."
+    ],
+    "evidence": [
+      "Maratonun standart uzunluğu 42,195 kilometredir. Bu uzunluk, 1908 Londra Olimpiyatları'ndaki kraliyet locasına kadar koşturulan düzenlemeyle ortaya çıkan gelişmelere dayanır.",
+      "Maraton, 1896 Atina Olimpiyatları'nda ilk kez olimpiyat programına girmiştir."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_m_gen_03",
+    "difficulty": "medium",
+    "category": "genel-kultur",
+    "claims": [
+      "Türk edebiyatında \"Tutunamayanlar\" romanı Oğuz Atay'a aittir.",
+      "Roman, 1970 yılında yayımlanmıştır.",
+      "Oğuz Atay'ın bu romanı Türk edebiyatında postmodern anlatının ilk örneklerinden sayılır."
+    ],
+    "evidence": [
+      "Tutunamayanlar, Oğuz Atay'ın 1970 yılında yayımladığı romandır ve Türk edebiyatında postmodern anlatının önemli erken örneklerinden biri kabul edilir."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_m_gen_04",
+    "difficulty": "medium",
+    "category": "genel-kultur",
+    "claims": [
+      "Vivaldi'nin \"Dört Mevsim\" eseri dört keman konçertosundan oluşur.",
+      "Eserin ilk konçertosu \"Bahar\" adını taşır.",
+      "Bu eser 18. yüzyılda yazılmıştır."
+    ],
+    "evidence": [
+      "Antonio Vivaldi'nin Dört Mevsim adlı eseri, her biri bir mevsimi anlatan dört keman konçertosundan oluşur. İlk konçerto Bahar'dır ve eser 18. yüzyılda yazılmıştır."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_m_gen_05",
+    "difficulty": "medium",
+    "category": "genel-kultur",
+    "claims": [
+      "Birleşmiş Milletler Güvenlik Konseyi'nin 5 daimi üyesi vardır.",
+      "Bu üyeler veto yetkisine sahiptir.",
+      "Veto yetkisi yalnızca ABD ve Rusya'ya verilmiştir."
+    ],
+    "evidence": [
+      "Birleşmiş Milletler Güvenlik Konseyi'nin ABD, Birleşik Krallık, Fransa, Çin ve Rusya olmak üzere beş daimi üyesi bulunur ve bu üyelerin her biri kararlar üzerinde veto yetkisine sahiptir."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_m_gen_06",
+    "difficulty": "medium",
+    "category": "genel-kultur",
+    "claims": [
+      "Mezopotamya'da yazı MÖ 3200 civarında Sümerler tarafından bulunmuştur.",
+      "Yazının bulunuşu tarihsel çağların başlangıcı sayılır.",
+      "Mezopotamya'da kullanılan çivi yazısı, kil tabletler üzerine yazılmıştır."
+    ],
+    "evidence": [
+      "Tarihsel çağlar yazının bulunuşuyla başlar. Mezopotamya'da Sümerler MÖ 3200 civarında çivi yazısını geliştirdi ve bu yazı kil tabletler üzerine uygulandı."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_m_gen_07",
+    "difficulty": "medium",
+    "category": "genel-kultur",
+    "claims": [
+      "İstanbul'un en bilinen simgelerinden Kız Kulesi, Üsküdar ilçesindedir.",
+      "Kule, Boğaz'ın ortasında küçük bir adacık üzerine inşa edilmiştir.",
+      "Kule bugünkü restorasyonundan sonra müze olarak ziyarete açılmıştır."
+    ],
+    "evidence": [
+      "Kız Kulesi, İstanbul'un Üsküdar ilçesinde, Boğaz'ın içindeki küçük bir adacık üzerindedir. Kule restore edilerek ziyarete açılmış ve müze işlevi görmeye başlamıştır."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_m_gen_08",
+    "difficulty": "medium",
+    "category": "genel-kultur",
+    "claims": [
+      "Romalılar Dünya'nın yuvarlak olduğunu zaten biliyordu.",
+      "Yunan matematikçi Eratosthenes, Dünya'nın çevresini yaklaşık 40.000 km hesaplamıştır.",
+      "Bu hesaplama günümüz ölçümüne oldukça yakındır."
+    ],
+    "evidence": [
+      "Antik Yunan matematikçisi Eratosthenes, İskenderiye ile Syene arasındaki gölge farkından yararlanarak Dünya'nın çevresini yaklaşık 40.000 km olarak hesapladı. Bu değer günümüzde kabul edilen çevre uzunluğuna yakındır."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_m_gen_09",
+    "difficulty": "medium",
+    "category": "genel-kultur",
+    "claims": [
+      "Bir satranç oyununda vezir her yöne sınırsız kare gidebilir.",
+      "At, ancak L biçiminde hareket eder.",
+      "Fil oyun boyunca yalnızca aynı renkteki kareler üzerinde kalabilir."
+    ],
+    "evidence": [
+      "Satrançta vezir yatay, dikey ve çapraz tüm yönlere istediği kadar gidebilir; at ise L biçiminde hareket eder. Fil ise yalnızca aynı renkteki kareler üzerinde kalır ve oyun boyunca kare rengini değiştiremez."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_m_gen_10",
+    "difficulty": "medium",
+    "category": "genel-kultur",
+    "claims": [
+      "İslam dünyasında önemli bir yer alan kurumlar arasında medreseler bulunur.",
+      "İlk medreseler 11. yüzyılda İran'da kurulmuştur.",
+      "Medreselerde yalnızca din dersleri okutulmuştur."
+    ],
+    "evidence": [
+      "İslam dünyasında din eğitiminin yanı sıra matematik, astronomi, tıp ve edebiyat gibi dersler de medreselerde okutulmuştur. İlk medreseler 11. yüzyılda İran'da kurulmuştur."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_m_gen_11",
+    "difficulty": "medium",
+    "category": "genel-kultur",
+    "claims": [
+      "Turing ödülü, bilgisayar bilimi alanında verilen en prestijli ödüllerden biridir.",
+      "Ödül, Alan Turing'in adını taşır.",
+      "Turing ödülü ilk kez 1966 yılında verilmiştir."
+    ],
+    "evidence": [
+      "Alan Turing'in anısına verilen Turing Ödülü, bilgisayar biliminin en itibarlı ödüllerinden biri sayılır. Ödül ilk olarak 1966 yılında verilmiştir."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_m_gen_12",
+    "difficulty": "medium",
+    "category": "genel-kultur",
+    "claims": [
+      "Bisikletin dengesi yalnızca tekerleklerin jiroskopik etkisine bağlıdır.",
+      "Bisikletin dengesinde tekerleklerin açısal momentumu, gidonun yönlendirilmesi ve sürücünün ağırlık dağılımı birlikte rol oynar.",
+      "Gidon hareketi dengeyi korumaya yardımcı olan etkenlerden biridir."
+    ],
+    "evidence": [
+      "Bisikletin dengesinde tekerleklerin açısal momentumu, gidonun yönlendirilmesi ve sürücünün ağırlık dağılımı birlikte rol oynar; denge yalnızca jiroskopik etkiye indirgenemez. Gidon hareketi, tekerlek izi kaymasını dengelemeyi kolaylaştırır."
+    ],
+    "gold": "contradiction"
+  },
+
+  {
+    "id": "tr_m_nums_01",
+    "difficulty": "medium",
+    "category": "tarih-sayi",
+    "claims": [
+      "Bir yılın şubat ayında 28 gün vardır; artık yıllarda 29'a çıkar.",
+      "Miladi takvimde artık yıl kuralı 4'e tam bölünen yılları kapsar.",
+      "2000 yılı artık yıldır."
+    ],
+    "evidence": [
+      "Miladi takvimde artık yıl, 4'e tam bölünen yıllardır; ancak 100'e bölünen yıllar, 400'e de bölünmedikçe artık yıl sayılmaz.",
+      "2000 yılı 400'e tam olarak bölündüğü için artık yıldır; şubat ayı 29 gün sürmüştür."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_m_nums_02",
+    "difficulty": "medium",
+    "category": "tarih-sayi",
+    "claims": [
+      "Osmanlı Devleti'nin son padişahı Vahdettin'dir.",
+      "Saltanat 1 Kasım 1922'de kaldırılmıştır.",
+      "Halifelik ise 3 Mart 1924'te kaldırılmıştır."
+    ],
+    "evidence": [
+      "TBMM 1 Kasım 1922'de saltanatı kaldırmış, son padişah Vahdettin ülkeden ayrılmıştır. Halifelik ise 3 Mart 1924'te kaldırılmıştır."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_m_nums_03",
+    "difficulty": "medium",
+    "category": "tarih-sayi",
+    "claims": [
+      "Bir üçgenin kenar uzunlukları 5, 12 ve 13 cm ise üçgen diktir.",
+      "5² + 12² = 13² olduğundan Pisagor bağıntısı sağlanır.",
+      "Bu üçgenin alanı 30 cm² olur."
+    ],
+    "evidence": [
+      "5² + 12² = 25 + 144 = 169 = 13² olduğundan Pisagor bağıntısı sağlanır ve üçgen dik üçgendir.",
+      "Dik kenarlar 5 ve 12 cm olduğundan alan = (5·12)/2 = 30 cm² bulunur."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_m_nums_04",
+    "difficulty": "medium",
+    "category": "tarih-sayi",
+    "claims": [
+      "1 kilometre 1000 metredir.",
+      "60 saniye 1 dakika olduğuna göre 1 saatte 3600 saniye vardır.",
+      "Saatte 72 km hızla giden bir araç 1 dakikada 1,2 km yol alır."
+    ],
+    "evidence": [
+      "1 km = 1000 m ve 1 sa = 3600 s'dir. 72 km/sa = 72/60 = 1,2 km/dk olduğundan araç bir dakikada 1,2 km yol alır."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_m_nums_05",
+    "difficulty": "medium",
+    "category": "tarih-sayi",
+    "claims": [
+      "Bir hareketlinin ilk hızı 20 m/s ve ivmesi 2 m/s² ise 5 saniye sonra hızı 30 m/s olur.",
+      "v = v0 + a·t formülü 20 + 2·5 = 30 sonucunu verir.",
+      "Bu hareketlinin 5 saniyedeki yer değiştirmesi 75 metredir."
+    ],
+    "evidence": [
+      "v = v0 + a·t = 20 + 2·5 = 30 m/s bulunur. Yer değiştirme x = v0·t + (1/2)a·t² = 20·5 + (1/2)·2·25 = 100 + 25 = 125 metredir."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_m_nums_06",
+    "difficulty": "medium",
+    "category": "tarih-sayi",
+    "claims": [
+      "Mimar Sinan'ın doğum yılı kesin olarak bilinir.",
+      "Mimar Sinan yaklaşık 1490 yılında doğmuştur.",
+      "Selimiye Camii'ni 1575 yılında tamamlamıştır."
+    ],
+    "evidence": [
+      "Mimar Sinan'ın doğum tarihi kesin olarak bilinmez; kaynaklar yaklaşık 1490 yılını verir. Selimiye Camii 1575 yılında tamamlanmıştır."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_m_sci_07",
+    "difficulty": "medium",
+    "category": "fen",
+    "claims": [
+      "12 V gerilim uygulanan 10 Ω'luk ideal direncin üzerinden 1,2 A akım geçer.",
+      "Direncin harcadığı güç 14,4 W'tır.",
+      "Devre 10 saniye boyunca aynı koşullarda çalışırsa dirençte 1.440 J enerji harcanır."
+    ],
+    "evidence": [
+      "Ohm yasasına göre I = V/R eşitliği geçerlidir. 12 V ve 10 Ω için akım 1,2 A, P = V × I bağıntısına göre güç 14,4 W olur.",
+      "Sabit güçte harcanan enerji E = P × t'dir. 14,4 W gücündeki dirençte 10 saniyede 144 J enerji harcanır."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_m_geo_07",
+    "difficulty": "medium",
+    "category": "cografya-tarih",
+    "claims": [
+      "Kurgusal Dereyolu tren istasyonu 18 Mayıs 1924'te yolcu trafiğine açılmıştır.",
+      "İstasyon 1926 yılındaki selden sonra onarım görmüştür.",
+      "Dereyolu istasyonunun açılış tarihinde iki yolcu peronu vardır."
+    ],
+    "evidence": [
+      "Kurgusal demiryolu arşivine göre Dereyolu istasyonunda ilk yolcu seferi 18 Mayıs 1924'te yapılmıştır.",
+      "1926 tarihli belediye tutanağı, bir selin istasyon binasına zarar verdiğini ve aynı yıl onarım yapıldığını kaydeder."
+    ],
+    "gold": "unknown"
+  },
+  {
+    "id": "tr_m_gen_13",
+    "difficulty": "medium",
+    "category": "genel-kultur",
+    "claims": [
+      "Kurgusal Yıldız Gezici Kütüphanesi salı günü iki okula uğrar.",
+      "Kitaplar en fazla 14 gün ödünç alınabilir.",
+      "Araçta görme engelli ziyaretçiler için 20 kabartma yazılı kitap vardır."
+    ],
+    "evidence": [
+      "Yıldız Gezici Kütüphanesi'nin kurgusal haftalık çizelgesinde salı günü iki farklı okul ziyareti yer alır.",
+      "Hizmet yönergesinde kitap ödünç alma süresi 14 gün olarak belirtilmiştir. Araçta farklı yaş gruplarına uygun kitaplar bulunmaktadır."
+    ],
+    "gold": "unknown"
+  }
+]

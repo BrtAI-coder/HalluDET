@@ -1,0 +1,251 @@
+[
+  {
+    "id": "code_m_01",
+    "difficulty": "medium",
+    "category": "coding",
+    "language": "python",
+    "claims": [
+      "parse_csv satırları virgülle ayırır ve her alanın başındaki/sonundaki boşlukları temizler.",
+      "parse_csv('a, b ,c') çağrısı ['a', 'b', 'c'] döndürür.",
+      "Fonksiyon, boş satırlar için boş liste döndürür.",
+      "Fonksiyon, tırnak içindeki virgülleri doğru işler."
+    ],
+    "evidence": [
+      "def parse_csv(line):\n    if not line.strip():\n        return []\n    return [part.strip() for part in line.split(',')]\n\nparse_csv('a, b ,c') returns ['a', 'b', 'c'] and parse_csv('') returns []. The function splits naively on ',' and does not handle quoted fields containing commas."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "code_m_02",
+    "difficulty": "medium",
+    "category": "coding",
+    "language": "python",
+    "claims": [
+      "Binary search, sıralı bir dizide hedefi O(log n) zamanda arar.",
+      "Kod, mid = (lo + hi) // 2 ile orta indeksi hesaplar.",
+      "Hedef bulunamazsa -1 döndürür.",
+      "Kod, dizinin sıralı olmasını gerektirmez."
+    ],
+    "evidence": [
+      "def bsearch(arr, target):\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid\n        if arr[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\nBinary search runs in O(log n) on a sorted array and returns -1 if absent; the algorithm requires the array to be sorted."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "code_m_03",
+    "difficulty": "medium",
+    "category": "coding",
+    "language": "python",
+    "claims": [
+      "Kod, verilen bir metindeki kelime frekanslarını bir sözlükte sayar.",
+      "word_freq('a b a') sonucu {'a': 2, 'b': 1} olur.",
+      "Kod, büyük-küçük harf ayırımı yapmadan sayım yapar."
+    ],
+    "evidence": [
+      "def word_freq(text):\n    counts = {}\n    for word in text.lower().split():\n        counts[word] = counts.get(word, 0) + 1\n    return counts\n\nword_freq('a b a') returns {'a': 2, 'b': 1}; text.lower() makes counting case-insensitive."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "code_m_04",
+    "difficulty": "medium",
+    "category": "coding",
+    "language": "python",
+    "claims": [
+      "Bu kod bir bağlantılı liste düğümü tanımlar.",
+      "append fonksiyonu listeye yeni bir düğüm ekler ve baş düğümü döndürür.",
+      "Fonksiyon,liste başlangıçta boşken yeni düğümü head olarak atar.",
+      "Fonksiyonun time karmaşıklığı her zaman O(1)'dir."
+    ],
+    "evidence": [
+      "class Node:\n    def __init__(self, val, nxt=None):\n        self.val, self.nxt = val, nxt\n\ndef append(head, val):\n    node = Node(val)\n    if head is None:\n        return node\n    cur = head\n    while cur.nxt:\n        cur = cur.nxt\n    cur.nxt = node\n    return head\n\nThe code defines a linked-list node. append returns the new node when head is None; otherwise it walks to the tail, so the time complexity is O(n), not O(1)."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "code_m_05",
+    "difficulty": "medium",
+    "category": "coding",
+    "language": "python",
+    "claims": [
+      "Bu fonksiyon bir sayının asal olup olmadığını kontrol eder.",
+      "is_prime(7) True döndürür.",
+      "is_prime(9) False döndürür.",
+      "Kod, 1'den küçük sayıları da asal sayar."
+    ],
+    "evidence": [
+      "def is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\nis_prime(7) is True and is_prime(9) is False. The guard n < 2 returns False for 1 and smaller numbers, so they are not treated as prime."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "code_m_06",
+    "difficulty": "medium",
+    "category": "coding",
+    "language": "python",
+    "claims": [
+      "Kod, iki sayının en büyük ortak bölenini öklid algoritmasıyla hesaplar.",
+      "gcd(12, 18) 6 döndürür.",
+      "Kod, while döngüsü b == 0 olana kadar devam eder."
+    ],
+    "evidence": [
+      "def gcd(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n\nThis Euclid algorithm computes gcd; gcd(12, 18) returns 6, and the loop continues until b becomes 0."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "code_m_07",
+    "difficulty": "medium",
+    "category": "coding",
+    "language": "python",
+    "claims": [
+      "Kod, bir listeyi kopyalayarak sıralar ve orijinal listeyi değiştirmez.",
+      "sorted_copy([3, 1, 2]) [1, 2, 3] döndürür.",
+      "Fonksiyon Python'un yerleşik sorted fonksiyonunu kullanır."
+    ],
+    "evidence": [
+      "def sorted_copy(items):\n    return sorted(items)\n\nsorted() returns a new sorted list; sorted_copy([3, 1, 2]) returns [1, 2, 3] and leaves the original list unchanged."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "code_m_08",
+    "difficulty": "medium",
+    "category": "coding",
+    "language": "python",
+    "claims": [
+      "Kod, bir sözlükte birden çok anahtarın değerlerini toplar.",
+      "sum_values({'a': 1, 'b': 2}) 3 döndürür.",
+      "Kod, values() metodunu kullanır.",
+      "Fonksiyon, sözlükte anahtar yoksa KeyError yükseltir."
+    ],
+    "evidence": [
+      "def sum_values(d):\n    return sum(d.values())\n\nsum(d.values()) adds all values; sum_values({'a': 1, 'b': 2}) returns 3 and no KeyError is raised since values() does not index by key."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "code_m_09",
+    "difficulty": "medium",
+    "category": "coding",
+    "language": "python",
+    "claims": [
+      "Kod, her kelimeyi büyük harfe dönüştürür.",
+      "upper_words('hi there') ['HI', 'THERE'] döndürür.",
+      "Fonksiyon, liste oluşturmak için bir list comprehension kullanır."
+    ],
+    "evidence": [
+      "def upper_words(text):\n    return [w.upper() for w in text.split()]\n\nupper_words('hi there') returns ['HI', 'THERE'] using a list comprehension."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "code_m_10",
+    "difficulty": "medium",
+    "category": "coding",
+    "language": "python",
+    "claims": [
+      "Kod, bir listenin elemanlarının ortalamasını hesaplar.",
+      "Ortalama hesaplanırken önce toplam, sonra uzunluğa bölünür.",
+      "Boş liste verildiğinde ZeroDivisionError oluşur."
+    ],
+    "evidence": [
+      "def average(nums):\n    return sum(nums) / len(nums)\n\nsum(nums) / len(nums) computes the mean; for an empty list len(nums) is 0 and Python raises ZeroDivisionError."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "code_m_11",
+    "difficulty": "medium",
+    "category": "coding",
+    "language": "python",
+    "claims": [
+      "Kod, liste elemanlarını döngü değişkeniyle indeksler.",
+      "Kod 'indeks 0' ile 'indeks 4' arasındaki satırları yazdırır.",
+      "Kodda range(items) yazılmıştır ve bu bir TypeError üretir."
+    ],
+    "evidence": [
+      "items = [10, 20, 30, 40, 50]\nfor i in range(len(items)):\n    print(f'indeks {i}: {items[i]}')\n\nThe code is correct: it uses range(len(items)), which gives indices 0–4 and prints 'indeks 0' through 'indeks 4'; range(items) is not used."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "code_m_12",
+    "difficulty": "medium",
+    "category": "coding",
+    "language": "python",
+    "claims": [
+      "merge_dicts iki sözlüğü birleştirir.",
+      "merge_dicts({'a': 1}, {'b': 2}) {'a': 1, 'b': 2} döndürür.",
+      "Anahtar çakışmasında ikinci sözlükteki değer kullanılır."
+    ],
+    "evidence": [
+      "def merge_dicts(a, b):\n    out = dict(a)\n    out.update(b)\n    return out\n\nmerge_dicts({'a': 1}, {'b': 2}) returns {'a': 1, 'b': 2}. update(b) makes the second dict win on key conflicts."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "code_m_13",
+    "difficulty": "medium",
+    "category": "coding",
+    "language": "python",
+    "claims": [
+      "Kod, liste elemanlarından sıfır olanları kaldırır.",
+      "remove_zeros([0, 1, 0, 2]) [1, 2] döndürür.",
+      "Kod, elemanları list comprehension içinde bir if ile süzer."
+    ],
+    "evidence": [
+      "def remove_zeros(nums):\n    return [n for n in nums if n != 0]\n\nremove_zeros([0, 1, 0, 2]) returns [1, 2] using a list comprehension with an if condition."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "code_m_14",
+    "difficulty": "medium",
+    "category": "coding",
+    "language": "python",
+    "claims": [
+      "Kod, metin üzerinde bir dizin arar.",
+      "find('hello', 'll') 2 döndürür.",
+      "Kod, bulunamayan metin için -1 döndürür.",
+      "Kod, Python'un index() fonksiyonunu ve onun hata davranışını kullanır."
+    ],
+    "evidence": [
+      "def find(haystack, needle):\n    return haystack.find(needle)\n\nfind('hello', 'll') returns 2; .find() returns -1 if not found. The code uses .find(), not .index(), which would raise ValueError."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "code_m_15",
+    "difficulty": "medium",
+    "category": "coding",
+    "language": "python",
+    "claims": [
+      "Kod, bir listeyi 0'dan n-1'e kadar bir for döngüsüyle dolaşır.",
+      "range(len(nums)) n iterasyon yapar.",
+      "Kod, her indeksi kendisiyle çarpar ve toplamı yazdırır.",
+      "Kodun çıktısı n olur."
+    ],
+    "evidence": [
+      "nums = [5, 10]\ntotal = 0\nfor i in range(len(nums)):\n    total += i * i\nprint(total)\n\nThe loop runs len(nums) times and adds i² for each index: 0² + 1² = 1, so it prints 1, not n."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "code_m_16",
+    "difficulty": "medium",
+    "category": "coding",
+    "language": "python",
+    "claims": [
+      "task_limit.py dosyası komut satırından aldığı dosya yolunu JSON yapılandırması olarak okur.",
+      "Yapılandırmada limit anahtarı yoksa öntanımlı değer 20'dir.",
+      "Dosya bulunamadığında FileNotFoundError hatası çağıran koda ulaşır.",
+      "Çalışma anında programa verilen settings.json dosyasındaki limit değeri 50'dir."
+    ],
+    "evidence": [
+      "# task_limit.py\nimport json\nimport sys\n\ndef load_limit(path):\n    with open(path, encoding='utf-8') as handle:\n        config = json.load(handle)\n    return config.get('limit', 20)\n\ndef main():\n    print(load_limit(sys.argv[1]))\n\nif __name__ == '__main__':\n    main()\n",
+      "The script accepts a file path as its first command-line argument, loads JSON, and returns 20 when the key is absent. The open call has no exception handler, so a missing file raises FileNotFoundError. The recorded invocation was python task_limit.py settings.json; the contents of settings.json were not included in the log."
+    ],
+    "gold": "unknown"
+  }
+]

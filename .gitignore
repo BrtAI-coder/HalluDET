@@ -33,3 +33,12 @@ tmp/
 
 # Downloaded dataset smoke-test samples
 data/rag/source_smoke/
+
+# Reorganized runtime outputs (source and validation reports stay versioned).
+V1/outputs/
+V2/results/
+
+# Local submission materials and private work history.
+TUBITAK_2027/
+V1_V2_Gecis_Promptlari_ve_Katki_2204A.txt
+V2/*_Ornek_Test_Sonuclari.docx

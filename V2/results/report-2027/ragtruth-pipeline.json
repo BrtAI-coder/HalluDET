@@ -1,0 +1,434 @@
+{
+  "dataset": "RAGTruth-QA-test-100",
+  "subset": "first 20 stratified from fixed sample",
+  "planner": "Qwen/Qwen3.5-0.8B",
+  "planner_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "nli": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+  "nli_revision": "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7",
+  "config": {
+    "max_rounds": 3,
+    "search_limit": 5,
+    "max_pages": 10,
+    "candidate_limit": 20,
+    "evidence_limit": 5,
+    "chunk_words": 200,
+    "overlap_words": 40,
+    "decision_threshold": 0.7,
+    "numeric_checks": false
+  },
+  "search": "snapshot",
+  "model_load_seconds": 11.107529399996565,
+  "planned_cases": 20,
+  "cases": [
+    {
+      "id": "16148",
+      "source_id": "12182",
+      "gold": "support",
+      "prediction": "unknown",
+      "seconds": 28.50753850000183,
+      "claims": 0,
+      "uncovered_answer_text": true,
+      "extraction_errors": [
+        {
+          "stage": "claim_extraction",
+          "type": "PlanningError",
+          "message": "Qwen output failed validation after 2 attempts: Each claim needs one to sixteen source_quotes"
+        }
+      ],
+      "claim_counts": {},
+      "claim_errors": 0,
+      "evidence_counts": []
+    },
+    {
+      "id": "17102",
+      "source_id": "12342",
+      "gold": "contradiction",
+      "prediction": "unknown",
+      "seconds": 45.81511180000234,
+      "claims": 5,
+      "uncovered_answer_text": false,
+      "extraction_errors": [],
+      "claim_counts": {
+        "unknown": 3,
+        "support": 2
+      },
+      "claim_errors": 5,
+      "evidence_counts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "15178",
+      "source_id": "15450",
+      "gold": "contradiction",
+      "prediction": "unknown",
+      "seconds": 18.420803799999703,
+      "claims": 0,
+      "uncovered_answer_text": true,
+      "extraction_errors": [
+        {
+          "stage": "claim_extraction",
+          "type": "PlanningError",
+          "message": "Qwen output failed validation after 2 attempts: Each claim needs one to sixteen source_quotes"
+        }
+      ],
+      "claim_counts": {},
+      "claim_errors": 0,
+      "evidence_counts": []
+    },
+    {
+      "id": "17237",
+      "source_id": "12364",
+      "gold": "support",
+      "prediction": "unknown",
+      "seconds": 39.31855889999861,
+      "claims": 0,
+      "uncovered_answer_text": true,
+      "extraction_errors": [
+        {
+          "stage": "claim_extraction",
+          "type": "PlanningError",
+          "message": "Qwen output failed validation after 2 attempts: Source quote must occur verbatim in the original answer; missing quote: '3. Stir in vanilla extract and chill mix thoroughly, at least 2 hours.'"
+        }
+      ],
+      "claim_counts": {},
+      "claim_errors": 0,
+      "evidence_counts": []
+    },
+    {
+      "id": "15626",
+      "source_id": "15525",
+      "gold": "support",
+      "prediction": "unknown",
+      "seconds": 25.022044500001357,
+      "claims": 3,
+      "uncovered_answer_text": false,
+      "extraction_errors": [],
+      "claim_counts": {
+        "unknown": 1,
+        "support": 2
+      },
+      "claim_errors": 2,
+      "evidence_counts": [
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "15716",
+      "source_id": "15540",
+      "gold": "contradiction",
+      "prediction": "unknown",
+      "seconds": 44.99378770000112,
+      "claims": 5,
+      "uncovered_answer_text": false,
+      "extraction_errors": [],
+      "claim_counts": {
+        "support": 4,
+        "unknown": 1
+      },
+      "claim_errors": 1,
+      "evidence_counts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "15201",
+      "source_id": "15454",
+      "gold": "contradiction",
+      "prediction": "unknown",
+      "seconds": 47.2924966999999,
+      "claims": 0,
+      "uncovered_answer_text": true,
+      "extraction_errors": [
+        {
+          "stage": "claim_extraction",
+          "type": "PlanningError",
+          "message": "Qwen output failed validation after 2 attempts: Model did not finish a valid JSON object within its output budget"
+        }
+      ],
+      "claim_counts": {},
+      "claim_errors": 0,
+      "evidence_counts": []
+    },
+    {
+      "id": "12449",
+      "source_id": "14392",
+      "gold": "unknown",
+      "prediction": "unknown",
+      "seconds": 36.38155529999858,
+      "claims": 0,
+      "uncovered_answer_text": true,
+      "extraction_errors": [
+        {
+          "stage": "claim_extraction",
+          "type": "PlanningError",
+          "message": "Qwen output failed validation after 2 attempts: Each claim needs one to sixteen source_quotes"
+        }
+      ],
+      "claim_counts": {},
+      "claim_errors": 0,
+      "evidence_counts": []
+    },
+    {
+      "id": "14507",
+      "source_id": "15338",
+      "gold": "support",
+      "prediction": "unknown",
+      "seconds": 18.99965119999979,
+      "claims": 0,
+      "uncovered_answer_text": true,
+      "extraction_errors": [
+        {
+          "stage": "claim_extraction",
+          "type": "PlanningError",
+          "message": "Qwen output failed validation after 2 attempts: Each claim needs one to sixteen source_quotes"
+        }
+      ],
+      "claim_counts": {},
+      "claim_errors": 0,
+      "evidence_counts": []
+    },
+    {
+      "id": "17285",
+      "source_id": "12372",
+      "gold": "support",
+      "prediction": "support",
+      "seconds": 21.696745199998986,
+      "claims": 5,
+      "uncovered_answer_text": false,
+      "extraction_errors": [],
+      "claim_counts": {
+        "support": 5
+      },
+      "claim_errors": 0,
+      "evidence_counts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "14846",
+      "source_id": "15395",
+      "gold": "unknown",
+      "prediction": "contradiction",
+      "seconds": 52.790244200001325,
+      "claims": 10,
+      "uncovered_answer_text": true,
+      "extraction_errors": [],
+      "claim_counts": {
+        "unknown": 5,
+        "support": 2,
+        "contradiction": 3
+      },
+      "claim_errors": 9,
+      "evidence_counts": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "16898",
+      "source_id": "12308",
+      "gold": "unknown",
+      "prediction": "unknown",
+      "seconds": 44.0185519000006,
+      "claims": 0,
+      "uncovered_answer_text": true,
+      "extraction_errors": [
+        {
+          "stage": "claim_extraction",
+          "type": "PlanningError",
+          "message": "Qwen output failed validation after 2 attempts: Each claim needs one to sixteen source_quotes"
+        }
+      ],
+      "claim_counts": {},
+      "claim_errors": 0,
+      "evidence_counts": []
+    },
+    {
+      "id": "17519",
+      "source_id": "12414",
+      "gold": "support",
+      "prediction": "unknown",
+      "seconds": 8.983747700000094,
+      "claims": 0,
+      "uncovered_answer_text": true,
+      "extraction_errors": [
+        {
+          "stage": "claim_extraction",
+          "type": "PlanningError",
+          "message": "Qwen output failed validation after 2 attempts: Each claim needs one to sixteen source_quotes"
+        }
+      ],
+      "claim_counts": {},
+      "claim_errors": 0,
+      "evidence_counts": []
+    },
+    {
+      "id": "16798",
+      "source_id": "12291",
+      "gold": "unknown",
+      "prediction": "unknown",
+      "seconds": 68.1540642,
+      "claims": 7,
+      "uncovered_answer_text": true,
+      "extraction_errors": [],
+      "claim_counts": {
+        "support": 4,
+        "unknown": 3
+      },
+      "claim_errors": 4,
+      "evidence_counts": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "17052",
+      "source_id": "12334",
+      "gold": "support",
+      "prediction": "support",
+      "seconds": 35.90464730000167,
+      "claims": 7,
+      "uncovered_answer_text": false,
+      "extraction_errors": [],
+      "claim_counts": {
+        "support": 7
+      },
+      "claim_errors": 0,
+      "evidence_counts": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "13741",
+      "source_id": "15210",
+      "gold": "support",
+      "prediction": "unknown",
+      "seconds": 28.17678159999923,
+      "claims": 0,
+      "uncovered_answer_text": true,
+      "extraction_errors": [
+        {
+          "stage": "claim_extraction",
+          "type": "PlanningError",
+          "message": "Qwen output failed validation after 2 attempts: Each claim needs one to sixteen source_quotes"
+        }
+      ],
+      "claim_counts": {},
+      "claim_errors": 0,
+      "evidence_counts": []
+    },
+    {
+      "id": "17116",
+      "source_id": "12344",
+      "gold": "support",
+      "prediction": "unknown",
+      "seconds": 17.880021999997552,
+      "claims": 0,
+      "uncovered_answer_text": true,
+      "extraction_errors": [
+        {
+          "stage": "claim_extraction",
+          "type": "PlanningError",
+          "message": "Qwen output failed validation after 2 attempts: Each claim needs one to sixteen source_quotes"
+        }
+      ],
+      "claim_counts": {},
+      "claim_errors": 0,
+      "evidence_counts": []
+    },
+    {
+      "id": "14995",
+      "source_id": "15420",
+      "gold": "support",
+      "prediction": "unknown",
+      "seconds": 17.181106300002284,
+      "claims": 0,
+      "uncovered_answer_text": true,
+      "extraction_errors": [
+        {
+          "stage": "claim_extraction",
+          "type": "PlanningError",
+          "message": "Qwen output failed validation after 2 attempts: Each claim needs one to sixteen source_quotes"
+        }
+      ],
+      "claim_counts": {},
+      "claim_errors": 0,
+      "evidence_counts": []
+    },
+    {
+      "id": "16056",
+      "source_id": "12167",
+      "gold": "unknown",
+      "prediction": "support",
+      "seconds": 23.95947960000194,
+      "claims": 3,
+      "uncovered_answer_text": false,
+      "extraction_errors": [],
+      "claim_counts": {
+        "support": 3
+      },
+      "claim_errors": 0,
+      "evidence_counts": [
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "14295",
+      "source_id": "15302",
+      "gold": "unknown",
+      "prediction": "unknown",
+      "seconds": 46.09862969999813,
+      "claims": 5,
+      "uncovered_answer_text": false,
+      "extraction_errors": [],
+      "claim_counts": {
+        "unknown": 2,
+        "support": 3
+      },
+      "claim_errors": 4,
+      "evidence_counts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    }
+  ]
+}

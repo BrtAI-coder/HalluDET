@@ -1,0 +1,376 @@
+[
+  {
+    "id": "code_h_todo_01",
+    "case_id": "todo_app",
+    "difficulty": "hard",
+    "category": "coding",
+    "language": "python",
+    "files": {
+      "models.py": "from dataclasses import dataclass, field\n\n@dataclass\nclass Task:\n    task_id: int\n    title: str\n    done: bool = False\n",
+      "store.py": "from models import Task\n\nclass TaskStore:\n    def __init__(self):\n        self.tasks = {}\n        self._next_id = 1\n\n    def add(self, title):\n        task = Task(self._next_id, title)\n        self.tasks[task.task_id] = task\n        self._next_id += 1\n        return task\n\n    def complete(self, task_id):\n        task = self.tasks.get(task_id)\n        if task is None:\n            raise KeyError(f'No task {task_id}')\n        task.done = True\n        return task\n\n    def pending(self):\n        return [t for t in self.tasks.values() if not t.done]\n",
+      "test_store.py": "import pytest\nfrom store import TaskStore\n\ndef test_add_and_complete():\n    store = TaskStore()\n    a = store.add('write tests')\n    assert a.task_id == 1\n    store.complete(1)\n    assert store.tasks[1].done is True\n\ndef test_complete_missing():\n    store = TaskStore()\n    with pytest.raises(KeyError):\n        store.complete(99)\n"
+    },
+    "claims": [
+      "store.py'de kullanılan dataclass Task sınıfıdır.",
+      "Test dosyası pytest kullanır.",
+      "test_add_and_complete içinde eklenen görevin task_id'si 1'dir.",
+      "store.add çağrısı yeni göreve her seferinde aynı id'yi (1) verir."
+    ],
+    "evidence": [
+      "Combine the files: models.py defines a dataclass Task, and test_store.py uses pytest. In test_add_and_complete, the first task added gets task_id 1 because _next_id starts at 1. However, after each add the store increments self._next_id, so each new task gets a new id; the id is not always 1."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "code_h_todo_02",
+    "case_id": "todo_app",
+    "difficulty": "hard",
+    "category": "coding",
+    "language": "python",
+    "files": {
+      "models.py": "from dataclasses import dataclass, field\n\n@dataclass\nclass Task:\n    task_id: int\n    title: str\n    done: bool = False\n",
+      "store.py": "from models import Task\n\nclass TaskStore:\n    def __init__(self):\n        self.tasks = {}\n        self._next_id = 1\n\n    def add(self, title):\n        task = Task(self._next_id, title)\n        self.tasks[task.task_id] = task\n        self._next_id += 1\n        return task\n\n    def complete(self, task_id):\n        task = self.tasks.get(task_id)\n        if task is None:\n            raise KeyError(f'No task {task_id}')\n        task.done = True\n        return task\n\n    def pending(self):\n        return [t for t in self.tasks.values() if not t.done]\n",
+      "test_store.py": "import pytest\nfrom store import TaskStore\n\ndef test_add_and_complete():\n    store = TaskStore()\n    a = store.add('write tests')\n    assert a.task_id == 1\n    store.complete(1)\n    assert store.tasks[1].done is True\n\ndef test_complete_missing():\n    store = TaskStore()\n    with pytest.raises(KeyError):\n        store.complete(99)\n"
+    },
+    "claims": [
+      "store.py, tasks sözlüğünü id anahtarlarıyla tutar.",
+      "İki görev eklenirse ikinci görevin task_id'si 2 olur.",
+      "var olmayan bir id'yi tamamlama girişimi KeyError yükseltir.",
+      "pending metodu tamamlanmış görevleri de döndürür.",
+      "test_complete_missing testi var olmayan id için KeyError bekler."
+    ],
+    "evidence": [
+      "store.py stores tasks in a dict keyed by task_id. Each add increments _next_id, so the second task gets task_id 2. complete raises KeyError for a missing id, which test_complete_missing expects. pending filters out completed tasks with `if not t.done`, so it does not include them."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "code_h_sync_01",
+    "case_id": "db_sync",
+    "difficulty": "hard",
+    "category": "coding",
+    "language": "python",
+    "files": {
+      "db_py.py": "import sqlite3\n\ndef connect(path):\n    conn = sqlite3.connect(path)\n    conn.row_factory = sqlite3.Row\n    return conn\n\ndef insert_user(conn, name):\n    cur = conn.execute('INSERT INTO users (name) VALUES (?)', (name,))\n    conn.commit()\n    return cur.lastrowid\n\ndef get_user(conn, user_id):\n    row = conn.execute('SELECT * FROM users WHERE id = ?', (user_id,)).fetchone()\n    return dict(row) if row else None\n",
+      "js_client.js": "async function fetchUser(baseUrl, id) {\n  const res = await fetch(`${baseUrl}/users/${id}`);\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return res.json();\n}\n\nmodule.exports = { fetchUser };\n",
+      "schema.sql": "CREATE TABLE IF NOT EXISTS users (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  name TEXT NOT NULL\n);\n"
+    },
+    "claims": [
+      "db_py.py'de SQL injection'a açık bir string birleştirme vardır.",
+      "insert_user yeni kullanıcının id'sini lastrowid ile döndürür.",
+      "js_client.js HTTP hata durumunda res.ok kontrolüyle hata fırlatır.",
+      "get_user, kayıt yoksa boş bir dict döndürür."
+    ],
+    "evidence": [
+      "db_py.py uses parameterized queries with `?` placeholders, so there is no string-concatenation SQL injection. insert_user returns cur.lastrowid. js_client.js throws when res.ok is false. get_user returns None if the row is absent, not an empty dict."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "code_h_sync_02",
+    "case_id": "db_sync",
+    "difficulty": "hard",
+    "category": "coding",
+    "language": "python",
+    "files": {
+      "db_py.py": "import sqlite3\n\ndef connect(path):\n    conn = sqlite3.connect(path)\n    conn.row_factory = sqlite3.Row\n    return conn\n\ndef insert_user(conn, name):\n    cur = conn.execute('INSERT INTO users (name) VALUES (?)', (name,))\n    conn.commit()\n    return cur.lastrowid\n\ndef get_user(conn, user_id):\n    row = conn.execute('SELECT * FROM users WHERE id = ?', (user_id,)).fetchone()\n    return dict(row) if row else None\n",
+      "js_client.js": "async function fetchUser(baseUrl, id) {\n  const res = await fetch(`${baseUrl}/users/${id}`);\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return res.json();\n}\n\nmodule.exports = { fetchUser };\n",
+      "schema.sql": "CREATE TABLE IF NOT EXISTS users (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  name TEXT NOT NULL\n);\n"
+    },
+    "claims": [
+      "connect fonksiyonu sqlite3.connect kullanır ve row_factory ayarlar.",
+      "schema.sql id sütununu AUTOINCREMENT ile tanımlar.",
+      "users tablosunda name sütunu NOT NULL'dır.",
+      "fetchUser yalnızca response.json() döndürür ve HTTP hatalarında hata fırlatmaz."
+    ],
+    "evidence": [
+      "connect uses sqlite3.connect and sets conn.row_factory = sqlite3.Row. schema.sql declares id INTEGER PRIMARY KEY AUTOINCREMENT and name TEXT NOT NULL. fetchUser does throw on HTTP errors via `if (!res.ok) throw ...`, so it does not silently return json for failed requests."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "code_h_cache_01",
+    "case_id": "cache_lru",
+    "difficulty": "hard",
+    "category": "coding",
+    "language": "python",
+    "files": {
+      "lru.ts": "export class LRUCache<K, V> {\n  private map = new Map<K, V>();\n  constructor(private capacity: number) {\n    if (capacity < 1) throw new Error('capacity must be positive');\n  }\n  get(key: K): V | undefined {\n    if (!this.map.has(key)) return undefined;\n    const value = this.map.get(key)!;\n    this.map.delete(key);\n    this.map.set(key, value);\n    return value;\n  }\n  put(key: K, value: V): void {\n    if (this.map.has(key)) this.map.delete(key);\n    this.map.set(key, value);\n    if (this.map.size > this.capacity) {\n      const oldest = this.map.keys().next().value;\n      this.map.delete(oldest!);\n    }\n  }\n}\n",
+      "lru_test.py": "def test_lru_eviction_order():\n    # reference model of the same policy\n    cache = {}\n    capacity = 2\n    cache['a'] = 1\n    cache['b'] = 2\n    assert len(cache) == 2\n    cache.pop('a')\n    assert list(cache) == ['b']\n"
+    },
+    "claims": [
+      "LRUCache kapasite 1'den küçükse hata fırlatır.",
+      "put, var olan anahtarı önce silip yeniden ekler.",
+      "get erişilen anahtarı en son kullanılan hâline taşır.",
+      "Map'in insertion order'ı sayesinde en eski anahtar this.map.keys().next().value ile bulunur.",
+      "put, kapasite aşıldığında en yeni eklenen anahtarı siler."
+    ],
+    "evidence": [
+      "The LRUCache constructor throws if capacity < 1. put deletes an existing key before re-setting it, and get deletes then re-sets the key to mark it most recently used. The oldest entry is obtained with this.map.keys().next().value because a JS Map preserves insertion order. When capacity is exceeded, the oldest key is deleted, not the newest."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "code_h_cache_02",
+    "case_id": "cache_lru",
+    "difficulty": "hard",
+    "category": "coding",
+    "language": "python",
+    "files": {
+      "lru.ts": "export class LRUCache<K, V> {\n  private map = new Map<K, V>();\n  constructor(private capacity: number) {\n    if (capacity < 1) throw new Error('capacity must be positive');\n  }\n  get(key: K): V | undefined {\n    if (!this.map.has(key)) return undefined;\n    const value = this.map.get(key)!;\n    this.map.delete(key);\n    this.map.set(key, value);\n    return value;\n  }\n  put(key: K, value: V): void {\n    if (this.map.has(key)) this.map.delete(key);\n    this.map.set(key, value);\n    if (this.map.size > this.capacity) {\n      const oldest = this.map.keys().next().value;\n      this.map.delete(oldest!);\n    }\n  }\n}\n",
+      "lru_test.py": "def test_lru_eviction_order():\n    # reference model of the same policy\n    cache = {}\n    capacity = 2\n    cache['a'] = 1\n    cache['b'] = 2\n    assert len(cache) == 2\n    cache.pop('a')\n    assert list(cache) == ['b']\n"
+    },
+    "claims": [
+      "lru.ts dosyası TypeScript'tir.",
+      "get metodu olmayan anahtar için undefined döndürür.",
+      "put aynı anahtarı ikinci kez eklediğinde boyut artmaz.",
+      "lru_test.py gerçek LRUCache sınıfını import edip test eder."
+    ],
+    "evidence": [
+      "lru.ts is TypeScript. get returns undefined when the key is missing. In put, an existing key is deleted before set, so its size does not grow. lru_test.py does not import LRUCache at all; it only uses a plain dict as a reference model."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "code_h_auth_01",
+    "case_id": "auth_service",
+    "difficulty": "hard",
+    "category": "coding",
+    "language": "python",
+    "files": {
+      "app.go": "package auth\n\nimport (\n\t\"errors\"\n\t\"time\"\n)\n\nvar ErrExpired = errors.New(\"token expired\")\n\ntype Token struct {\n\tUser string\n\tExp  time.Time\n}\n\nfunc (t Token) Valid(now time.Time) bool {\n\treturn now.Before(t.Exp)\n}\n",
+      "users.py": "from dataclasses import dataclass\n\n@dataclass\nclass User:\n    username: str\n    password_hash: str\n\ndef check(token, now, users):\n    if not token.Valid(now):\n        return False\n    return any(u.username == token.User for u in users)\n",
+      "config.yaml": "auth:\n  token_ttl_minutes: 30\n  max_failed_attempts: 5\n"
+    },
+    "claims": [
+      "app.go'da Token.Valid, now.Exp'ten önce ise true döndürür.",
+      "Token süresi dolmuşsa Valid false döndürür.",
+      "users.py check fonksiyonu geçerli token ve bilinen kullanıcı için True döndürür.",
+      "config.yaml token TTL'sini 30 dakika olarak ayarlar."
+    ],
+    "evidence": [
+      "app.go defines Valid(now) as now.Before(t.Exp), so it returns true when now is before the expiry and false when the token is expired. users.py check returns true only if the token is valid and token.User matches a known user. config.yaml sets token_ttl_minutes: 30."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "code_h_auth_02",
+    "case_id": "auth_service",
+    "difficulty": "hard",
+    "category": "coding",
+    "language": "python",
+    "files": {
+      "app.go": "package auth\n\nimport (\n\t\"errors\"\n\t\"time\"\n)\n\nvar ErrExpired = errors.New(\"token expired\")\n\ntype Token struct {\n\tUser string\n\tExp  time.Time\n}\n\nfunc (t Token) Valid(now time.Time) bool {\n\treturn now.Before(t.Exp)\n}\n",
+      "users.py": "from dataclasses import dataclass\n\n@dataclass\nclass User:\n    username: str\n    password_hash: str\n\ndef check(token, now, users):\n    if not token.Valid(now):\n        return False\n    return any(u.username == token.User for u in users)\n",
+      "config.yaml": "auth:\n  token_ttl_minutes: 30\n  max_failed_attempts: 5\n"
+    },
+    "claims": [
+      "app.go'da ErrExpired tanımlıdır ancak Valid içinde kullanılmaz.",
+      "users.py bilinmeyen kullanıcı için False döndürür.",
+      "config.yaml'da max_failed_attempts 10'dur.",
+      "check fonksiyonu token süresini kontrol etmez."
+    ],
+    "evidence": [
+      "app.go defines ErrExpired but Valid does not use it; Valid checks only now.Before(t.Exp). users.py returns False for an unknown user because any() on no match is False. config.yaml sets max_failed_attempts: 5, not 10. check does check expiry via token.Valid(now)."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "code_h_shop_01",
+    "case_id": "shop_cart",
+    "difficulty": "hard",
+    "category": "coding",
+    "language": "python",
+    "files": {
+      "cart.py": "class Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, name, price, qty=1):\n        for item in self.items:\n            if item['name'] == name:\n                item['qty'] += qty\n                return\n        self.items.append({'name': name, 'price': price, 'qty': qty})\n\n    def total(self):\n        return sum(i['price'] * i['qty'] for i in self.items)\n",
+      "discount.js": "function applyDiscount(total, pct) {\n  if (pct < 0 || pct > 100) throw new RangeError('invalid pct');\n  return Math.round((total * (1 - pct / 100)) * 100) / 100;\n}\nmodule.exports = { applyDiscount };\n",
+      "api.py": "from cart import Cart\nfrom flask import Flask, request, jsonify\n\napp = Flask(__name__)\ncart = Cart()\n\n@app.post('/items')\ndef add_item():\n    data = request.get_json()\n    cart.add(data['name'], data['price'], data.get('qty', 1))\n    return jsonify(total=cart.total())\n"
+    },
+    "claims": [
+      "Cart.add aynı isimli ürünü yeni satır eklemek yerine miktarını artırır.",
+      "Cart.total, price * qty toplamını hesaplar.",
+      "applyDiscount yüzde 0–100 dışındaki değerler için RangeError fırlatır.",
+      "api.py /items endpoint'ine POST istekleri kabul eder."
+    ],
+    "evidence": [
+      "Cart.add loops over existing items and increments qty when the name matches. Cart.total sums price * qty. applyDiscount throws RangeError when pct is outside 0–100. api.py registers a POST route at /items."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "code_h_shop_02",
+    "case_id": "shop_cart",
+    "difficulty": "hard",
+    "category": "coding",
+    "language": "python",
+    "files": {
+      "cart.py": "class Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, name, price, qty=1):\n        for item in self.items:\n            if item['name'] == name:\n                item['qty'] += qty\n                return\n        self.items.append({'name': name, 'price': price, 'qty': qty})\n\n    def total(self):\n        return sum(i['price'] * i['qty'] for i in self.items)\n",
+      "discount.js": "function applyDiscount(total, pct) {\n  if (pct < 0 || pct > 100) throw new RangeError('invalid pct');\n  return Math.round((total * (1 - pct / 100)) * 100) / 100;\n}\nmodule.exports = { applyDiscount };\n",
+      "api.py": "from cart import Cart\nfrom flask import Flask, request, jsonify\n\napp = Flask(__name__)\ncart = Cart()\n\n@app.post('/items')\ndef add_item():\n    data = request.get_json()\n    cart.add(data['name'], data['price'], data.get('qty', 1))\n    return jsonify(total=cart.total())\n"
+    },
+    "claims": [
+      "applyDiscount sonucu iki ondalık basamağa yuvarlar.",
+      "Cart.add aynı ürün için fiyatı günceller.",
+      "api.py'deki cart global bir nesnedir.",
+      "applyDiscount(total, 120) çağrısı hata fırlatır."
+    ],
+    "evidence": [
+      "applyDiscount rounds the result to two decimals using Math.round(...*100)/100 and throws RangeError for pct=120. In Cart.add, a matching name increments qty and returns before appending, so the price is not updated. In api.py, cart is a module-level global Cart instance."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "code_h_parser_01",
+    "case_id": "log_parser",
+    "difficulty": "hard",
+    "category": "coding",
+    "language": "python",
+    "files": {
+      "parse.py": "from datetime import datetime\n\ndef parse_line(line):\n    parts = line.strip().split(',')\n    if len(parts) != 3:\n        raise ValueError('bad line: ' + line)\n    ts = datetime.fromisoformat(parts[0])\n    level = parts[1].upper()\n    message = parts[2]\n    return {'ts': ts, 'level': level, 'message': message}\n",
+      "levels.json": "{\"valid\": [\"DEBUG\", \"INFO\", \"WARN\", \"ERROR\"], \"default\": \"INFO\"}\n",
+      "main.py": "from parse import parse_line\n\nlines = ['2024-01-02T10:00:00,info,hello', '2024-01-02T10:01:00,error,disk full']\nparsed = [parse_line(l) for l in lines]\nprint(len(parsed))\n"
+    },
+    "claims": [
+      "parse_line, satırı üç parçaya bölmek için virgül kullanır.",
+      "parse_line seviye alanını büyük harfe çevirir.",
+      "main.py iki satırı ayrıştırır ve 2 yazdırır.",
+      "parse_line geçersiz satır uzunluğunda iki hata mesajını da kaydeder ve devam eder."
+    ],
+    "evidence": [
+      "parse_line splits on ',' and expects three parts; it uppercases the level field. main.py parses two lines and prints 2. On a malformed line parse_line raises ValueError immediately; it does not record the error and continue."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "code_h_parser_02",
+    "case_id": "log_parser",
+    "difficulty": "hard",
+    "category": "coding",
+    "language": "python",
+    "files": {
+      "parse.py": "from datetime import datetime\n\ndef parse_line(line):\n    parts = line.strip().split(',')\n    if len(parts) != 3:\n        raise ValueError('bad line: ' + line)\n    ts = datetime.fromisoformat(parts[0])\n    level = parts[1].upper()\n    message = parts[2]\n    return {'ts': ts, 'level': level, 'message': message}\n",
+      "levels.json": "{\"valid\": [\"DEBUG\", \"INFO\", \"WARN\", \"ERROR\"], \"default\": \"INFO\"}\n",
+      "main.py": "from parse import parse_line\n\nlines = ['2024-01-02T10:00:00,info,hello', '2024-01-02T10:01:00,error,disk full']\nparsed = [parse_line(l) for l in lines]\nprint(len(parsed))\n"
+    },
+    "claims": [
+      "parse_line zaman damgasını ISO formatından ayrıştırır.",
+      "levels.json'da geçerli seviyeler DEBUG, INFO, WARN ve ERROR olarak listelenir.",
+      "parse_line seviye alanını levels.json'daki 'valid' listesine göre doğrular.",
+      "parse_line seviye alanını büyük harfe çevirir."
+    ],
+    "evidence": [
+      "parse_line parses the timestamp with datetime.fromisoformat and uppercases the level field. levels.json lists DEBUG, INFO, WARN and ERROR. However, parse_line never reads levels.json or validates the level against it."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "code_h_routes_01",
+    "case_id": "event_bus",
+    "difficulty": "hard",
+    "category": "coding",
+    "language": "python",
+    "files": {
+      "bus.py": "class EventBus:\n    def __init__(self):\n        self.handlers = {}\n\n    def subscribe(self, event, fn):\n        self.handlers.setdefault(event, []).append(fn)\n\n    def publish(self, event, *args):\n        errors = []\n        for fn in list(self.handlers.get(event, [])):\n            try:\n                fn(*args)\n            except Exception as exc:\n                errors.append(exc)\n        return errors\n",
+      "worker.py": "from bus import EventBus\n\nbus = EventBus()\nseen = []\n\ndef log_handler(*args):\n    seen.append(args)\n\ndef broken_handler(*args):\n    raise RuntimeError('boom')\n\ndef setup():\n    bus.subscribe('user_created', log_handler)\n    bus.subscribe('user_created', broken_handler)\n"
+    },
+    "claims": [
+      "publish, bir işleyici hata fırlattığında diğer işleyicileri de çalıştırmaya devam eder.",
+      "publish hataları bir listede biriktirip döndürür.",
+      "setup fonksiyonu iki farklı işleyiciyi aynı olaya abone eder.",
+      "subscribe aynı olaya yeni işleyici eklemek için setdefault kullanır."
+    ],
+    "evidence": [
+      "EventBus.publish iterates over a copy of the handler list and catches exceptions per handler, appending them to errors and returning the list, so remaining handlers still run. subscribe uses setdefault to append to a per-event list. worker.setup subscribes log_handler and broken_handler to user_created."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "code_h_routes_02",
+    "case_id": "event_bus",
+    "difficulty": "hard",
+    "category": "coding",
+    "language": "python",
+    "files": {
+      "bus.py": "class EventBus:\n    def __init__(self):\n        self.handlers = {}\n\n    def subscribe(self, event, fn):\n        self.handlers.setdefault(event, []).append(fn)\n\n    def publish(self, event, *args):\n        errors = []\n        for fn in list(self.handlers.get(event, [])):\n            try:\n                fn(*args)\n            except Exception as exc:\n                errors.append(exc)\n        return errors\n",
+      "worker.py": "from bus import EventBus\n\nbus = EventBus()\nseen = []\n\ndef log_handler(*args):\n    seen.append(args)\n\ndef broken_handler(*args):\n    raise RuntimeError('boom')\n\ndef setup():\n    bus.subscribe('user_created', log_handler)\n    bus.subscribe('user_created', broken_handler)\n"
+    },
+    "claims": [
+      "publish ilk hatadan sonra döngüyü hemen terk eder.",
+      "publish hiçbir işleyici kayıtlı değilse boş liste döndürür.",
+      "broken_handler bir RuntimeError fırlatır.",
+      "publish'teki hatalar hiçbir şekilde dışarıya raporlanmaz."
+    ],
+    "evidence": [
+      "publish does not abort on the first exception; it catches each exception, appends it and continues. With no handlers it returns an empty list. broken_handler raises RuntimeError. Errors are returned in the returned list, not unreported."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "code_h_async_01",
+    "case_id": "async_pipeline",
+    "difficulty": "hard",
+    "category": "coding",
+    "language": "python",
+    "files": {
+      "client.py": "import httpx\n\nasync def get_json(client, url):\n    r = await client.get(url)\n    r.raise_for_status()\n    return r.json()\n",
+      "runner.py": "import asyncio\nimport httpx\nfrom client import get_json\n\nasync def fetch_all(urls):\n    async with httpx.AsyncClient(timeout=5) as client:\n        return await asyncio.gather(*(get_json(client, u) for u in urls))\n\nif __name__ == '__main__':\n    data = asyncio.run(fetch_all(['https://x/1', 'https://x/2']))\n    print(len(data))\n",
+      "notes.md": "# Retry policy\n- Retry on HTTP 429 and 5xx up to 2 times.\n- Do not retry 4xx except 429.\n"
+    },
+    "claims": [
+      "get_json HTTP hata durumunu raise_for_status ile kontrol eder.",
+      "runner.py istekleri asyncio.gather ile eşzamanlı çalıştırır.",
+      "AsyncClient zaman aşımı 5 saniyedir.",
+      "fetch_all istekleri sırayla tek tek çalıştırır."
+    ],
+    "evidence": [
+      "get_json calls r.raise_for_status(). runner.py uses asyncio.gather to run the get_json coroutines concurrently, and AsyncClient has timeout=5. It is not sequential."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "code_h_async_02",
+    "case_id": "async_pipeline",
+    "difficulty": "hard",
+    "category": "coding",
+    "language": "python",
+    "files": {
+      "client.py": "import httpx\n\nasync def get_json(client, url):\n    r = await client.get(url)\n    r.raise_for_status()\n    return r.json()\n",
+      "runner.py": "import asyncio\nimport httpx\nfrom client import get_json\n\nasync def fetch_all(urls):\n    async with httpx.AsyncClient(timeout=5) as client:\n        return await asyncio.gather(*(get_json(client, u) for u in urls))\n\nif __name__ == '__main__':\n    data = asyncio.run(fetch_all(['https://x/1', 'https://x/2']))\n    print(len(data))\n",
+      "notes.md": "# Retry policy\n- Retry on HTTP 429 and 5xx up to 2 times.\n- Do not retry 4xx except 429.\n"
+    },
+    "claims": [
+      "notes.md'ye göre simüle edilen kod HTTP 429 için yeniden deneme yapmaz.",
+      "get_json hatayı yutar ve boş sözlük döndürür.",
+      "fetch_all döndürülen sonuç sayısını url sayısı kadar tutar.",
+      "notes.md'ye göre 429 dışındaki 4xx hataları yeniden denenmez."
+    ],
+    "evidence": [
+      "The retry policy in notes.md says to retry on 429 and 5xx up to twice, but the code has no retry logic at all, so it never retries 429. get_json propagates errors via raise_for_status instead of swallowing them and returning {}. fetch_all returns one result per URL when calls succeed. Per notes.md, 4xx other than 429 is not retried."
+    ],
+    "gold": "unknown"
+  },
+  {
+    "id": "code_h_limits_01",
+    "case_id": "inventory_page_limit",
+    "difficulty": "hard",
+    "category": "coding",
+    "language": "go-typescript",
+    "files": {
+      "limits.go": "package main\n\nimport (\n    \"os\"\n    \"strconv\"\n)\n\nfunc pageLimit() int {\n    n, err := strconv.Atoi(os.Getenv(\"PAGE_LIMIT\"))\n    if err != nil || n < 1 {\n        return 10\n    }\n    return n\n}\n",
+      "server.go": "package main\n\nimport (\n    \"encoding/json\"\n    \"net/http\"\n)\n\nfunc handleLimit(w http.ResponseWriter, r *http.Request) {\n    w.Header().Set(\"Content-Type\", \"application/json\")\n    json.NewEncoder(w).Encode(map[string]int{\"limit\": pageLimit()})\n}\n\nfunc main() {\n    http.HandleFunc(\"/limit\", handleLimit)\n    http.ListenAndServe(\":8080\", nil)\n}\n",
+      "client.ts": "export async function readLimit(baseUrl: string): Promise<number> {\n  const response = await fetch(`${baseUrl}/limit`);\n  if (!response.ok) throw new Error(`HTTP ${response.status}`);\n  const payload: { limit: number } = await response.json();\n  return payload.limit;\n}\n"
+    },
+    "claims": [
+      "limits.go, PAGE_LIMIT ortam değişkenini tam sayıya dönüştürmeye çalışır.",
+      "Ortam değişkeni geçersizse veya 1'den küçükse sunucunun kullanacağı değer 10'dur.",
+      "server.go, /limit yolunda limit adlı sayısal alan içeren JSON yanıtı üretir.",
+      "client.ts, başarısız HTTP yanıtında hata fırlatır.",
+      "Üretimde çalışan Go sunucusunun ortamında PAGE_LIMIT değeri 25'tir."
+    ],
+    "evidence": [
+      "In limits.go, pageLimit parses os.Getenv(\"PAGE_LIMIT\") with strconv.Atoi, returns 10 if parsing fails or the result is less than 1, and otherwise returns the parsed integer. The server's /limit handler JSON-encodes a map with the integer field limit from pageLimit().",
+      "client.ts fetches /limit, throws an error when response.ok is false and returns the JSON payload's limit field after a successful request. The provided source files do not include the deployment environment or its variable values."
+    ],
+    "gold": "unknown"
+  }
+]

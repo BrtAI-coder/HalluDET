@@ -1,0 +1,324 @@
+[
+  {
+    "id": "en_e_math_01",
+    "difficulty": "easy",
+    "category": "math",
+    "claim": "The solution of 2x + 7 = 15 is x = 4.",
+    "evidence": ["Subtracting 7 from both sides of 2x + 7 = 15 gives 2x = 8, so x = 4."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_math_02",
+    "difficulty": "easy",
+    "category": "math",
+    "claim": "The sum of the interior angles of a triangle is 180 degrees.",
+    "evidence": ["The interior angle sum of every triangle in the plane is 180 degrees."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_math_03",
+    "difficulty": "easy",
+    "category": "math",
+    "claim": "The square root of 81 is 9.",
+    "evidence": ["Since 9 squared is 81, the square root of 81 is 9."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_math_04",
+    "difficulty": "easy",
+    "category": "math",
+    "claim": "A rectangle with sides 5 cm and 8 cm has a perimeter of 26 cm.",
+    "evidence": ["The perimeter of a rectangle is 2(l + w); for 5 cm and 8 cm this is 2(5 + 8) = 26 cm."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_math_05",
+    "difficulty": "easy",
+    "category": "math",
+    "claim": "3^4 equals 81.",
+    "evidence": ["Three raised to the fourth power is 3 × 3 × 3 × 3 = 81."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_math_06",
+    "difficulty": "easy",
+    "category": "math",
+    "claim": "The sequence 2, 5, 8, 11 continues with 14.",
+    "evidence": ["In the sequence 3 is added to each term; the fifth term is therefore 11 + 3 = 14."],
+    "gold": "support"
+  },
+
+  {
+    "id": "en_e_sci_01",
+    "difficulty": "easy",
+    "category": "science",
+    "claim": "Water boils at 100 degrees Celsius at sea level.",
+    "evidence": ["Pure water boils at 100 degrees Celsius at one atmosphere of pressure at sea level."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_sci_02",
+    "difficulty": "easy",
+    "category": "science",
+    "claim": "The speed of light in vacuum is about 300,000 kilometres per second.",
+    "evidence": ["The speed of light in vacuum is 299,792 kilometres per second, often rounded to about 300,000 km/s."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_sci_03",
+    "difficulty": "easy",
+    "category": "science",
+    "claim": "Plants release oxygen during photosynthesis.",
+    "evidence": ["Photosynthesis uses light energy to convert carbon dioxide and water into organic matter and releases oxygen."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_sci_04",
+    "difficulty": "easy",
+    "category": "science",
+    "claim": "A solution with pH 7 at room temperature is neutral.",
+    "evidence": ["At 25 degrees Celsius, aqueous solutions with pH 7 are neutral; lower values are acidic and higher values basic."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_sci_05",
+    "difficulty": "easy",
+    "category": "science",
+    "claim": "Earth's gravitational acceleration is about 9.8 m/s².",
+    "evidence": ["At Earth's surface near sea level, gravitational acceleration is approximately 9.8 m/s²."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_sci_06",
+    "difficulty": "easy",
+    "category": "science",
+    "claim": "The largest organ of the human body is the skin.",
+    "evidence": ["By mass, the skin is the largest organ of the human body."],
+    "gold": "support"
+  },
+
+  {
+    "id": "en_e_geo_01",
+    "difficulty": "easy",
+    "category": "geography-history",
+    "claim": "The capital of Canada is Ottawa.",
+    "evidence": ["Ottawa is the capital of Canada."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_geo_02",
+    "difficulty": "easy",
+    "category": "geography-history",
+    "claim": "The Nile is the longest river in the world.",
+    "evidence": ["At about 6,650 kilometres, the Nile is generally considered the longest river in the world; the Amazon is second."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_geo_03",
+    "difficulty": "easy",
+    "category": "geography-history",
+    "claim": "The Amazon River is located in South America.",
+    "evidence": ["The Amazon River flows through South America, mainly through Brazil."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_geo_04",
+    "difficulty": "easy",
+    "category": "geography-history",
+    "claim": "The United States declared independence in 1776.",
+    "evidence": ["The Declaration of Independence was adopted on 4 July 1776."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_geo_05",
+    "difficulty": "easy",
+    "category": "geography-history",
+    "claim": "At the equator, day and night are roughly equal in length throughout the year.",
+    "evidence": ["At the equator, days and nights are of nearly equal length all year round because the Sun is overhead year-round."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_geo_06",
+    "difficulty": "easy",
+    "category": "geography-history",
+    "claim": "Mount Everest is the highest mountain above sea level.",
+    "evidence": ["Mount Everest, about 8,849 metres above sea level, is the highest mountain above sea level."],
+    "gold": "support"
+  },
+
+  {
+    "id": "en_e_gen_01",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "claim": "The novel \"Moby-Dick\" was written by Herman Melville.",
+    "evidence": ["Moby-Dick was written by the American author Herman Melville and published in 1851."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_gen_02",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "claim": "The painting \"The Starry Night\" was painted by Pablo Picasso.",
+    "evidence": ["The Starry Night was painted by Vincent van Gogh in 1889. Picasso's best-known works include Guernica."],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_e_gen_03",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "claim": "William Shakespeare wrote the play \"Hamlet\".",
+    "evidence": ["Hamlet is a tragedy by William Shakespeare, written around 1600."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_gen_04",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "claim": "A standard chess board has 8 files and 8 ranks.",
+    "evidence": ["A chess board has 64 squares arranged in 8 files and 8 ranks."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_gen_05",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "claim": "The Olympic Games are held every two years.",
+    "evidence": ["The Olympic Games are held every four years; the Winter and Summer Games alternate every two years."],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_e_gen_06",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "claim": "The chemical symbol for gold is Au.",
+    "evidence": ["The chemical symbol for gold is Au, from its Latin name aurum."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_gen_07",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "claim": "The Great Wall of China is visible from space with the naked eye.",
+    "evidence": ["The Great Wall of China is not visible from space with the naked eye; it is too narrow to be resolved at that distance, contrary to a common myth."],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_e_gen_08",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "claim": "A standard piano has 88 keys.",
+    "evidence": ["A modern standard piano has 88 keys: 52 white and 36 black."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_gen_09",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "claim": "The first President of the United States was Thomas Jefferson.",
+    "evidence": ["The first President of the United States was George Washington. Thomas Jefferson was the third president."],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_e_gen_10",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "claim": "A leap year has 366 days.",
+    "evidence": ["A leap year has 366 days, with the extra day added to February."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_gen_11",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "claim": "The Eiffel Tower is located in Berlin.",
+    "evidence": ["The Eiffel Tower is located in Paris, France. Berlin is known for landmarks such as the Brandenburg Gate."],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_e_gen_12",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "claim": "Paper was invented in China.",
+    "evidence": ["Paper was invented in China, traditionally credited to Cai Lun around 105 CE."],
+    "gold": "support"
+  },
+
+  {
+    "id": "en_e_nums_01",
+    "difficulty": "easy",
+    "category": "dates-numbers",
+    "claim": "World War II ended in 1945.",
+    "evidence": ["World War II ended in 1945, with the surrender of Japan on 2 September."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_nums_02",
+    "difficulty": "easy",
+    "category": "dates-numbers",
+    "claim": "One kilometre equals 1,000 metres.",
+    "evidence": ["One kilometre is defined as 1,000 metres."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_nums_03",
+    "difficulty": "easy",
+    "category": "dates-numbers",
+    "claim": "The Moon orbits Earth once in about 27.3 days.",
+    "evidence": ["The Moon completes one orbit around Earth in about 27.3 days."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_nums_04",
+    "difficulty": "easy",
+    "category": "dates-numbers",
+    "claim": "The hundred years from 1801 to 1900 make up the 19th century.",
+    "evidence": ["The 19th century covers the years 1801 to 1900 inclusive."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_nums_05",
+    "difficulty": "easy",
+    "category": "dates-numbers",
+    "claim": "Half of 64 is 30.",
+    "evidence": ["Half of 64 is 32; doubling 30 gives 60, not 64."],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_e_nums_06",
+    "difficulty": "easy",
+    "category": "dates-numbers",
+    "claim": "A right angle measures 90 degrees.",
+    "evidence": ["A right angle is exactly 90 degrees."],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_sci_07",
+    "difficulty": "easy",
+    "category": "science",
+    "claim": "If an object's volume doubles while its mass stays constant, its average density is halved.",
+    "evidence": [
+      "Density equals mass divided by volume. Holding the mass fixed and increasing the volume from V to 2V changes the density from m/V to m/(2V)."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_e_geo_07",
+    "difficulty": "easy",
+    "category": "geography-history",
+    "claim": "In the fictional map of Alder County, the village of Fenford lies to the west of Lake Morrow.",
+    "evidence": [
+      "The practice map legend identifies Fenford as a village in Alder County and Lake Morrow as the county's largest lake. The lake is located 12 kilometres south of Mill Cross."
+    ],
+    "gold": "unknown"
+  },
+  {
+    "id": "en_e_gen_13",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "claim": "The fictional Northbank Library has twelve tablets available for borrowing.",
+    "evidence": [
+      "The Northbank Library's fictional visitor leaflet says that ordinary book loans last fourteen days and that the reading room is open until 7 p.m. on weekdays."
+    ],
+    "gold": "unknown"
+  }
+]

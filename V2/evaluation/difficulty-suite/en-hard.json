@@ -1,0 +1,622 @@
+[
+  {
+    "id": "en_h_math_01",
+    "difficulty": "hard",
+    "category": "math",
+    "claims": [
+      "lim(x→0) sin(4x)/x equals 4.",
+      "This limit can be evaluated using the fact that sin(ax)/x approaches a as x approaches 0.",
+      "L'Hôpital's rule also gives 4cos(4x)/1, which is 4 at x = 0.",
+      "The limit equals 4."
+    ],
+    "evidence": [
+      "lim(x→0) sin(4x)/x = 4 because sin(4x)/x → 4 as x → 0. Applying L'Hôpital's rule gives 4cos(4x)/1 → 4 at x = 0."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_math_02",
+    "difficulty": "hard",
+    "category": "math",
+    "claims": [
+      "The eigenvalues of A = [[4, 1], [2, 3]] satisfy λ^2 - 7λ + 10 = 0.",
+      "The eigenvalues are λ = 2 and λ = 5.",
+      "λ = 2 has an eigenvector (1, -2).",
+      "λ = 5 has an eigenvector (1, 1).",
+      "The trace of A is 7.",
+      "The determinant of A is 10."
+    ],
+    "evidence": [
+      "For A = [[4, 1], [2, 3]], det(A - λI) = (4 - λ)(3 - λ) - 2 = λ^2 - 7λ + 10 = 0, so λ = 2 and λ = 5. Trace is 7 and determinant is 10.",
+      "For λ = 2, (A - 2I)v = 0 gives v = (1, -2); for λ = 5, (A - 5I)v = 0 gives v = (1, 1)."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_math_03",
+    "difficulty": "hard",
+    "category": "math",
+    "claims": [
+      "The integral of x^2 from 0 to 3 is 9.",
+      "The antiderivative of x^2 is x^3/3.",
+      "Evaluating from 0 to 3 gives 27/3 = 9.",
+      "The integral of x^2 from 0 to 2 is 8/3.",
+      "The average value of x^2 on [0, 3] is 3."
+    ],
+    "evidence": [
+      "∫₀³ x² dx = [x³/3]₀³ = 27/3 = 9. Also ∫₀² x² dx = 8/3. The average value on [0,3] is 9/3 = 3."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_math_04",
+    "difficulty": "hard",
+    "category": "math",
+    "claims": [
+      "The derivative of e^(2x) is 2e^(2x).",
+      "The derivative of ln(x) is 1/x.",
+      "The derivative of sin(x) is cos(x).",
+      "The derivative of cos(x) is sin(x)."
+    ],
+    "evidence": [
+      "d/dx e^(2x) = 2e^(2x), d/dx ln(x) = 1/x, and d/dx sin(x) = cos(x). However, d/dx cos(x) = -sin(x), not sin(x)."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_h_math_05",
+    "difficulty": "hard",
+    "category": "math",
+    "claims": [
+      "The binomial coefficient C(10, 3) equals 120.",
+      "C(n, k) = n!/(k!(n-k)!).",
+      "For n = 10 and k = 3, this gives 720/6 = 120.",
+      "C(10, 7) equals 120 as well.",
+      "The number of ways to choose 3 items from 10 is 720."
+    ],
+    "evidence": [
+      "C(10, 3) = 10!/(3!·7!) = 120. By symmetry C(10, 7) = C(10, 3) = 120. The number of ways to choose 3 items from 10 is 120, not 720; 720 is the number of ordered arrangements (10·9·8)."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_h_math_06",
+    "difficulty": "hard",
+    "category": "math",
+    "claims": [
+      "The function f(x) = x^3 - 3x has a local maximum at x = -1.",
+      "f'(x) = 3x^2 - 3 = 0 gives x = ±1.",
+      "Since f''(x) = 6x, at x = -1 we have f''(-1) = -6 < 0, confirming a local maximum.",
+      "The local maximum value is f(-1) = 2.",
+      "The local minimum value is f(1) = -2.",
+      "The function is cubic and has no global maximum or minimum on the real line."
+    ],
+    "evidence": [
+      "f'(x) = 3x^2 - 3 = 0 gives x = ±1 and f''(x) = 6x. At x = -1, f''(-1) = -6 < 0 so f(-1) = 2 is a local maximum; at x = 1, f''(1) = 6 > 0 so f(1) = -2 is a local minimum. A cubic has no global maximum or minimum on the real line."
+    ],
+    "gold": "support"
+  },
+
+  {
+    "id": "en_h_sci_01",
+    "difficulty": "hard",
+    "category": "science",
+    "claims": [
+      "For an ideal gas at constant volume, doubling the absolute temperature doubles the pressure.",
+      "This is described by Gay-Lussac's law.",
+      "The temperature must be measured in kelvin.",
+      "This follows from the ideal gas law PV = nRT.",
+      "At constant pressure, doubling the absolute temperature doubles the volume."
+    ],
+    "evidence": [
+      "At constant volume, P/T is constant, so doubling the absolute temperature doubles the pressure (Gay-Lussac's law), which follows from PV = nRT. Temperature must be in kelvin. At constant pressure, V/T is constant, so doubling T doubles V."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_sci_02",
+    "difficulty": "hard",
+    "category": "science",
+    "claims": [
+      "Light bends when passing from air into glass.",
+      "The bending occurs because light travels slower in glass than in air.",
+      "Snell's law relates the angles of incidence and refraction.",
+      "Total internal reflection occurs when light passes from a denser medium to a less dense medium and the angle exceeds the critical angle."
+    ],
+    "evidence": [
+      "Light bends when entering glass from air because it travels slower in glass. Snell's law gives the relation between the angles. Total internal reflection occurs when light travels from a denser to a less dense medium at an angle greater than the critical angle."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_sci_03",
+    "difficulty": "hard",
+    "category": "science",
+    "claims": [
+      "In nuclear fission, mass is converted into energy according to E = mc².",
+      "The total mass of the products is less than the mass of the original nucleus.",
+      "The mass defect corresponds to the energy released.",
+      "The mass defect in fission is typically a tiny fraction of the total mass.",
+      "In nuclear reactions, atomic number and mass number are conserved.",
+      "The energy released in fission is proportional to the mass defect."
+    ],
+    "evidence": [
+      "In fission, the product mass is less than the original mass; the mass defect is converted to energy via E = mc². The defect is a tiny fraction of the mass, and the energy released is proportional to it. Total atomic number and mass number are conserved."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_sci_04",
+    "difficulty": "hard",
+    "category": "science",
+    "claims": [
+      "The capacitance of a parallel-plate capacitor is C = εA/d.",
+      "Increasing the distance between the plates decreases the capacitance.",
+      "Increasing the plate area increases the capacitance.",
+      "Introducing a dielectric with a higher permittivity increases capacitance.",
+      "The stored energy is U = (1/2)CV²."
+    ],
+    "evidence": [
+      "For a parallel-plate capacitor C = εA/d. Increasing d decreases C, increasing A increases C, and a higher-permittivity dielectric increases C. The stored energy is U = (1/2)CV²."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_sci_05",
+    "difficulty": "hard",
+    "category": "science",
+    "claims": [
+      "Insulin is secreted by beta cells in the islets of Langerhans in the pancreas.",
+      "Insulin lowers blood glucose by promoting glucose uptake into cells.",
+      "In type 1 diabetes, beta cells are destroyed, so insulin production falls or stops.",
+      "Type 1 diabetes is treated with exogenous insulin.",
+      "Type 2 diabetes is mainly characterized by insulin resistance."
+    ],
+    "evidence": [
+      "Insulin is secreted by pancreatic beta cells and promotes cellular glucose uptake. In type 1 diabetes beta cells are destroyed, requiring exogenous insulin. Type 2 diabetes is mainly associated with insulin resistance."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_sci_06",
+    "difficulty": "hard",
+    "category": "science",
+    "claims": [
+      "The energy of a photon is E = hf.",
+      "Increasing the wavelength of light decreases the photon energy.",
+      "Red light has lower photon energy than violet light.",
+      "The work function is the minimum energy needed to eject an electron from a metal.",
+      "The photoelectric effect provides evidence for the particle nature of light.",
+      "Increasing light intensity decreases the stopping voltage in the photoelectric effect."
+    ],
+    "evidence": [
+      "Photon energy is E = hf = hc/λ, so longer wavelength means lower energy; red light has less energy than violet. The work function is the minimum energy to eject an electron, and the photoelectric effect supports the particle nature of light. The stopping voltage depends on frequency, not on intensity; higher intensity increases current, not stopping voltage."
+    ],
+    "gold": "contradiction"
+  },
+
+  {
+    "id": "en_h_geo_01",
+    "difficulty": "hard",
+    "category": "geography-history",
+    "claims": [
+      "The Amazon rainforest is the largest tropical rainforest on Earth.",
+      "The Amazon basin spans several South American countries, including Brazil.",
+      "The Amazon River is the second-longest river in the world.",
+      "The Amazon rainforest is often called the \"lungs of the Earth\" because of its role in oxygen production.",
+      "It also plays an important role in absorbing carbon dioxide."
+    ],
+    "evidence": [
+      "The Amazon is the largest tropical rainforest and spans multiple South American countries, including Brazil. The Amazon River is generally ranked the second-longest in the world. The forest is nicknamed the \"lungs of the Earth\" and is a major carbon sink."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_geo_02",
+    "difficulty": "hard",
+    "category": "geography-history",
+    "claims": [
+      "The Treaty of Versailles was signed in 1919.",
+      "It formally ended World War I.",
+      "The treaty imposed heavy reparations on Germany.",
+      "The League of Nations was established as part of the peace settlement.",
+      "The United States Senate ratified the Treaty of Versailles."
+    ],
+    "evidence": [
+      "The Treaty of Versailles was signed in 1919 and formally ended World War I; it imposed reparations on Germany and established the League of Nations. However, the U.S. Senate did not ratify the treaty."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_h_geo_03",
+    "difficulty": "hard",
+    "category": "geography-history",
+    "claims": [
+      "The Rocky Mountains are located in North America.",
+      "They stretch from Canada through the United States and into Mexico.",
+      "The highest peak in the Rockies is Mount Elbert, about 4,401 metres.",
+      "The Andes are the longest mountain range in the world.",
+      "The Rockies are older than the Andes."
+    ],
+    "evidence": [
+      "The Rocky Mountains run from Canada through the United States and into Mexico. The highest peak is Mount Elbert at about 4,401 m. The Andes are the world's longest mountain range. The Rockies formed roughly 80–55 million years ago, while the Andes began forming much later, in the Cenozoic; the Rockies are older."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_geo_04",
+    "difficulty": "hard",
+    "category": "geography-history",
+    "claims": [
+      "The Silk Road was a network of trade routes connecting East Asia and the Mediterranean.",
+      "Silk was one of the main goods traded along it.",
+      "The Silk Road declined after sea routes became more prominent.",
+      "The Silk Road was a single road, not a network."
+    ],
+    "evidence": [
+      "The Silk Road was a network of trade routes linking East Asia with the Mediterranean, with silk as a major commodity. It declined as maritime trade routes became more prominent. It was a network, not a single road."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_h_geo_05",
+    "difficulty": "hard",
+    "category": "geography-history",
+    "claims": [
+      "The Battle of Waterloo took place in 1815.",
+      "Napoleon was defeated at Waterloo.",
+      "The battle was fought in present-day Belgium.",
+      "Waterloo marked the end of Napoleon's rule."
+    ],
+    "evidence": [
+      "The Battle of Waterloo was fought in 1815 in present-day Belgium, where Napoleon was defeated, ending his rule."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_geo_06",
+    "difficulty": "hard",
+    "category": "geography-history",
+    "claims": [
+      "The Earth's circumference is roughly 40,000 kilometres.",
+      "Eratosthenes estimated the Earth's circumference using the angle of shadows.",
+      "The Earth is slightly flattened at the poles, making it an oblate spheroid.",
+      "The Earth's equatorial circumference is smaller than its polar circumference."
+    ],
+    "evidence": [
+      "Earth's circumference is about 40,000 km, and Eratosthenes estimated it using shadow angles. Earth is an oblate spheroid, slightly flattened at the poles, so the equatorial circumference is larger than the polar circumference."
+    ],
+    "gold": "contradiction"
+  },
+
+  {
+    "id": "en_h_gen_01",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "claims": [
+      "\"One Hundred Years of Solitude\" was written by Gabriel García Márquez.",
+      "It was published in 1967.",
+      "The novel is a landmark of magical realism.",
+      "It chronicles the Buendía family in the town of Macondo."
+    ],
+    "evidence": [
+      "One Hundred Years of Solitude is a 1967 novel by Gabriel García Márquez, a landmark of magical realism that follows the Buendía family in the fictional town of Macondo."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_gen_02",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "claims": [
+      "The terracotta army was discovered in 1974 near Xi'an, China.",
+      "It was created for the first emperor Qin Shi Huang.",
+      "The figures were discovered by local farmers digging a well.",
+      "The terracotta army was buried with the emperor around 210 BCE."
+    ],
+    "evidence": [
+      "The Terracotta Army was discovered in 1974 near Xi'an, China, by farmers digging a well. It was buried with Qin Shi Huang around 210 BCE."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_gen_03",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "claims": [
+      "The Great Fire of London occurred in 1666.",
+      "It started in a bakery on Pudding Lane.",
+      "The fire destroyed much of the medieval City of London.",
+      "The fire helped lead to the development of modern fire insurance."
+    ],
+    "evidence": [
+      "The Great Fire of London began in 1666 in a bakery on Pudding Lane, destroying much of the medieval City of London and contributing to the rise of fire insurance."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_gen_04",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "claims": [
+      "The Voyager 1 spacecraft was launched in 1977.",
+      "It has entered interstellar space.",
+      "The Voyager Golden Record was placed aboard Voyager 1 and 2.",
+      "Voyager 1 left the solar system in 2012.",
+      "Voyager 1 was launched before Voyager 2."
+    ],
+    "evidence": [
+      "Voyager 1 was launched in 1977 and entered interstellar space in 2012. The Golden Record was carried on both Voyagers. Voyager 2 was launched first, on August 20, 1977; Voyager 1 followed on September 5, 1977."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_h_gen_05",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "claims": [
+      "The computer mouse was invented by Douglas Engelbart.",
+      "Engelbart demonstrated the mouse in 1968.",
+      "The first mouse had a wooden casing.",
+      "The mouse was patented in the 1960s."
+    ],
+    "evidence": [
+      "Douglas Engelbart invented the computer mouse and demonstrated it in 1968; the first mouse had a wooden shell. It was patented in the late 1960s."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_gen_06",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "claims": [
+      "The European Union was founded with the Maastricht Treaty.",
+      "The Maastricht Treaty was signed in 1992.",
+      "The euro was introduced as a currency in 1999.",
+      "The euro replaced the German mark and the French franc.",
+      "The euro replaced the British pound."
+    ],
+    "evidence": [
+      "The European Union was established by the Maastricht Treaty, signed in 1992. The euro was introduced in 1999 and replaced currencies such as the German mark and French franc. The United Kingdom did not adopt the euro and kept the pound."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_h_gen_07",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "claims": [
+      "The first satellite to orbit Earth was Sputnik 1.",
+      "Sputnik 1 was launched by the Soviet Union in 1957.",
+      "Sputnik 1 orbited Earth for about three months before re-entering.",
+      "The first human in space was Yuri Gagarin in 1961."
+    ],
+    "evidence": [
+      "Sputnik 1, launched by the Soviet Union in 1957, was the first artificial satellite to orbit Earth; it re-entered after about three months. Yuri Gagarin became the first human in space in 1961."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_gen_08",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "claims": [
+      "The first modern Opera House, the Teatro di San Carlo, was built in Naples.",
+      "The Sydney Opera House opened in 1973.",
+      "The Sydney Opera House was designed by Jørn Utzon.",
+      "The Sydney Opera House was designated a UNESCO World Heritage Site in 2007."
+    ],
+    "evidence": [
+      "The Teatro di San Carlo in Naples is considered the oldest continuously operating opera house. The Sydney Opera House opened in 1973, was designed by Jørn Utzon, and became a UNESCO World Heritage Site in 2007."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_gen_09",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "claims": [
+      "The first commercial jet airliner was the de Havilland Comet.",
+      "The Boeing 707 entered commercial service in 1958.",
+      "The de Havilland Comet entered service in 1952."
+    ],
+    "evidence": [
+      "The de Havilland Comet was the first commercial jet airliner, entering service in 1952. The Boeing 707 began commercial service in 1958."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_gen_10",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "claims": [
+      "The periodic table was arranged by atomic number.",
+      "Moseley's work established the concept of atomic number.",
+      "Mendeleev originally arranged the elements by atomic mass.",
+      "Modern periodic tables follow the arrangement of atomic mass."
+    ],
+    "evidence": [
+      "Modern periodic tables arrange elements by atomic number, based on Moseley's work. Mendeleev's original table was arranged by atomic mass; this contradicts the claim that modern tables follow atomic mass."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_h_gen_11",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "claims": [
+      "The first edition of the Encyclopædia Britannica was published in 1768–1771.",
+      "The Encyclopædia Britannica was originally published in Edinburgh.",
+      "The encyclopedia's first edition had three volumes.",
+      "The Britannica was published by a group of booksellers in Edinburgh."
+    ],
+    "evidence": [
+      "The first edition of the Encyclopædia Britannica was published in Edinburgh between 1768 and 1771 by a group of booksellers. It consisted of three volumes."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_gen_12",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "claims": [
+      "The Monroe Doctrine was announced by U.S. President James Monroe in 1823.",
+      "It warned European powers against further colonization in the Americas.",
+      "The doctrine was declared during Monroe's annual message to Congress.",
+      "The Monroe Doctrine was issued to support European intervention."
+    ],
+    "evidence": [
+      "The Monroe Doctrine, declared by President James Monroe in 1823 during his annual message to Congress, warned European powers against further colonization or intervention in the Americas; its purpose was to oppose, not support, European intervention."
+    ],
+    "gold": "contradiction"
+  },
+
+  {
+    "id": "en_h_nums_01",
+    "difficulty": "hard",
+    "category": "dates-numbers",
+    "claims": [
+      "The volume of a cube with edge 6 cm is 216 cm³.",
+      "Its surface area is 216 cm².",
+      "Its space diagonal is 6√3 cm.",
+      "Its face diagonal is 6√2 cm.",
+      "The volume of a cube scales with the cube of the edge length."
+    ],
+    "evidence": [
+      "A cube with edge 6 cm has volume 6³ = 216 cm³ and surface area 6·6² = 216 cm². Its space diagonal is 6√3 cm and face diagonal is 6√2 cm. Volume scales with the cube of the edge."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_nums_02",
+    "difficulty": "hard",
+    "category": "dates-numbers",
+    "claims": [
+      "A body dropped from 120 m with g = 10 m/s² reaches the ground with speed √(2gh) ≈ 49 m/s.",
+      "The fall takes about √(2h/g) ≈ 4.9 seconds.",
+      "These results assume negligible air resistance.",
+      "With air resistance, the impact speed is smaller.",
+      "With air resistance, the impact speed is larger."
+    ],
+    "evidence": [
+      "For free fall, v = √(2gh) = √(2·10·120) ≈ 49 m/s and t = √(2h/g) ≈ 4.9 s, assuming negligible air resistance. Air resistance reduces the impact speed."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_h_nums_03",
+    "difficulty": "hard",
+    "category": "dates-numbers",
+    "claims": [
+      "A population growing from 60 million to 80 million over 10 years has an average annual growth rate of about 2.9%.",
+      "This is computed as (80/60)^(1/10) - 1.",
+      "(80/60)^(1/10) ≈ 1.029.",
+      "At the same rate, the population reaches about 106.6 million in another decade."
+    ],
+    "evidence": [
+      "The compound annual growth rate is (80/60)^(1/10) - 1 ≈ 0.029, or 2.9%. Continuing at that rate gives 80·1.029^10 ≈ 106.6 million."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_nums_04",
+    "difficulty": "hard",
+    "category": "dates-numbers",
+    "claims": [
+      "The U.S. federal debt is measured in dollars.",
+      "The U.S. federal budget is approved by Congress.",
+      "The U.S. federal fiscal year begins on October 1.",
+      "The budget is prepared by the Federal Reserve."
+    ],
+    "evidence": [
+      "The U.S. federal budget is approved by Congress, and the federal fiscal year begins on October 1. The budget is prepared by the executive branch through the Office of Management and Budget, not the Federal Reserve."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_h_nums_05",
+    "difficulty": "hard",
+    "category": "dates-numbers",
+    "claims": [
+      "A year is about 365.2422 days long.",
+      "The Gregorian calendar adds a leap day to keep the calendar in sync with the seasons.",
+      "Over 400 years, the Gregorian calendar has 97 leap years.",
+      "The Gregorian calendar's average year length is 365.2425 days.",
+      "Without leap years, the seasons would drift by about 6 hours per year."
+    ],
+    "evidence": [
+      "A tropical year is about 365.2422 days. The Gregorian calendar uses 97 leap years per 400 years, giving an average year of 365.2425 days; without leap years the seasons would drift about 6 hours per year."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_nums_06",
+    "difficulty": "hard",
+    "category": "dates-numbers",
+    "claims": [
+      "A device with power 2,000 W uses 2,000 J of energy each second.",
+      "Running for one hour, it uses 2 kWh of energy.",
+      "1 kWh equals 3.6 megajoules.",
+      "Running for five hours uses 10 kWh.",
+      "Power and energy are the same physical quantity."
+    ],
+    "evidence": [
+      "A 2,000 W device transfers 2,000 J each second and uses 2 kWh in one hour; five hours use 10 kWh. 1 kWh = 3.6 MJ. Power is energy transfer per unit time, not the same as energy."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "en_h_math_07",
+    "difficulty": "hard",
+    "category": "math",
+    "claims": [
+      "The sequence has first term a1 = 3.",
+      "Its second term is 6 + c.",
+      "Its third term is 12 + 3c.",
+      "For n ≥ 1 its explicit formula is an = 3 × 2^(n−1) + c(2^(n−1) − 1).",
+      "Its fourth term is 24 + 7c.",
+      "The parameter c in the sequence is equal to 1."
+    ],
+    "evidence": [
+      "The exercise defines a1 = 3 and an+1 = 2an + c for n ≥ 1, with an unspecified real constant c. Substitution gives a2 = 6 + c, a3 = 12 + 3c and a4 = 24 + 7c.",
+      "Iterating the recurrence gives an = 3 × 2^(n−1) + c times the sum of 2^j for j from 0 to n−2. That geometric sum is 2^(n−1) − 1, including the empty sum for n = 1."
+    ],
+    "gold": "unknown"
+  },
+  {
+    "id": "en_h_geo_07",
+    "difficulty": "hard",
+    "category": "geography-history",
+    "claims": [
+      "The fictional Rivergate council approved a new pedestrian bridge on 3 April 1882.",
+      "The building contract was signed after the approval, on 12 July 1882.",
+      "The bridge opened to pedestrians on 1 March 1884.",
+      "The initial toll was two cents per pedestrian crossing.",
+      "Pedestrian tolls were abolished on 1 June 1886.",
+      "On 15 June 1886 a pedestrian no longer had to pay a crossing toll."
+    ],
+    "evidence": [
+      "Fictional Rivergate council minutes: the bridge was approved on 3 April 1882 and the building contract was signed on 12 July 1882. An opening notice records that pedestrian traffic began on 1 March 1884.",
+      "The opening toll schedule required a fee of two cents per pedestrian crossing. A later council ordinance abolished that toll on 1 June 1886. The ordinance applied thereafter to all pedestrian crossings."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "en_h_gen_13",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "claims": [
+      "The fictional Meadow Sound Archive's collection A-19 contains 24 reel-to-reel tapes.",
+      "The collection was donated in 1996.",
+      "The first digitisation session took place in 2021.",
+      "During digitisation the preservation files were produced at 96 kHz and 24-bit resolution.",
+      "Each preservation file was assigned a SHA-256 checksum.",
+      "The playback deck used during the digitisation session was a Studer A80."
+    ],
+    "evidence": [
+      "The fictional Meadow Sound Archive inventory lists 24 reel-to-reel tapes under collection A-19, accessioned as a donation in 1996. The transfer log records the first digitisation session in 2021.",
+      "The preservation workflow for that session specified 96 kHz, 24-bit digital audio files and assigned an individual SHA-256 checksum to each preservation file. The recordings were transferred using a calibrated reel-to-reel playback deck."
+    ],
+    "gold": "unknown"
+  }
+]

@@ -1,0 +1,35 @@
+__pycache__/
+.pytest_cache/
+.venv/
+artifacts/
+calibrator.json
+train_features.csv
+signal_report.csv
+signals_log_*.csv
+token_calibrator.json
+token_signals_*.jsonl
+model_bundle.json
+data/prepared/
+data/raw/psiloqa/
+data/raw/tokenhd/
+data/raw/ragtruth_tr/
+data/encoder/
+models/
+
+# Local credentials and machine settings
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Generated caches and temporary files
+.ipynb_checkpoints/
+.cache/
+halludet_v3_cache/
+halludet_v4_cache/
+tmp/
+*.py[cod]
+*.partial
+
+# Downloaded dataset smoke-test samples
+data/rag/source_smoke/

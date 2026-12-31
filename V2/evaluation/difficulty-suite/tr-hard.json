@@ -1,0 +1,668 @@
+[
+  {
+    "id": "tr_h_math_01",
+    "difficulty": "hard",
+    "category": "matematik",
+    "claims": [
+      "lim(x→0) sin(3x)/sin(5x) ifadesinin değeri 3/5'tir.",
+      "Bu limit, pay ve paydada x cinsinden genişletme yapılarak hesaplanır.",
+      "L'Hôpital kuralı uygulandığında 3cos(3x)/5cos(5x) elde edilir.",
+      "x = 0 konulduğunda limit 3/5 çıkar.",
+      "Yani sonuç 0,6'dır."
+    ],
+    "evidence": [
+      "lim(x→0) sin(3x)/sin(5x) için sin(ax) ~ ax yaklaşımından (3x)/(5x) = 3/5 elde edilir.",
+      "L'Hôpital kuralıyla türev alınınca 3cos(3x)/(5cos(5x)) bulunur; x = 0 için değer 3/5'tir, yani 0,6'dır."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_math_02",
+    "difficulty": "hard",
+    "category": "matematik",
+    "claims": [
+      "A = [[2, 1], [1, 2]] matrisinin öz değerleri λ^2 - 4λ + 3 = 0 denklemini sağlar.",
+      "Bu denklemin kökleri 1 ve 3'tür.",
+      "λ = 1 öz değerine karşılık gelen bir öz vektör (1, -1)'dir.",
+      "λ = 3 öz değerine karşılık gelen öz vektör ise (1, 1)'dir.",
+      "Matrisin determinantı 3'tür.",
+      "Matrisin izi 4'tür."
+    ],
+    "evidence": [
+      "A = [[2, 1], [1, 2]] için karakteristik denklem det(A - λI) = (2 - λ)^2 - 1 = λ^2 - 4λ + 3 = 0'dır. Kökler λ = 1 ve λ = 3'tür.",
+      "λ = 1 için (A - I)v = 0 çözümü v = (1, -1), λ = 3 için (A - 3I)v = 0 çözümü v = (1, 1) olur. det(A) = 3 ve iz(A) = 4'tür."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_math_03",
+    "difficulty": "hard",
+    "category": "matematik",
+    "claims": [
+      "Bir çember üzerinde 7 nokta alınırsa, iki nokta arasında çizilebilen doğru parçası sayısı 21'dir.",
+      "Bu sayı C(7, 2) kombinasyonuyla hesaplanır.",
+      "Noktalar bir çember üzerinde olduğundan hiçbir üç nokta doğrusal değildir.",
+      "Bu durumda kesişim noktalarının sayısı C(7, 4) = 35'tir.",
+      "Kesişim noktaları sayılırken her bir kesişim 4 nokta tarafından belirlenir.",
+      "Çember üzerindeki noktaların hiçbiri diğer üç noktanın oluşturduğu doğrultuda yer almaz."
+    ],
+    "evidence": [
+      "Çember üzerindeki 7 noktadan 2'si seçilerek C(7, 2) = 21 doğru parçası elde edilir. Bir çember üzerinde 3 nokta doğrusal olamaz. Her kesişim noktası 4 nokta tarafından belirlendiğinden kesişim sayısı C(7, 4) = 35'tir. Çemberde dört nokta aynı doğru üzerinde olmadığından bu sayımda çakışma yoktur."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_math_04",
+    "difficulty": "hard",
+    "category": "matematik",
+    "claims": [
+      "Kartezyen koordinatlarda x^2 + y^2 - 4x + 6y - 12 = 0 denklemi bir çember belirtir.",
+      "Bu çemberin merkezi (2, -3)'tür.",
+      "Yarıçapı 5'tir.",
+      "Çemberin dörtgene teğet olması için yarıçapın 5 olması gerekir."
+    ],
+    "evidence": [
+      "Denklem (x - 2)^2 + (y + 3)^2 = 25 biçimine getirilir. Merkez (2, -3) ve yarıçap 5'tir. Çemberin dörtgene teğet olup olmaması dörtgenin konumuna bağlıdır; genel olarak teğetlik yarıçapın 5 olmasıyla belirlenmez."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_h_math_05",
+    "difficulty": "hard",
+    "category": "matematik",
+    "claims": [
+      "Bir zar iki kez atıldığında aynı sayının gelme olasılığı 1/6'dır.",
+      "İlk atışın sonucu serbesttir, ikinci atışın ilkiyle aynı olma olasılığı 1/6'dır.",
+      "Toplamın çift olma olasılığı da 1/2'dir.",
+      "Toplamın 12 olma olasılığı 1/36'dır.",
+      "Toplamın en az 3 olma olasılığı 35/36'dır.",
+      "Toplamın 12 veya 11 olma olasılığı 3/36'dır.",
+      "Toplamın 2 olma olasılığı 1/36'dır."
+    ],
+    "evidence": [
+      "İki zarda aynı sayı gelme olasılığı: ilk atış serbest, ikinci aynı olmalı; sonuç 1/6'dır. Toplamın çift gelme olasılığı 1/2, toplam 12 olasılığı 1/36'dır.",
+      "Toplamın en az 3 olması, yalnızca (1,1) durumunun dışlanması demektir: 35/36. Toplam 11 için 2, toplam 12 için 1 durum vardır; toplam 3/36'tır. Toplam 2 ise yalnızca (1,1) ile olur; olasılığı 1/36'dır."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_math_06",
+    "difficulty": "hard",
+    "category": "matematik",
+    "claims": [
+      "f: R → R, f(x) = ln(1 + x^2) fonksiyonunun türevi 2x/(1 + x^2)'dir.",
+      "Fonksiyon x = 0'da yerel minimuma sahiptir.",
+      "f''(0) = 2 olduğundan bu nokta gerçekten yerel minimumdur.",
+      "Fonksiyonun grafiği x = 0 noktasında yukarı doğru bükümlüdür.",
+      "f(0) = 0'dır."
+    ],
+    "evidence": [
+      "f'(x) = 2x/(1 + x^2) ve f'(0) = 0'dır. f''(x) = 2(1 - x^2)/(1 + x^2)^2 olup f''(0) = 2 > 0 olduğundan x = 0 yerel minimumdur ve grafik orada yukarı bükümlüdür. f(0) = ln 1 = 0'dır."
+    ],
+    "gold": "support"
+  },
+
+  {
+    "id": "tr_h_sci_01",
+    "difficulty": "hard",
+    "category": "fen",
+    "claims": [
+      "Bir ideal gazın sabit hacimde sıcaklığı iki katına çıkarılırsa basıncı iki katına çıkar.",
+      "Bu durum Gay-Lussac yasasıyla açıklanır.",
+      "Sıcaklık mutlak ölçekte (kelvin) artırılmalıdır.",
+      "Bu ilişki ideal gaz denkleminden türetilebilir.",
+      "Sabit basınçta sıcaklık iki katına çıkarılırsa hacim de iki katına çıkar."
+    ],
+    "evidence": [
+      "Sabit hacimde P/T = sabit olduğundan sıcaklık Kelvin olarak iki katına çıkarılırsa basınç da iki katına çıkar; bu Gay-Lussac yasasıdır ve ideal gaz denkleminden türetilir. Sabit basınçta ise V/T = sabit olduğundan hacim de iki katına çıkar."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_sci_02",
+    "difficulty": "hard",
+    "category": "fen",
+    "claims": [
+      "Işığın yandaki bir yüzeye dik gelmesi durumunda aynı ortamda yayılır.",
+      "Işık farklı bir ortama geçerken hızı değişir.",
+      "Işığın havadan cama geçerken kırılması, hızının camda daha küçük olmasından kaynaklanır.",
+      "Kırılma kanunu Snell yasasıyla ifade edilir.",
+      "Işık yoğun ortamdan az yoğun ortama geçerken kırılır ve tam yansıma gerçekleşebilir."
+    ],
+    "evidence": [
+      "Işık havadan cama geçerken hızı azalır ve kırılmaya uğrar; ilişki Snell yasasıyla verilir.",
+      "Tam yansıma, ışığın çok yoğun ortamdan az yoğun ortama geçişinde ve gelme açısının kritik açıyı geçmesi durumunda gerçekleşir."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_h_sci_03",
+    "difficulty": "hard",
+    "category": "fen",
+    "claims": [
+      "Bir nükleer reaksiyonda kütle-enerji denkliği E = mc² ile ifade edilir.",
+      "Fisyon sırasında çekirdeğin kütlesinin bir kısmı enerjiye dönüşür.",
+      "Bu nedenle ürünlerin toplam kütlesi başlangıç kütlesinden azdır.",
+      "Açığa çıkan enerji kütle kaybıyla doğru orantılıdır.",
+      "Kütle kaybı düzeyi genellikle ihmal edilebilmekle birlikte milyonlarca elektronvolt enerjiye karşılık gelir.",
+      "Bu tepkimelerde atom numarası ve kütle numarası korunur."
+    ],
+    "evidence": [
+      "Fisyonda E = mc² gereği kütle kaybı enerji olarak açığa çıkar; ürün kütlesi toplamı başlangıçtan küçüktür ve enerji kayıpla orantılıdır. Yüzde mertebesinde çok küçük kütle kaybı MeV düzeyinde enerji verir.",
+      "Nükleer tepkimelerde toplam atom numarası (yük) ve toplam kütle numarası korunur."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_sci_04",
+    "difficulty": "hard",
+    "category": "fen",
+    "claims": [
+      "Bir kapasitörün sığası, plakaları arasındaki yalıtkan malzemenin dielectric sabiti ile ters orantılıdır.",
+      "Sığa C = εA/d formülüyle verilir.",
+      "Plakalar arası mesafe azaltılırsa sığa artar.",
+      "Aynı kapasitörün enerjisi U = (1/2)CV² formülüyle hesaplanır.",
+      "Plaka alanı artırılırsa sığa artar."
+    ],
+    "evidence": [
+      "Paralel plakalı kapasitörde C = εA/d'dir; ε arttıkça sığa artar, mesafe d azaldıkça sığa artar, plaka alanı A arttıkça da sığa artar.",
+      "Kapasitörde depolanan enerji U = (1/2)CV² formülüyle hesaplanır."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_h_sci_05",
+    "difficulty": "hard",
+    "category": "fen",
+    "claims": [
+      "İnsülin pankreasın Langerhans adacıklarındaki beta hücreleri tarafından salgılanır.",
+      "İnsülin kandaki glukozun hücrelere alınmasını kolaylaştırır.",
+      "Tip 1 diyabette pankreas beta hücreleri yok edildiğinden insülin üretimi azalır veya durur.",
+      "Tip 1 diyabetin tedavisinde insülin hormonu vücuda dışarıdan verilir.",
+      "Tip 2 diyabetin temelinde genellikle insülin direnci yatar."
+    ],
+    "evidence": [
+      "İnsülin, pankreasın Langerhans adacıklarındaki beta hücrelerinden salgılanır; hücrelerin glukoz alımını kolaylaştırır.",
+      "Tip 1 diyabette beta hücreleri otoimmün olarak yıkıldığı için insülin tedavisi dışarıdan verilir. Tip 2 diyabette ise insülin direnci temel etkendir."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_sci_06",
+    "difficulty": "hard",
+    "category": "fen",
+    "claims": [
+      "Işığın dalga boyu artırıldıkça fotonun enerjisi artar.",
+      "Foton enerjisi E = hf formülüyle hesaplanır.",
+      "Dalga boyu arttıkça frekans azalır.",
+      "Bu nedenle kırmızı ışığın foton enerjisi mor ışığınkinden küçüktür.",
+      "Fotoelektrik etkide kesme gerilimi gelen ışığın frekansına bağlıdır."
+    ],
+    "evidence": [
+      "Foton enerjisi E = hf = hc/λ'dir; dalga boyu λ arttıkça enerji azalır. Kırmızı ışığın dalga boyu büyük olduğundan foton enerjisi mor ışıktan düşüktür.",
+      "Fotoelektrik etkide kesme gerilimi yalnızca gelen ışığın frekansına bağlıdır."
+    ],
+    "gold": "contradiction"
+  },
+
+  {
+    "id": "tr_h_geo_01",
+    "difficulty": "hard",
+    "category": "cografya-tarih",
+    "claims": [
+      "Türkiye'nin en kalabalık şehri İstanbul'dur.",
+      "İstanbul, 2023 nüfus sayımına göre yaklaşık 15,5 milyon nüfusa sahiptir.",
+      "Ankara, nüfus büyüklüğü bakımından ikinci sıradadır.",
+      "İzmir ise üçüncü sırada yer alır.",
+      "Bu sıralama, nüfusun kıyı ve sanayi merkezlerinde yoğunlaştığını gösterir.",
+      "İstanbul'un nüfus yoğunluğunun Ankara'dan yüksek olması da bu tabloyu destekler."
+    ],
+    "evidence": [
+      "2023 nüfus verilerine göre İstanbul yaklaşık 15,5 milyon nüfusuyla ilk sıradadır. Ankara ikinci, İzmir üçüncü sıradadır. Bu dağılım nüfusun kıyı ve sanayi merkezlerinde yoğunlaştığını gösterir; İstanbul'un nüfus yoğunluğu Ankara'dan yüksektir."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_geo_02",
+    "difficulty": "hard",
+    "category": "cografya-tarih",
+    "claims": [
+      "Osmanlı Devleti'nde Tanzimat Fermanı 1839'da ilan edilmiştir.",
+      "Tanzimat Fermanı ile padişah kendi yetkilerini hukukla sınırlandırmıştır.",
+      "Islahat Fermanı 1856'da ilan edilmiştir.",
+      "Kanun-i Esasi, 1876'da ilan edilen ilk Osmanlı anayasasıdır.",
+      "I. Meşrutiyet dönemi 1876'da başlamıştır.",
+      "II. Meşrutiyet 1908'de ilan edilmiş ve 1909'da anayasa değişikliği yapılmıştır."
+    ],
+    "evidence": [
+      "Tanzimat Fermanı 1839'da ilan edildi ve padişahın kendi yetkilerini hukuk kurallarıyla sınırlaması ilkesini içerdi. Islahat Fermanı 1856'da geldi.",
+      "İlk Osmanlı anayasası Kanun-i Esasi 1876'da ilan edildi; bu tarihte I. Meşrutiyet başladı. II. Meşrutiyet 1908'de ilan edildi ve 1909'da anayasa değişiklikleri yapıldı."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_geo_03",
+    "difficulty": "hard",
+    "category": "cografya-tarih",
+    "claims": [
+      "Kıtaların hareketi teorisini ilk ortaya atan bilim insanı Alfred Wegener'dir.",
+      "Wegener 1912'de kıtaların kayması hipotezini yayımlamıştır.",
+      "Bu hipoteze göre zamanında Pangea adı verilen tek bir kıtadan bugünkü kıtalar oluşmuştur.",
+      "Wegener bu teoriyi bir konferansta verdiği bir dersle ortaya koymuştur.",
+      "Kıtasal sürüklenme kanıtları olarak kıyı çizgilerinin uyumu ve fosil kayıtları gösterilir."
+    ],
+    "evidence": [
+      "Alfred Wegener, 1912'de kıtaların kayması hipotezini ortaya koymuş ve 1915'te Die Entstehung der Kontinente und Ozeane adlı kitabını yayımlamıştır. Hipotez, Pangea adı verilen bir süper kıtanın parçalanmasını esas alır. Fosil dağılımları ve kıyı çizgisi benzerlikleri kanıt olarak sunulmuştur."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_geo_04",
+    "difficulty": "hard",
+    "category": "cografya-tarih",
+    "claims": [
+      "Türkiye'de en yüksek yıllık yağış ortalamasına sahip il Rize'dir.",
+      "Karadeniz kıyıları boyunca yağış bütün mevsimlere düzenli dağılır.",
+      "Doğu Karadeniz kıyılarında yıllık yağış 2000 mm'yi aşan yerler vardır.",
+      "Türkiye'nin en kurak bölgesi İç Anadolu'dur.",
+      "İç Anadolu'da yıllık yağış miktarı 300-500 mm dolayındadır.",
+      "Yıllık yağışın zamana göre dağılımı iklim tiplerinin belirlenmesinde önemli bir göstergedir."
+    ],
+    "evidence": [
+      "Rize, Türkiye'de en yüksek yıllık yağış ortalamasına sahip il olarak bilinir. Doğu Karadeniz kıyılarında yıllık yağış 2000 mm'yi aşan alanlar bulunur; yağış mevsimlere düzenli dağılır. İç Anadolu ise yıllık 300-500 mm ile en kurak bölgeler arasındadır. Yağış rejimi iklim tipinin belirlenmesinde kullanılır."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_geo_05",
+    "difficulty": "hard",
+    "category": "cografya-tarih",
+    "claims": [
+      "Mercator projeksiyonu, denizcilikte kullanılan bir harita projeksiyonudur.",
+      "Bu projeksiyonda kutup bölgeleri gerçekte olduğundan daha büyük gösterilir.",
+      "Greenland, Mercator projeksiyonunda Afrika'dan daha büyükmüş gibi görünür.",
+      "Gerçekte Afrika'nın alanı Greenland'in yaklaşık 14 katıdır.",
+      "Mercator projeksiyonu alanları korumaz.",
+      "Bu projeksiyon yönleri koruduğu için deniz haritalarında tercih edilir."
+    ],
+    "evidence": [
+      "Mercator projeksiyonu yönleri korur ve pusula seyirlerinde kullanılır; ancak alanları korumaz ve kutuplara yakın bölgeleri abartılı gösterir. Örneğin Greenland Afrika'dan daha büyük görünür; oysa Afrika'nın alanı yaklaşık 14 kat daha büyüktür."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_h_geo_06",
+    "difficulty": "hard",
+    "category": "cografya-tarih",
+    "claims": [
+      "Malazgirt Savaşı 1071 yılında yapılmıştır.",
+      "Savaş sonucunda Anadolu'nun kapıları Türklere açılmıştır.",
+      "Anadolu Selçuklu Devleti bu savaştan sonra kurulmuştur.",
+      "Anadolu Selçuklu Devleti'nin başkenti Konya'dır.",
+      "Anadolu Selçuklu Devleti'nin ilk başkenti Ankara'dır."
+    ],
+    "evidence": [
+      "Malazgirt Savaşı 1071'de yapıldı ve Anadolu'nun kapıları Türklere açıldı; Anadolu Selçuklu Devleti bu süreçte kuruldu. Devletin ilk başkenti İznik, başkent daha sonra Konya'ya taşındı."
+    ],
+    "gold": "contradiction"
+  },
+
+  {
+    "id": "tr_h_gen_01",
+    "difficulty": "hard",
+    "category": "genel-kultur",
+    "claims": [
+      "\"Yeraltından Notlar\" romanının yazarı Fyodor Dostoyevski'dir.",
+      "Eser ilk olarak 1864 yılında yayımlanmıştır.",
+      "Romanın anlatıcısı genelde bir \"yersiz adam\" olarak adlandırılır.",
+      "Eser psikolojik gerçekçi edebiyatın önemli örneklerindendir.",
+      "Dostoyevski bu eserde bilinç ve özgür irade sorunlarını işlemiştir.",
+      "Roman Türkçeye de birçok kez çevrilmiştir."
+    ],
+    "evidence": [
+      "\"Yeraltından Notlar\", Fyodor Dostoyevski'nin 1864 yılında yayımlanan romanıdır. Anlatıcı sıklıkla \"yersiz adam\" olarak anılır; eser psikolojik gerçekçiliğin önemli örneklerinden sayılır ve bilinç, irade gibi temaları işler. Türkçeye birden çok kez çevrilmiştir."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_gen_02",
+    "difficulty": "hard",
+    "category": "genel-kultur",
+    "claims": [
+      "Japonya'nın başkenti Tokyo'dur.",
+      "Tokyo, Meiji Restorasyonu'ndan önce Kyoto adıyla biliniyordu.",
+      "Tokyo'nun 2023 nüfusu yaklaşık 14 milyondur.",
+      "Tokyo, dünyanın en kalabalık metropoliten alanını oluşturur.",
+      "Metropoliten alan nüfusu şehir nüfusundan daha büyüktür."
+    ],
+    "evidence": [
+      "Japonya'nın başkenti Tokyo'dur; Meiji Restorasyonu'ndan önce Edo adıyla anılıyordu. Kentin nüfusu yaklaşık 14 milyon, metropoliten alan nüfusu ise çevre illeri de kapsadığından daha yüksektir."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_gen_03",
+    "difficulty": "hard",
+    "category": "genel-kultur",
+    "claims": [
+      "\"Düşünen Adam\" heykeli Belçikalı heykeltıraş Auguste Rodin'e aittir.",
+      "Heykel başlangıçta Cehennem Kapısı adlı eserin bir parçası olarak tasarlanmıştır.",
+      "Heykelin ilk dökümü 1904 yılında yapılmıştır.",
+      "Rodin'in bu eseri ilk olarak Paris'te sergilenmiştir.",
+      "Düşünen Adam, Rodin'in en tanınan eserleri arasındadır."
+    ],
+    "evidence": [
+      "\"Düşünen Adam\" Auguste Rodin'in heykelidir ve başlangıçta Cehennem Kapısı'nın bir parçası olarak tasarlanmıştır. İlk dökümü 1904'te yapılmış, eser Paris'te sergilenmiştir ve Rodin'in en tanınan işlerindendir."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_gen_04",
+    "difficulty": "hard",
+    "category": "genel-kultur",
+    "claims": [
+      "Türkiye'nin ilk kadın romancısı Fatma Aliye Hanım'dır.",
+      "Fatma Aliye Hanım'ın \"Muhadarat\" romanı 1892'de yayımlanmıştır.",
+      "Fatma Aliye Hanım aynı zamanda felsefe tarihi yazarlığı yapmıştır.",
+      "Fatma Aliye Hanım'ın babası Ahmet Cevdet Paşa'dır.",
+      "Romanlarının yayım tarihleri kayıtlarda belirtilmiştir.",
+      "Muhadarat, Osmanlı'da kadın yazarlığının erken örneklerindendir."
+    ],
+    "evidence": [
+      "Fatma Aliye Hanım, Türkiye'nin ilk kadın romancılarından biri kabul edilir; Muhadarat romanı 1892'de yayımlanmıştır. Babası Ahmet Cevdet Paşa'dır ve felsefe tarihi alanında da eserler vermiştir. Romanlarının yayım tarihleri kayıtlıdır."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_gen_05",
+    "difficulty": "hard",
+    "category": "genel-kultur",
+    "claims": [
+      "Osmanlı mutfağında \"aşure\" tatlısı buğday, nohut, fasulye ve kurutulmuş meyvelerle yapılır.",
+      "Aşure, Muharrem ayında yapılmasıyla bilinir.",
+      "Aşurenin kökeni Nuh'un gemisiyle ilişkilendirilen anlatılara dayanır.",
+      "Aşure genellikle 10 Muharrem'de pişirilir.",
+      "Aşure farklı coğrafyalarda da yapılan bir tatlıdır.",
+      "Aşure, paylaşma ve dayanışma geleneğiyle ilişkilendirilir."
+    ],
+    "evidence": [
+      "Aşure buğday, nohut, fasulye ve kurutulmuş meyvelerle yapılır; Muharrem ayında, özellikle 10 Muharrem'de pişirilir ve paylaşma geleneğiyle ilişkilendirilir. Kökenine dair Nuh'un gemisi anlatısı yaygındır. Aşure yalnızca Türk mutfağına özgü olmayıp farklı coğrafyalarda da yapılır."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_gen_06",
+    "difficulty": "hard",
+    "category": "genel-kultur",
+    "claims": [
+      "Türkiye'de odalar ve borsalar gibi meslek kuruluşları üyeleri için bağlayıcı kurallar koyabilir.",
+      "Türkiye Odalar ve Borsalar Birliği, odaların üst kuruluşudur.",
+      "TOBB 1952 yılında kurulmuştur.",
+      "Bir meslek odasına kayıt olmak gönüllülük esasına dayanır.",
+      "Odalar, kayıt işlemlerinde üyelere karşı yaptırım uygulayamaz.",
+      "Meslek kuruluşları kamu kurumu niteliğindedir."
+    ],
+    "evidence": [
+      "Türkiye Odalar ve Borsalar Birliği (TOBB) 1952'de kurulmuş olup odaların üst kuruluşudur. Odalar kamu kurumu niteliğindedir. Odalara kayıt belirli mesleklerde zorunludur; gönüllülük esasına dayanmaz ve odalar disiplin yaptırımları uygulayabilir."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_h_gen_07",
+    "difficulty": "hard",
+    "category": "genel-kultur",
+    "claims": [
+      "Binbir Gece Masalları, tarih boyunca farklı yazarların katkılarıyla oluşmuş bir masal derlemesidir.",
+      "Eserin çerçeve anlatısında Şehrazat'ın her gece bir masal anlattığı belirtilir.",
+      "Masallardan biri \"Alaaddin'in Sihirli Lambası\"dır.",
+      "Türkçeye de çevrilen derleme farklı kültürlerde farklı masal listeleriyle yayımlanmıştır.",
+      "Derlemenin tek bir yazarı yoktur."
+    ],
+    "evidence": [
+      "Binbir Gece Masalları, farklı dönem ve kültürlerden katkılarla oluşmuş bir derlemedir; çerçeve anlatıda Şehrazat her gece bir masal anlatır. \"Alaaddin'in Sihirli Lambası\" bu derlemenin bilinen masallarındandır. Farklı çevirilerde masal listeleri değişir; tek bir yazarı yoktur."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_gen_08",
+    "difficulty": "hard",
+    "category": "genel-kultur",
+    "claims": [
+      "Bach'ın \"Brandenburg Konçertoları\" altı konçertodan oluşur.",
+      "Bu konçertolar 1721'de Brandenburg margravına sunulmuştur.",
+      "Eserler Barok dönem müziğinin önemli örneklerindendir.",
+      "Bach, bu konçertolarda çeşitli çalgı topluluklarını bir arada kullanmıştır.",
+      "Konçertolardan hiçbiri modern piyano ve orkestra için yazılmamıştır."
+    ],
+    "evidence": [
+      "Bach'ın Brandenburg Konçertoları altı konçertodan oluşur ve 1721'de Brandenburg margravına sunulmuştur. Eserler Barok döneme aittir; Bach bu konçertolarda farklı çalgı topluluklarını kullanmıştır. Konçertoların hiçbiri piyano ve orkestra için değildir; piyano için konçerto yazımı çok sonra yaygınlaşmıştır."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_gen_09",
+    "difficulty": "hard",
+    "category": "genel-kultur",
+    "claims": [
+      "Matematikte asal sayılar yalnızca 1 ve kendisine bölünebilen 1'den büyük sayılardır.",
+      "1 asal sayı değildir.",
+      "2, tek çift asal sayıdır.",
+      "Sonsuz sayıda asal sayı vardır.",
+      "En büyük asal sayı yoktur.",
+      "Asal sayıların sonsuzluğu Öklid tarafından kanıtlanmıştır."
+    ],
+    "evidence": [
+      "Asal sayı yalnızca 1 ve kendisine bölünebilen 1'den büyük sayıdır; 1 asal sayılmaz. 2 tek çift asal sayıdır. Asal sayıların sonsuzluğu Öklid tarafından kanıtlanmıştır; en büyük asal sayı yoktur."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_gen_10",
+    "difficulty": "hard",
+    "category": "genel-kultur",
+    "claims": [
+      "Bir madalyonun 10 kez atılmasıyla tam olarak 5 tura gelme olasılığı C(10,5)/2^10'dur.",
+      "Bu olasılık 252/1024 olarak hesaplanır.",
+      "Sonuç yaklaşık 0,246'dır.",
+      "Bu, 10 atışın hepsinin aynı gelme olasılığından daha büyüktür.",
+      "10 atışın hepsinin yazı gelme olasılığı 1/1024'tür.",
+      "Beklenen tura sayısı 5'tir."
+    ],
+    "evidence": [
+      "Binom dağılımına göre tam 5 tura olasılığı C(10,5)/2^10 = 252/1024 ≈ 0,246'dır. Hiç tura gelmemesi (ya da hepsi aynı) olasılığı 1/1024'tür ve çok daha küçüktür. Beklenen tura sayısı 10·1/2 = 5'tir."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_gen_11",
+    "difficulty": "hard",
+    "category": "genel-kultur",
+    "claims": [
+      "Türkiye'de 24 Haziran 2018'de cumhurbaşkanlığı ve milletvekili seçimleri birlikte yapılmıştır.",
+      "Bu seçimlerle birlikte Türkiye'de cumhurbaşkanlığı hükümet sistemi uygulanmaya başlamıştır.",
+      "Sistem 2017 anayasa değişikliği referandumuyla kabul edilmiştir.",
+      "Referandum 16 Nisan 2017'de yapılmıştır.",
+      "Referandumda seçilen sistem ilk seçimlerle yürürlüğe girmiştir.",
+      "Anayasa değişikliği 2017'de onaylanmasına rağmen fiilen 2018 seçimleriyle uygulamaya geçmiştir."
+    ],
+    "evidence": [
+      "2017 anayasa değişikliği referandumu 16 Nisan 2017'de yapılmış ve kabul edilmiştir. Değişikliğin uygulanması 24 Haziran 2018'de yapılan cumhurbaşkanlığı ve milletvekili seçimleriyle başlamıştır."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_gen_12",
+    "difficulty": "hard",
+    "category": "genel-kultur",
+    "claims": [
+      "Yahya Kemal Beyatlı'nın en bilinen şiirlerinden biri \"Bir Başka Tepeden\"dir.",
+      "Şiirde \"Sana dün bir tepeden baktım aziz İstanbul\" dizesi geçer.",
+      "Yahya Kemal 1884 Trabzon doğumludur.",
+      "Yahya Kemal, cumhuriyet dönemi Türk şiirinin önemli temsilcilerindendir.",
+      "Yahya Kemal 1958 yılında vefat etmiştir.",
+      "Şairin asıl adı Ahmed Agâh'tır.",
+      "Yahya Kemal'in şiirlerinde İstanbul sevgisi önemli bir tema olarak işlenir."
+    ],
+    "evidence": [
+      "\"Bir Başka Tepeden\" şiirinde \"Sana dün bir tepeden baktım aziz İstanbul\" dizesi bulunur. Şair 1884'te Trabzon'da doğmuş, 1958'de vefat etmiştir. Cumhuriyet dönemi Türk şiirinin önemli isimlerindendir ve şiirlerinde İstanbul sevgisi önemli bir tema olarak görülür. Asıl adı Ahmed Agâh'tır."
+    ],
+    "gold": "support"
+  },
+
+  {
+    "id": "tr_h_nums_01",
+    "difficulty": "hard",
+    "category": "tarih-sayi",
+    "claims": [
+      "Bir kenar uzunluğu 6 cm olan küpün hacmi 216 cm³'tür.",
+      "Küpün yüzey alanı 216 cm²'dir.",
+      "Küpün cisim köşegeni uzunluğu 6√3 cm'dir.",
+      "Küpün yüzey köşegeni uzunluğu 6√2 cm'dir.",
+      "Küpün hacmi kenar uzunluğunun üçüncü kuvvetidir.",
+      "Yüzey alanı kenar uzunluğunun karesinin 6 katıdır."
+    ],
+    "evidence": [
+      "Kenarı 6 cm olan küpün hacmi 6³ = 216 cm³, yüzey alanı 6·6² = 216 cm²'dir. Cisim köşegeni a√3 = 6√3, yüzey köşegeni a√2 = 6√2 cm'dir."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_nums_02",
+    "difficulty": "hard",
+    "category": "tarih-sayi",
+    "claims": [
+      "Bir cisim 120 m yüksekten serbest bırakıldığında, g = 10 m/s² alınırsa yere çarpma hızının büyüklüğü v = √(2gh) formülüyle hesaplanır.",
+      "Bu hız √(2·10·120) = √2400 ≈ 49 m/s'dir.",
+      "Aynı cisim yaklaşık √24 ≈ 4,9 saniyede yere ulaşır.",
+      "Hava direnci ihmal edildiğinde bu sonuçlar geçerlidir.",
+      "Hava direnci hesaba katılırsa çarpma hızı daha küçük olur."
+    ],
+    "evidence": [
+      "Serbest düşmede v = √(2gh) = √(2·10·120) = √2400 ≈ 49 m/s'tir. Düşme süresi t = √(2h/g) = √24 ≈ 4,9 s'dir. Hava direnci ihmal edilmediğinde hız daha küçük olur."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_nums_03",
+    "difficulty": "hard",
+    "category": "tarih-sayi",
+    "claims": [
+      "Bir ülkenin nüfusu 2000 yılında 60 milyon, 2010'da 80 milyon ise yıllık ortalama artış oranı yaklaşık %2,9'dur.",
+      "Artış oranı (80/60)^(1/10) - 1 formülüyle hesaplanır.",
+      "(80/60)^(1/10) yaklaşık 1,029'dur.",
+      "Bu da yaklaşık %2,9'luk bir artış anlamına gelir.",
+      "Nüfusun 2020'de aynı oranla büyüyeceği varsayılırsa yaklaşık 106,6 milyona ulaşır.",
+      "Bu tür bileşik büyüme hesapları geometrik ortalamaya dayanır."
+    ],
+    "evidence": [
+      "10 yılda 60 milyondan 80 milyona çıkan nüfusun yıllık bileşik artış oranı (80/60)^(1/10) - 1 ≈ 0,029, yani %2,9'dur. Aynı oranla 2020'de 80·1,029^10 ≈ 106,6 milyona ulaşılır. Bu hesaplamalar geometrik büyüme mantığına dayanır."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_nums_04",
+    "difficulty": "hard",
+    "category": "tarih-sayi",
+    "claims": [
+      "Ankara Savaşı 1402 yılında yapılmıştır.",
+      "Savaşta Timur, Yıldırım Bayezid'i yenmiştir.",
+      "Savaş sonucunda Anadolu'da beylikler yeniden kurulmuştur.",
+      "Osmanlı Devleti'nin bu savaş sonrası dönemine Fetret Devri adı verilir.",
+      "Fetret Devri yaklaşık 1413'e kadar sürmüştür.",
+      "İstanbul 1453 yılında fethedilmiştir."
+    ],
+    "evidence": [
+      "Ankara Savaşı 1402'de yapılmış; Timur, Yıldırım Bayezid'i yenmiş ve Anadolu'da beylikler yeniden kurulmuştur. Savaş sonrası dönem Fetret Devri olarak adlandırılır ve yaklaşık 1413'e kadar sürmüştür. İstanbul ise 1453'te fethedilmiştir."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_nums_05",
+    "difficulty": "hard",
+    "category": "tarih-sayi",
+    "claims": [
+      "Bir yıl 365 gün 5 saat 48 dakika 46 saniye sürer.",
+      "Bu süre yaklaşık 365,2422 gündür.",
+      "Gregoryen takviminde artık yıl kuralı bu farkı dengelemek için kullanılır.",
+      "Artık yıl uygulamasıyla ortalama takvim yılı 365,2425 güne eşitlenir.",
+      "Artık yıl uygulaması olmasaydı mevsimler yılda yaklaşık 6 saat kayardı.",
+      "400 yılda bu fark yaklaşık 97 artık günle düzeltilir."
+    ],
+    "evidence": [
+      "Yıl 365 gün 5 saat 48 dakika 46 saniye, yani yaklaşık 365,2422 gündür. Gregoryen takviminin artık yıl kuralı, ortalama yılı 365,2425 güne getirir; artık yıl olmasaydı mevsimler yılda yaklaşık 6 saat kayardı. 400 yılda 97 artık gün uygulanır."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_nums_06",
+    "difficulty": "hard",
+    "category": "tarih-sayi",
+    "claims": [
+      "Bir makinenin gücü 2000 watt ise 1 saniyede 2000 joule iş yapar.",
+      "Gücü 2000 W olan bir cihaz 1 saatte 2000 watt-saat enerji tüketir.",
+      "Bu da 2 kWh'ye eşittir.",
+      "Enerji birimi olarak 1 kilowatt-saat 3,6 megajoule'dür.",
+      "Bir evde bu cihaz 5 saat çalıştırılırsa 10 kWh enerji harcanır.",
+      "Güç ile enerji farklı kavramlardır; güç enerji harcama hızını gösterir."
+    ],
+    "evidence": [
+      "Gücü 2000 W olan cihaz 1 saatte 2000 Wh = 2 kWh enerji tüketir; 5 saatte 10 kWh harcanır. 1 kWh = 3,6 MJ'dir. Güç birim zamanda yapılan iş, enerji ise toplam iş miktarıdır; 2000 W cihaz 1 saniyede 2000 J iş yapar."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_math_07",
+    "difficulty": "hard",
+    "category": "matematik",
+    "claims": [
+      "A = [[2, 0], [0, k]] matrisinin özdeğerleri 2 ve k'dir.",
+      "A'nın determinantı 2k'dir.",
+      "A'nın izi 2 + k'dir.",
+      "A'nın karakteristik polinomu (λ - 2)(λ - k) biçimindedir.",
+      "A matrisi ancak ve ancak k sıfırdan farklıysa tersinirdir.",
+      "A matrisi (1, 1) sütun vektörünü (2, k) sütun vektörüne dönüştürür.",
+      "İncelenen matriste k = 3'tür."
+    ],
+    "evidence": [
+      "Doğrusal cebir alıştırmasındaki A matrisi köşegeninde 2 ve k olan 2 × 2 gerçek bir köşegen matristir. Köşegen matrislerin özdeğerleri köşegen elemanları, determinantı elemanların çarpımı, izi ise toplamıdır. Karakteristik polinom det(λI - A) = (λ - 2)(λ - k)'dir.",
+      "A ancak determinantı sıfırdan farklı olduğunda tersinirdir. Sütun vektörü (1, 1) ile çarpımı (2, k) sonucunu verir. Alıştırmadaki k, sayısal değeri belirtilmemiş gerçek bir parametredir."
+    ],
+    "gold": "unknown"
+  },
+  {
+    "id": "tr_h_sci_07",
+    "difficulty": "hard",
+    "category": "fen",
+    "claims": [
+      "Sabit hacimli 0,025 m³'lük kapta bulunan 1 mol tek atomlu ideal gazın 300 K'deki basıncı yaklaşık 99,8 kPa'dır.",
+      "Gaz 450 K'ye ısıtıldığında basıncı yaklaşık 149,7 kPa olur.",
+      "Son basıncın ilk basınca oranı 1,5'tir.",
+      "Isıtma sırasında gazın yoğunluğu değişmez.",
+      "Isıtma sırasında gazın hacim değişiminden doğan sınır işi sıfırdır.",
+      "Gazın iç enerjisindeki artış yaklaşık 1,87 kJ'dür."
+    ],
+    "evidence": [
+      "Bir mol tek atomlu ideal gazın bulunduğu kap kapalı ve rijittir, hacmi 0,025 m³'tür. Sıcaklık 300 K'den 450 K'ye yükseltilir. İdeal gaz yasası PV = nRT ve R = 8,314 J/(mol·K) değerleriyle ilk basınç 99.768 Pa, son basınç 149.652 Pa olur. Sabit hacimde P/T sabittir.",
+      "Kap kapalı ve rijit olduğundan gazın kütlesi ve hacmi sabittir, dolayısıyla yoğunluk değişmez. ΔV = 0 olduğu için sınır işi sıfırdır. Tek atomlu ideal gazda ΔU = (3/2)nRΔT olup bu deneyde ΔU = 1.870,65 J'dür."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_h_gen_13",
+    "difficulty": "hard",
+    "category": "genel-kultur",
+    "claims": [
+      "Kurgusal Lale Arşivi'ndeki F-17 kayıt numaralı el yazması 48 yapraktan oluşmaktadır.",
+      "El yazmasının kapak malzemesi deridir.",
+      "Eser 1974 yılında arşive bağışlanmıştır.",
+      "2018'de yapılan koruma çalışmasında mekanik yüzey temizliği uygulanmıştır.",
+      "Aynı çalışmada hasarlı yapraklar Japon kâğıdıyla onarılmıştır.",
+      "Koruma çalışmasını ilk başlatan restoratörün adı Deniz Arı'dır."
+    ],
+    "evidence": [
+      "Lale Arşivi'nin kurgusal envanter kartı F-17 numaralı, deri kapaklı ve 48 yapraklı bir el yazmasını tanımlar. Edinme kaydında eserin 1974 yılında bağış yoluyla geldiği yazılıdır.",
+      "2018 tarihli koruma özeti, kuru yöntemle mekanik yüzey temizliğini ve hasarlı yaprakların Japon kâğıdıyla sağlamlaştırılmasını kayıt altına almaktadır. Özet, koruma biriminin kurumsal raporudur."
+    ],
+    "gold": "unknown"
+  }
+]

@@ -1,0 +1,3 @@
+-r requirements.txt
+# Only needed for --dense / --rerank.
+sentence-transformers>=5,<6

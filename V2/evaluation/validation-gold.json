@@ -1,0 +1,17 @@
+{
+  "v01": {"label": "support", "evidence_sets": [[{"url": "https://archive.example/v01", "quote": "The Havers footbridge opened in May 2016."}], [{"url": "https://gazette.example/v01", "quote": "May 2016 saw the opening of the Havers footbridge."}]]},
+  "v02": {"label": "support", "evidence_sets": [[{"url": "https://archive.example/v02", "quote": "The Weston Falcons appointed Rina Cole as their coach."}], [{"url": "https://gazette.example/v02", "quote": "Rina Cole led training as the coach of the Weston Falcons."}]]},
+  "v03": {"label": "support", "evidence_sets": [[{"url": "https://archive.example/v03", "quote": "The Dernal observatory is closed each Monday."}], [{"url": "https://gazette.example/v03", "quote": "Monday is the only weekly closing day for the Dernal observatory."}]]},
+  "v04": {"label": "contradiction", "evidence_sets": [[{"url": "https://archive.example/v04", "quote": "The Bexley reservoir supplies water to both Alden and Fenwick."}], [{"url": "https://gazette.example/v04", "quote": "Alden and Fenwick both receive water from the Bexley reservoir."}]]},
+  "v05": {"label": "contradiction", "evidence_sets": [[{"url": "https://archive.example/v05", "quote": "The Orlin charter was adopted in 1995."}], [{"url": "https://gazette.example/v05", "quote": "The adoption of the Orlin charter took place in 1995."}]]},
+  "v06": {"label": "contradiction", "evidence_sets": [[{"url": "https://archive.example/v06", "quote": "The main entrance of the Vale theatre faces west."}], [{"url": "https://gazette.example/v06", "quote": "Facing west, the Vale theatre's main entrance overlooks Birch Street."}]]},
+  "v07": {"label": "unknown", "evidence_sets": []},
+  "v08": {"label": "unknown", "evidence_sets": []},
+  "v09": {"label": "unknown", "evidence_sets": []},
+  "v10": {"label": "support", "evidence_sets": [[{"url": "https://archive.example/v10", "quote": "Sarnıç Müzesi 2012 yılında açıldı."}], [{"url": "https://gazette.example/v10", "quote": "Sarnıç Müzesi ziyaretçilerini ilk kez 2012 yılında ağırladı."}]]},
+  "v11": {"label": "support", "evidence_sets": [[{"url": "https://archive.example/v11", "quote": "Mavi Salon her çarşamba kapalıdır."}], [{"url": "https://gazette.example/v11", "quote": "Çarşamba, Mavi Salon için haftalık kapanış günüdür."}]]},
+  "v12": {"label": "contradiction", "evidence_sets": [[{"url": "https://archive.example/v12", "quote": "İnci treni Bursa'da durmaz."}], [{"url": "https://gazette.example/v12", "quote": "Bursa, İnci treni için durak değildir."}]]},
+  "v13": {"label": "contradiction", "evidence_sets": [[{"url": "https://archive.example/v13", "quote": "Elma Fuarı kasım ayında düzenlendi."}], [{"url": "https://gazette.example/v13", "quote": "Kasım ayında düzenlenen Elma Fuarı iki gün sürdü."}]]},
+  "v14": {"label": "unknown", "evidence_sets": []},
+  "v15": {"label": "unknown", "evidence_sets": []}
+}

@@ -1,0 +1,6 @@
+# Inference only. Install the CUDA PyTorch build appropriate for your machine if needed.
+torch>=2.6,<3
+transformers>=5.24.1,<6
+sentencepiece>=0.2,<1
+safetensors>=0.4,<1
+trafilatura>=2,<3

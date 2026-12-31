@@ -1,0 +1,324 @@
+[
+  {
+    "id": "tr_e_math_01",
+    "difficulty": "easy",
+    "category": "matematik",
+    "claim": "3x + 5 = 20 denkleminin çözümü x = 5'tir.",
+    "evidence": ["3x + 5 = 20 denkleminin her iki tarafından 5 çıkarılırsa 3x = 15 elde edilir. Bu denklemin her iki tarafı 3'e bölündüğünde x = 5 bulunur."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_math_02",
+    "difficulty": "easy",
+    "category": "matematik",
+    "claim": "Bir üçgenin iç açıları toplamı 180 derecedir.",
+    "evidence": ["Düzlemde her üçgenin iç açılarının ölçüleri toplamı 180 derecedir."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_math_03",
+    "difficulty": "easy",
+    "category": "matematik",
+    "claim": "2 üzeri 10 ifadesinin değeri 1024'tür.",
+    "evidence": ["İki sayısının onuncu kuvveti 1024 olarak hesaplanır."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_math_04",
+    "difficulty": "easy",
+    "category": "matematik",
+    "claim": "Bir kenar uzunluğu 7 cm olan karenin çevresi 28 cm'dir.",
+    "evidence": ["Bir karenin çevresi, kenar uzunluğunun dört katına eşittir."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_math_05",
+    "difficulty": "easy",
+    "category": "matematik",
+    "claim": "(x + 2)^2 ifadesinin açılımı x^2 + 4x + 4'tür.",
+    "evidence": ["(a + b)^2 = a^2 + 2ab + b^2 özdeşliği uygulandığında (x + 2)^2 = x^2 + 4x + 4 olur."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_math_06",
+    "difficulty": "easy",
+    "category": "matematik",
+    "claim": "0, 7, 14, 21 dizisinden sonraki terim 28'dir.",
+    "evidence": ["0, 7, 14, 21 dizisinde her terim kendisinden öncekinin 7 fazlasıdır. Bu örüntüye göre dizinin beşinci terimi 28'dir."],
+    "gold": "support"
+  },
+
+  {
+    "id": "tr_e_sci_01",
+    "difficulty": "easy",
+    "category": "fen",
+    "claim": "Suyun deniz seviyesindeki kaynama noktası 100 santigrat derecedir.",
+    "evidence": ["Saf su, deniz seviyesindeki 1 atmosferlik basınç altında 100 santigrat derecede kaynar."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_sci_02",
+    "difficulty": "easy",
+    "category": "fen",
+    "claim": "Işığın boşluktaki hızı yaklaşık 300.000 kilometre/saniyedir.",
+    "evidence": ["Boşlukta ışık hızı yaklaşık olarak saniyede 299.792 kilometre, yani yaklaşık 300.000 kilometre olarak alınır."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_sci_03",
+    "difficulty": "easy",
+    "category": "fen",
+    "claim": "Bitkiler fotosentez sırasında oksijen gazı açığa çıkarır.",
+    "evidence": ["Klorofilli bitkiler, ışık enerjisiyle karbondioksit ve suyu organik maddeye dönüştürürken oksijen gazı serbest bırakır."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_sci_04",
+    "difficulty": "easy",
+    "category": "fen",
+    "claim": "Bir çözeltinin pH değeri 7 ise çözelti nötr kabul edilir.",
+    "evidence": ["25 santigrat derecede pH değeri 7 olan sulu çözeltiler nötr olarak sınıflandırılır; 7'den küçük değerler asit, büyük değerler baz özelliği gösterir."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_sci_05",
+    "difficulty": "easy",
+    "category": "fen",
+    "claim": "Dünya'nın yerçekimi ivmesi yaklaşık 9,8 metre/saniye karedir.",
+    "evidence": ["Dünya yüzeyinde yerçekimi ivmesi, deniz seviyesinde yaklaşık 9,8 m/s² değerindedir."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_sci_06",
+    "difficulty": "easy",
+    "category": "fen",
+    "claim": "İnsan vücudundaki en büyük organ deridir.",
+    "evidence": ["Kütle bakımından insan vücudunun en büyük organı deridir."],
+    "gold": "support"
+  },
+
+  {
+    "id": "tr_e_geo_01",
+    "difficulty": "easy",
+    "category": "cografya-tarih",
+    "claim": "Türkiye'nin başkenti Ankara'dır.",
+    "evidence": ["Türkiye Cumhuriyeti'nin başkenti Ankara'dır."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_geo_02",
+    "difficulty": "easy",
+    "category": "cografya-tarih",
+    "claim": "İstanbul Boğazı, Karadeniz ile Marmara Denizi'ni birbirine bağlar.",
+    "evidence": ["İstanbul Boğazı, Karadeniz ile Marmara Denizi'ni birbirine bağlayan dar su yoludur."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_geo_03",
+    "difficulty": "easy",
+    "category": "cografya-tarih",
+    "claim": "Dünyanın en uzun nehri Nil'dir.",
+    "evidence": ["Yaklaşık 6.650 kilometre uzunluğuyla Nil, dünyanın en uzun nehri kabul edilir. Amazon Nehri ikinci sıradadır."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_geo_04",
+    "difficulty": "easy",
+    "category": "cografya-tarih",
+    "claim": "Türkiye Cumhuriyeti 29 Ekim 1923'te ilan edilmiştir.",
+    "evidence": ["Türkiye Cumhuriyeti'nin ilanı 29 Ekim 1923 tarihinde gerçekleşmiştir."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_geo_05",
+    "difficulty": "easy",
+    "category": "cografya-tarih",
+    "claim": "Ekvatordaki bir noktada yıl boyunca gece ve gündüz süreleri yaklaşık olarak eşittir.",
+    "evidence": ["Ekvator üzerindeki noktalarda yıl boyunca gündüz ve gece süreleri birbirine yakın olup güneş ışınları yıl boyunca dik düşer."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_geo_06",
+    "difficulty": "easy",
+    "category": "cografya-tarih",
+    "claim": "Dünyanın en yüksek dağı Everest'tir.",
+    "evidence": ["Deniz seviyesinden yaklaşık 8.849 metre yüksekliğiyle Everest, dünyanın en yüksek dağıdır."],
+    "gold": "support"
+  },
+
+  {
+    "id": "tr_e_gen_01",
+    "difficulty": "easy",
+    "category": "genel-kultur",
+    "claim": "Divan edebiyatının en tanınmış isimlerinden biri olan Yunus Emre'nin en bilinen eseri \"İstanbul\"dur.",
+    "evidence": ["Yunus Emre'nin en bilinen eseri \"Divan\"dır. \"İstanbul\" adlı eser şair Orhan Veli'ye aittir."],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_e_gen_02",
+    "difficulty": "easy",
+    "category": "genel-kultur",
+    "claim": "Mona Lisa'nın ressamı Michelangelo'dur.",
+    "evidence": ["Mona Lisa, Leonardo da Vinci tarafından yapılmıştır. Michelangelo'nun en ünlü eserleri arasında David heykeli gelir."],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_e_gen_03",
+    "difficulty": "easy",
+    "category": "genel-kultur",
+    "claim": "İstiklal Marşı'nın sözleri Mehmet Akif Ersoy'a aittir.",
+    "evidence": ["Türkiye'nin ulusal marşı olan İstiklal Marşı'nın güftesi sanatçı Mehmet Akif Ersoy tarafından yazılmıştır."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_gen_04",
+    "difficulty": "easy",
+    "category": "genel-kultur",
+    "claim": "Satranç oyununda her oyuncunun ilk hamlede 16 piyonu bulunur.",
+    "evidence": ["Satrançta her oyuncunun 16 taşı vardır, ancak bunlardan yalnızca 8'i piyondur; diğerleri ikişer kale, at ve fil ile birer vezir ve şahdır."],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_e_gen_05",
+    "difficulty": "easy",
+    "category": "genel-kultur",
+    "claim": "Olimpiyat bayrağındaki beş halka barışı simgeler ve her biri farklı bir renktedir.",
+    "evidence": ["Olimpiyat bayrağı, beyaz zemin üzerinde mavi, siyah, kırmızı, sarı ve yeşil beş halkadan oluşur; bu halkalar beş kıtayı ve dünyanın dört bir yanından sporcuların bir araya gelmesini temsil eder."],
+    "gold": "unknown"
+  },
+  {
+    "id": "tr_e_gen_06",
+    "difficulty": "easy",
+    "category": "genel-kultur",
+    "claim": "Bir futbol takımı sahada en fazla 11 oyuncu ile oynayabilir.",
+    "evidence": ["Futbol maçlarında bir takım, kalecisi dahil en fazla 11 oyuncuyla sahada bulunabilir."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_gen_07",
+    "difficulty": "easy",
+    "category": "genel-kultur",
+    "claim": "Hollanda laleleriyle tanınır; ülke lalesini 19. yüzyılda Osmanlı'dan getirmiştir.",
+    "evidence": ["Hollanda laleleriyle tanınır ve bu çiçekler Osmanlı'dan getirilmiştir. Lale soğanlarının Hollanda'ya 17. yüzyılda taşındığı kaydedilir."],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_e_gen_08",
+    "difficulty": "easy",
+    "category": "genel-kultur",
+    "claim": "Bir yılın şubat ayı artık yıllarda 29 gün olur.",
+    "evidence": ["Artık yıllarda şubat ayı 29 gün sürer. 2024 artık yıl olduğu için o yıl şubat 29 gün olmuştur."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_gen_09",
+    "difficulty": "easy",
+    "category": "genel-kultur",
+    "claim": "Türkiye'nin ilk kadın savaş pilotu Atatürk'ün davetiyle havacılığa başlayan Sabiha Gökçen'dir.",
+    "evidence": ["Atatürk'ün desteklediği Sabiha Gökçen, Türkiye'nin ilk kadın savaş pilotudur."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_gen_10",
+    "difficulty": "easy",
+    "category": "genel-kultur",
+    "claim": "Göktürk Yazıtları, Orhun Yazıtları olarak da bilinir ve 8. yüzyılda dikilmiştir.",
+    "evidence": ["Orhun Yazıları, Orhun Yazıtları olarak da adlandırılır. Bilge Kağan ve Kül Tigin adına dikilen bu yazıtlar 8. yüzyıla aittir."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_gen_11",
+    "difficulty": "easy",
+    "category": "genel-kultur",
+    "claim": "Bir origami kuralı, tek bir kare kağıdın kesilmeden katlanarak kurbağa yapılmasını yasaklar.",
+    "evidence": ["Origamide kullanılan kağıt genellikle karedir ve kesme çoğu klasik modelde kullanılmaz. Ancak kurallar kesmeyi yasaklamaz; bazı modellerde makas kullanılır."],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_e_gen_12",
+    "difficulty": "easy",
+    "category": "genel-kultur",
+    "claim": "Bir standart piyanoda toplam 88 tuş bulunur.",
+    "evidence": ["Standart bir modern piyanoda 52 beyaz ve 36 siyah olmak üzere 88 tuş bulunur. 88 tuş 7 oktav artı bir oktavın üç notunu kapsar."],
+    "gold": "support"
+  },
+
+  {
+    "id": "tr_e_nums_01",
+    "difficulty": "easy",
+    "category": "tarih-sayi",
+    "claim": "Fatih Sultan Mehmet, İstanbul'u 1453 yılında fethetmiştir.",
+    "evidence": ["İstanbul'un fethi, Fatih Sultan Mehmet komutasındaki Osmanlı ordusu tarafından 1453 yılında gerçekleştirilmiştir."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_nums_02",
+    "difficulty": "easy",
+    "category": "tarih-sayi",
+    "claim": "Bir asır 100 yıldan oluşur.",
+    "evidence": ["Bir asır, yani yüzyıl 100 yıllık zaman dilimidir."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_nums_03",
+    "difficulty": "easy",
+    "category": "tarih-sayi",
+    "claim": "Dünya'nın Güneş etrafındaki bir turu 365,25 gün sürer.",
+    "evidence": ["Dünya, Güneş çevresindeki eliptik yörüngesini yaklaşık 365,25 günde tamamlar."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_nums_04",
+    "difficulty": "easy",
+    "category": "tarih-sayi",
+    "claim": "Bir sayının yarısı 15 ise bu sayının 2 katı 30'dur.",
+    "evidence": ["Yarısı 15 olan sayı 30'dur; bu sayının 2 katı ise 60 olur."],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_e_nums_05",
+    "difficulty": "easy",
+    "category": "tarih-sayi",
+    "claim": "Bir yılda 52 hafta olduğunu varsayarsak, 4 yılda toplam 208 hafta vardır.",
+    "evidence": ["Bir yılda 52 hafta vardır. Bu kabulle dört yıl 4 × 52 = 208 hafta eder; artık yıl farkı hesaba katılmamıştır."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_nums_06",
+    "difficulty": "easy",
+    "category": "tarih-sayi",
+    "claim": "Mondros Mütarekesi 1918'de imzalanmıştır.",
+    "evidence": ["Osmanlı Devleti ile İtilaf Devletleri arasında Mondros Mütarekesi 30 Ekim 1918 tarihinde imzalanmıştır."],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_math_07",
+    "difficulty": "easy",
+    "category": "matematik",
+    "claim": "Köşegen uzunlukları 6 cm ve 8 cm olan bir eşkenar dörtgenin alanı 24 cm²'dir.",
+    "evidence": [
+      "Eşkenar dörtgenin alanı köşegen uzunluklarının çarpımının yarısıdır. 6 cm ve 8 cm için alan 6 × 8 / 2 = 24 cm² olur."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_e_gen_13",
+    "difficulty": "easy",
+    "category": "genel-kultur",
+    "claim": "Kurgusal Kıyı Müzesi'nin denizcilik haritaları sergisine açılış günü 400 kişi gelmiştir.",
+    "evidence": [
+      "Kıyı Müzesi'nin kurgusal sergi programında haritalar sergisinin pazartesi günü açıldığı ve saat 18.00'de kapandığı yazıyor. Programda serginin üç hafta süreceği belirtiliyor."
+    ],
+    "gold": "unknown"
+  },
+  {
+    "id": "tr_e_nums_07",
+    "difficulty": "easy",
+    "category": "tarih-sayi",
+    "claim": "Kurgusal Çamlıova ilçesinin kütüphanesinde 2022 yıl sonunda 1.250 kayıtlı üye vardır.",
+    "evidence": [
+      "Kurgusal Çamlıova kütüphanesinin örnek yıllık kayıt defterinde 2021 yıl sonunda 1.180 üye olduğu belirtilir. Ocak 2022'de üye kayıtlarının çevrimiçi alınmaya başlandığı yazılıdır."
+    ],
+    "gold": "unknown"
+  }
+]

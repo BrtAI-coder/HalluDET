@@ -1,0 +1,284 @@
+[
+  {
+    "id": "tm01",
+    "group": "tr_multi",
+    "claim": "Sarnıç Oda Orkestrası'nın 2022 sezonundaki daimi şefi İzmir'de doğmuştur.",
+    "evidence": [
+      "Sarnıç Oda Orkestrası'nın 2022 sezonunda daimi şeflik görevini Berna Uslu yürüttü. Konuk şefler ayrı bir listede yer aldı.",
+      "Berna Uslu'nun sanatçı biyografisine göre doğum yeri İzmir, müzik eğitimini aldığı şehir ise Eskişehir'dir."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tm02",
+    "group": "tr_multi",
+    "claim": "Ardıç Heykel Galerisi'ndeki Mavi Çember adlı eserin yaratıcısı Edirne'de doğmuştur.",
+    "evidence": [
+      "Mavi Çember adlı heykel, Nalan Deveci'nin eseri olarak Ardıç Heykel Galerisi envanterinde kayıtlıdır.",
+      "Nalan Deveci, ilk kişisel sergisini 2018 yılında Edirne'de açtı ve 2021 yılında Bursa'ya taşındı."
+    ],
+    "gold": "unknown"
+  },
+  {
+    "id": "tm03",
+    "group": "tr_multi",
+    "claim": "Kavaklı Ekspresi'nin son durağında halen kullanılan istasyon binası 1978 yılında açıldı.",
+    "evidence": [
+      "Kavaklı Ekspresi'nin son durağı Gündoğu İstasyonu olarak belirlendi. Akçatepe hattın bir önceki durağıdır.",
+      "Gündoğu İstasyonu'nun halen kullanılan istasyon binası 1981 yılında hizmete açıldı. Akçatepe İstasyonu'nun binası ise 1978'de açılmıştı."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tm04",
+    "group": "tr_multi",
+    "claim": "Yelken Müzesi'nin 2023 restorasyonunun sorumlu mimarı 2019 yılında Martı Mimarlık Ödülü'nü kazandı.",
+    "evidence": [
+      "Yelken Müzesi'nin 2023 restorasyonu için sorumlu mimar olarak Ulaş Kılıç görevlendirildi.",
+      "Martı Mimarlık Ödülü'nün 2019 yılındaki sahibi Ulaş Kılıç, 2020 yılındaki sahibi ise Selin Çetin'dir."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tm05",
+    "group": "tr_multi",
+    "claim": "Gökçe Deposu'nun güney girişinden sorumlu birimin resmi çalışma odası 7 numaralı odadır.",
+    "evidence": [
+      "Gökçe Deposu'nun güney girişinin yönetiminden yalnızca Sevkiyat Bürosu sorumludur. Güvenlik Bürosu kuzey girişini yönetir.",
+      "Güncel yerleşim planında Sevkiyat Bürosu'nun resmi çalışma odası 12 numara, Güvenlik Bürosu'nun odası 7 numara olarak gösteriliyor."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tm06",
+    "group": "tr_multi",
+    "claim": "Taşlık kitap serisinin üçüncü cildi Japoncaya çevrilmiştir.",
+    "evidence": [
+      "Taşlık serisinin üçüncü cildi Kıyıdaki Saatler adını taşır. Yazar serinin dördüncü cildi üzerinde çalışmaktadır.",
+      "Kıyıdaki Saatler, Japonya Kitap Fuarı'nda yayınevinin standında özgün Türkçe baskısıyla sergilendi."
+    ],
+    "gold": "unknown"
+  },
+  {
+    "id": "ts01",
+    "group": "tr_single",
+    "claim": "Yenikent Kültür Merkezi'nin okuma salonu pazar günleri saat 18.00'de kapanır.",
+    "evidence": [
+      "Yenikent Kültür Merkezi'nin okuma salonu pazar günleri 10.00 ile 17.00 arasında açıktır. Tiyatro gişesi aynı gün saat 18.00'de kapanır."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "ts02",
+    "group": "tr_single",
+    "claim": "Buzluca Gölü'nde 2024 yılının mart ayında ölçülen su sıcaklığı en az bir kez 4 derecenin altına düştü.",
+    "evidence": [
+      "Buzluca Gölü'ndeki ölçüm kayıtlarında Mart 2024 için en düşük su sıcaklığı 2,7 °C, en yüksek sıcaklık ise 8,1 °C olarak verilmiştir."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "ts03",
+    "group": "tr_single",
+    "claim": "Ada Şehir Arşivi'ndeki 1936 tarihli şehir haritasını Kemal Arat çizdi.",
+    "evidence": [
+      "Ada Şehir Arşivi'ndeki 1936 tarihli şehir haritası, Kemal Arat tarafından 1984 yılında arşiv kataloğuna işlendi. Harita daha sonra dijitalleştirildi."
+    ],
+    "gold": "unknown"
+  },
+  {
+    "id": "ts04",
+    "group": "tr_single",
+    "claim": "Çaylıdere Festivali'nin 14 Haziran 2021 tarihli konseri açık havada düzenlendi.",
+    "evidence": [
+      "Çaylıdere Festivali kapsamında 14 Haziran 2021'de yapılan konser, üstü tamamen açık belediye meydanında gerçekleşti. Ertesi günkü konser ise yağmur nedeniyle salona alındı."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "ts05",
+    "group": "tr_single",
+    "claim": "Tuna Bilim Kulübü'nün 2022 proje yarışmasında birinciliği Aylin Er kazandı.",
+    "evidence": [
+      "Tuna Bilim Kulübü'nün 2022 proje yarışmasında birinci olan yarışmacı Oğuz Sena, ikinci olan yarışmacı ise Aylin Er'dir."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "ts06",
+    "group": "tr_single",
+    "claim": "Gölpınar Kaynağı'nın suyunda 2020 yılında ölçülen kalsiyum miktarı litre başına 42 miligramdı.",
+    "evidence": [
+      "Gölpınar Kaynağı'nın 2021 yılı su analizi kaydında kalsiyum derişimi 42 mg/L olarak belirtilmiştir. Numune 2021 yılının mayıs ayında alınmıştır."
+    ],
+    "gold": "unknown"
+  },
+  {
+    "id": "em01",
+    "group": "en_multi",
+    "claim": "The sole cover photographer of the 1986 Alder Journal was born in Norhaven.",
+    "evidence": [
+      "The annual 1986 Alder Journal credits Mira Dale as its only cover photographer. Evan March is credited for the interior illustrations.",
+      "Mira Dale's official biography lists Larkfield as her place of birth and Norhaven as the city in which she grew up."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "em02",
+    "group": "en_multi",
+    "claim": "The ferry assigned to the Lakesford morning route on 2 May carried fewer than 50 passengers on its first crossing that day.",
+    "evidence": [
+      "The Lakesford morning route was operated by the vessel Bay Finch on 2 May; the evening route was operated by Sea Hazel.",
+      "The passenger manifest records 43 passengers on the Bay Finch's first crossing on 2 May and 61 on its second crossing."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "em03",
+    "group": "en_multi",
+    "claim": "The architect responsible for the Hartwick Museum also designed the public library in Denford.",
+    "evidence": [
+      "The Hartwick Museum commission named Celia Ward as its lead architect and Felix Andersen as the building contractor.",
+      "Celia Ward attended the opening ceremony of the Denford public library as a guest in September 2019."
+    ],
+    "gold": "unknown"
+  },
+  {
+    "id": "em04",
+    "group": "en_multi",
+    "claim": "The manufacture of the principal telescope at the Greenmoor Observatory was completed in 1964.",
+    "evidence": [
+      "The Greenmoor Observatory lists the Zephyr II as its principal telescope. Its small training telescope is the Zephyr I.",
+      "The manufacturer's register dates the completion of the Zephyr II to 1971 and the completion of the Zephyr I to 1964."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "em05",
+    "group": "en_multi",
+    "claim": "The winner of the 2018 Willow Medal had completed a degree at Eastmere College.",
+    "evidence": [
+      "The selection committee awarded the 2018 Willow Medal to Jonas Farr. No joint winner was named.",
+      "Jonas Farr graduated from Eastmere College with a degree in botany in 2012."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "em06",
+    "group": "en_multi",
+    "claim": "The author of Across the Glass River speaks Italian.",
+    "evidence": [
+      "The book Across the Glass River was written by Anika Bell, whose previous work was a collection of short stories.",
+      "Anika Bell's publisher released an Italian edition of Across the Glass River prepared by the translator Lorenzo Orsi."
+    ],
+    "gold": "unknown"
+  },
+  {
+    "id": "es01",
+    "group": "en_single",
+    "claim": "The 2020 Elmbridge swimming competition was held on three consecutive calendar days.",
+    "evidence": [
+      "The published schedule confirms that the entire Elmbridge swimming competition in 2020 ran from the morning of 8 July through the evening of 10 July, inclusive."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "es02",
+    "group": "en_single",
+    "claim": "Rowan Ellis wrote the exhibition catalogue for Voices of the Hills.",
+    "evidence": [
+      "The exhibition catalogue for Voices of the Hills credits Rowan Ellis with the photographs. Ellis also arranged the photographs in chronological order for display."
+    ],
+    "gold": "unknown"
+  },
+  {
+    "id": "es03",
+    "group": "en_single",
+    "claim": "The revised daytime speed limit on Moorland Avenue was 40 kilometres per hour.",
+    "evidence": [
+      "Following its revision, the speed limit on Moorland Avenue was fixed at 30 kilometres per hour at all times. The nearby Brook Street limit remained 40 kilometres per hour."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "es04",
+    "group": "en_single",
+    "claim": "Visitors did not have to purchase an admission ticket at the Loom Foundation gallery on Founder's Day.",
+    "evidence": [
+      "On Founder's Day, the Loom Foundation gallery waived its entrance fee for every visitor. Standard ticket prices applied from the following day."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "es05",
+    "group": "en_single",
+    "claim": "The 2019 edition of the Pinecrest Chess Open was held in Woodhaven.",
+    "evidence": [
+      "All matches in the 2019 Pinecrest Chess Open took place in Bellhurst. Woodhaven hosted the competition's 2018 edition."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "es06",
+    "group": "en_single",
+    "claim": "Glenwick station recorded more than one million passenger journeys in 2017.",
+    "evidence": [
+      "Glenwick station's published statistics for 2019 record 1.2 million passenger journeys. The report also describes improvements to its platforms in 2017."
+    ],
+    "gold": "unknown"
+  },
+  {
+    "id": "cx01",
+    "group": "tr_claim_en_evidence",
+    "claim": "Bramble Road Kütüphanesi 1964 yılında kuruldu.",
+    "evidence": [
+      "The Bramble Road Library reopened to the public in 1980 following a lengthy renovation of its reading rooms."
+    ],
+    "gold": "unknown"
+  },
+  {
+    "id": "cx02",
+    "group": "tr_claim_en_evidence",
+    "claim": "2023 Harbor Shield turnuvasını Silver Oaks takımı kazandı.",
+    "evidence": [
+      "The North Arrows won the 2023 Harbor Shield tournament after defeating Silver Oaks in the final. Silver Oaks finished in second place."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "cx03",
+    "group": "tr_claim_en_evidence",
+    "claim": "Foxmere Belediye Müzesi'ne pazartesi günleri giriş ücretsizdir.",
+    "evidence": [
+      "Foxmere Municipal Museum charges no admission fee on Mondays. Its regular entrance fee applies Tuesday through Sunday."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "cx04",
+    "group": "tr_claim_en_evidence",
+    "claim": "Westwell Nehri üzerindeki R Köprüsü'nden geçebilecek araçların azami ağırlığı 15 tondur.",
+    "evidence": [
+      "The official traffic regulations set a maximum vehicle weight of 12 tonnes on Bridge R over the Westwell River. Bridge S may carry vehicles of up to 15 tonnes."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "cx05",
+    "group": "tr_claim_en_evidence",
+    "claim": "2022 Aster Meridian Konferansı'nın açılış konuşmasını Sera Voss yaptı.",
+    "evidence": [
+      "Sera Voss delivered a keynote speech during the closing session of the 2022 Aster Meridian Conference. Her presentation addressed regional cooperation."
+    ],
+    "gold": "unknown"
+  },
+  {
+    "id": "cx06",
+    "group": "tr_claim_en_evidence",
+    "claim": "Ravenshore hattının 4 Nisan 2022 tarihli sabah trenindeki gecikme 15 dakikadan azdı.",
+    "evidence": [
+      "On 4 April 2022, the Ravenshore morning train arrived seven minutes later than scheduled. The afternoon train arrived on time."
+    ],
+    "gold": "support"
+  }
+]

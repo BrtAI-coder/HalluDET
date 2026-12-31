@@ -1,0 +1,608 @@
+[
+  {
+    "id": "tr_en_h_math_01",
+    "difficulty": "hard",
+    "category": "math",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "lim(x→0) sin(2x)/x limiti 2'dir.",
+      "Bu limit sin(ax)/x yaklaşımıyla bulunabilir.",
+      "Limit 2 olarak hesaplanır."
+    ],
+    "evidence": [
+      "lim(x→0) sin(2x)/x = 2, since sin(2x)/x → 2 as x → 0."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_math_02",
+    "difficulty": "hard",
+    "category": "math",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "x^2 - 2x - 8 = 0 denkleminin kökleri 4 ve -2'dir.",
+      "(x - 4)(x + 2) = 0 biçiminde çarpanlara ayrılır.",
+      "Köklerin toplamı 2 ve çarpımı -8'dir."
+    ],
+    "evidence": [
+      "x^2 - 2x - 8 = (x - 4)(x + 2) = 0, so the roots are 4 and -2. Their sum is 2 and their product is -8."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_math_03",
+    "difficulty": "hard",
+    "category": "math",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "e^x fonksiyonunun türevi e^x'tir.",
+      "ln(x) fonksiyonunun türevi 1/x'tir.",
+      "sin(x) fonksiyonunun türevi -cos(x)'tir."
+    ],
+    "evidence": [
+      "d/dx e^x = e^x and d/dx ln(x) = 1/x. However, d/dx sin(x) = cos(x), not -cos(x)."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_h_math_04",
+    "difficulty": "hard",
+    "category": "math",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "x^2 → 0 limiti altında (1 - cos x)/x^2 ifadesinin limiti 1/2'dir.",
+      "Bu limit L'Hôpital kuralıyla veya Taylor açılımıyla hesaplanabilir.",
+      "(1 - cos x)/x^2 ≈ (x^2/2)/x^2 = 1/2 olduğundan limit 1/2'dir."
+    ],
+    "evidence": [
+      "Using the Taylor expansion 1 - cos x ≈ x²/2 gives (1 - cos x)/x² → 1/2 as x → 0. The limit can also be found with L'Hôpital's rule."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_math_05",
+    "difficulty": "hard",
+    "category": "math",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "C(8, 2) = 28'dir.",
+      "C(8, 6) = 28'dir.",
+      "C(8, 4) = 70'tir."
+    ],
+    "evidence": [
+      "C(8, 2) = 28 and by symmetry C(8, 6) = 28. C(8, 4) = 70 as well."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_math_06",
+    "difficulty": "hard",
+    "category": "math",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Doğal sayıların kareleri toplamı formülü n(n+1)(2n+1)/6'dır.",
+      "1² + 2² + ... + 10² toplamı 385'tir.",
+      "1² + 2² + ... + 10² toplamı 350'dir."
+    ],
+    "evidence": [
+      "The sum of the first n squares is n(n+1)(2n+1)/6. For n = 10 this gives 10·11·21/6 = 385, not 350."
+    ],
+    "gold": "contradiction"
+  },
+
+  {
+    "id": "tr_en_h_sci_01",
+    "difficulty": "hard",
+    "category": "science",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Sabit hacimde sıcaklık iki katına çıkarılırsa basınç da iki katına çıkar.",
+      "Bu ilişki ideal gaz yasasından türetilir.",
+      "Sıcaklık kelvin cinsinden alınmalıdır."
+    ],
+    "evidence": [
+      "At constant volume, P/T is constant, so doubling absolute temperature doubles pressure; this follows from the ideal gas law and requires temperature in kelvin."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_sci_02",
+    "difficulty": "hard",
+    "category": "science",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Işık camda havadan daha yavaş yayılır.",
+      "Bu nedenle ışık havadan cama geçerken kırılır.",
+      "Snell yasası gelme ve kırılma açıları arasındaki ilişkiyi verir."
+    ],
+    "evidence": [
+      "Light travels slower in glass than in air, which is why it bends when entering glass from air. Snell's law relates the angles of incidence and refraction."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_sci_03",
+    "difficulty": "hard",
+    "category": "science",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Fisyonda ürünlerin toplam kütlesi başlangıç kütlesinden azdır.",
+      "Kütle kaybı E = mc² uyarınca enerjiye dönüşür.",
+      "Nükleer tepkimelerde atom numarası ve kütle numarası korunur."
+    ],
+    "evidence": [
+      "In fission the total product mass is less than the original mass, the mass defect is converted to energy according to E = mc², and atomic number and mass number are conserved."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_sci_04",
+    "difficulty": "hard",
+    "category": "science",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Kapasitör sığası C = εA/d formülüyle verilir.",
+      "Plakalar arası mesafe artırılırsa sığa azalır.",
+      "Plakalar arası mesafe artırılırsa sığa artar."
+    ],
+    "evidence": [
+      "For a parallel-plate capacitor C = εA/d, so increasing d decreases capacitance, not increases it."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_h_sci_05",
+    "difficulty": "hard",
+    "category": "science",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "İnsülin pankreas beta hücrelerinden salgılanır.",
+      "İnsülin kandaki glukozun hücrelere alınmasını kolaylaştırır.",
+      "Tip 1 diyabette beta hücreleri yıkılır ve insülin tedavisi dışarıdan verilir."
+    ],
+    "evidence": [
+      "Insulin is secreted by pancreatic beta cells and promotes glucose uptake. In type 1 diabetes beta cells are destroyed and insulin must be given externally."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_sci_06",
+    "difficulty": "hard",
+    "category": "science",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Foton enerjisi E = hf'dir.",
+      "Dalga boyu arttıkça foton enerjisi azalır.",
+      "Kırmızı ışığın foton enerjisi mor ışıktan düşüktür.",
+      "Fotoelektrik etkide kesme gerilimi ışığın şiddetine bağlıdır."
+    ],
+    "evidence": [
+      "Photon energy is E = hf = hc/λ, so increasing wavelength lowers energy; red light has less energy than violet. In the photoelectric effect the stopping voltage depends on frequency, not on intensity."
+    ],
+    "gold": "contradiction"
+  },
+
+  {
+    "id": "tr_en_h_geo_01",
+    "difficulty": "hard",
+    "category": "geography-history",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Versay Antlaşması 1919'da imzalanmıştır.",
+      "Antlaşma I. Dünya Savaşı'nı sona erdirmiştir.",
+      "Milletler Cemiyeti barış düzenlemesinin bir parçası olarak kurulmuştur.",
+      "ABD Senatosu Versay Antlaşması'nı onaylamıştır."
+    ],
+    "evidence": [
+      "The Treaty of Versailles was signed in 1919, ended World War I, and helped establish the League of Nations. However, the U.S. Senate did not ratify it."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_h_geo_02",
+    "difficulty": "hard",
+    "category": "geography-history",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Amazon yağmur ormanları dünyanın en büyük tropikal ormanıdır.",
+      "Amazon Nehri dünyanın ikinci en uzun nehridir.",
+      "Amazon havzası Brezilya dahil birden çok Güney Amerika ülkesine yayılır."
+    ],
+    "evidence": [
+      "The Amazon is the largest tropical rainforest and spans several South American countries, including Brazil. The Amazon River is generally ranked the second-longest river in the world."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_geo_03",
+    "difficulty": "hard",
+    "category": "geography-history",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Waterloo Savaşı 1815'te yapılmıştır.",
+      "Napolyon Waterloo'da yenilmiştir.",
+      "Savaş günümüz Belçika'sında gerçekleşmiştir."
+    ],
+    "evidence": [
+      "The Battle of Waterloo was fought in 1815 in present-day Belgium, where Napoleon was defeated."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_geo_04",
+    "difficulty": "hard",
+    "category": "geography-history",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Rocky Dağları Kuzey Amerika'da yer alır.",
+      "And Dağları dünyanın en uzun sıradağlarıdır.",
+      "Rocky Dağları And Dağları'ndan daha gençtir."
+    ],
+    "evidence": [
+      "The Rocky Mountains are in North America, and the Andes are the world's longest mountain range. The Rockies are older than the Andes, not younger."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_h_geo_05",
+    "difficulty": "hard",
+    "category": "geography-history",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "İpek Yolu Doğu Asya ile Akdeniz'i birbirine bağlayan bir ticaret yolları ağıydı.",
+      "İpek Yolu tek bir yol değil, bir ağdı.",
+      "İpek Yolu deniz yollarının öne çıkmasıyla gerilemiştir."
+    ],
+    "evidence": [
+      "The Silk Road was a network of trade routes linking East Asia and the Mediterranean; it was a network, not a single road, and declined as maritime routes became more prominent."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_geo_06",
+    "difficulty": "hard",
+    "category": "geography-history",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Dünya'nın çevresi yaklaşık 40.000 kilometredir.",
+      "Dünya kutuplardan hafifçe basıktır.",
+      "Dünya'nın ekvator çevresi kutup çevresinden küçüktür."
+    ],
+    "evidence": [
+      "Earth's circumference is about 40,000 km and Earth is an oblate spheroid, slightly flattened at the poles. The equatorial circumference is larger than the polar circumference, not smaller."
+    ],
+    "gold": "contradiction"
+  },
+
+  {
+    "id": "tr_en_h_gen_01",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "\"Yüzyıllık Yalnızlık\" Gabriel García Márquez tarafından yazılmıştır.",
+      "Roman 1967'de yayımlanmıştır.",
+      "Roman büyülü gerçekçiliğin önemli örneklerindendir."
+    ],
+    "evidence": [
+      "One Hundred Years of Solitude is a 1967 novel by Gabriel García Márquez and a landmark of magical realism."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_gen_02",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Voyager 1 uzay aracı 1977'de fırlatılmıştır.",
+      "Voyager 1 2012'de yıldızlararası uzaya girmiştir.",
+      "Voyager 1, Voyager 2'den önce fırlatılmıştır."
+    ],
+    "evidence": [
+      "Voyager 1 was launched in 1977 and entered interstellar space in 2012. Voyager 2 was launched first, on August 20, 1977, before Voyager 1 on September 5, 1977."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_h_gen_03",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Terra-cotta ordusu 1974'te Çin'de keşfedilmiştir.",
+      "Terra-cotta ordusu İmparator Qin Shi Huang için yapılmıştır.",
+      "Ordu yerel çiftçiler tarafından kuyu kazarken bulunmuştur."
+    ],
+    "evidence": [
+      "The Terracotta Army was discovered in 1974 in China by farmers digging a well; it was created for Emperor Qin Shi Huang."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_gen_04",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Bilgisayar faresi Douglas Engelbart tarafından icat edilmiştir.",
+      "Fare 1968'de tanıtılmıştır.",
+      "İlk farenin ahşap bir kasası vardı."
+    ],
+    "evidence": [
+      "Douglas Engelbart invented the computer mouse and demonstrated it in 1968; the first mouse had a wooden casing."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_gen_05",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Avrupa Birliği Maastricht Antlaşması ile kurulmuştur.",
+      "Maastricht Antlaşması 1992'de imzalanmıştır.",
+      "Euro 1999'da para birimi olarak kullanılmaya başlanmıştır.",
+      "Euro Birleşik Krallık parasının (sterlin) yerini almıştır."
+    ],
+    "evidence": [
+      "The European Union was established by the Maastricht Treaty, signed in 1992. The euro was introduced in 1999. The United Kingdom did not adopt the euro and kept the pound."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_h_gen_06",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Yörüngeye giren ilk yapay uydu Sputnik 1'dir.",
+      "Sputnik 1 1957'de Sovyetler Birliği tarafından fırlatılmıştır.",
+      "Uzaya çıkan ilk insan Yuri Gagarin'dir."
+    ],
+    "evidence": [
+      "Sputnik 1, launched by the Soviet Union in 1957, was the first artificial satellite to orbit Earth. Yuri Gagarin became the first human in space in 1961."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_gen_07",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Sydney Opera Binası 1973'te açılmıştır.",
+      "Sydney Opera Binası Jørn Utzon tarafından tasarlanmıştır.",
+      "Bina 2007'de UNESCO Dünya Mirası listesine alınmıştır."
+    ],
+    "evidence": [
+      "The Sydney Opera House opened in 1973, was designed by Jørn Utzon, and became a UNESCO World Heritage Site in 2007."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_gen_08",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "İlk ticari jet yolcu uçağı de Havilland Comet'tir.",
+      "Boeing 707 1958'de ticari hizmete girmiştir.",
+      "de Havilland Comet 1952'de hizmete girmiştir."
+    ],
+    "evidence": [
+      "The de Havilland Comet was the first commercial jet airliner, entering service in 1952, while the Boeing 707 entered service in 1958."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_gen_09",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Periyodik tablo modern hâliyle elementleri atom numarasına göre sıralar.",
+      "Moseley atom numarası kavramını ortaya koymuştur.",
+      "Mendeleev elementleri atom kütlesine göre sıralamıştır.",
+      "Modern periyodik tablo elementleri atom kütlesine göre sıralar."
+    ],
+    "evidence": [
+      "Modern periodic tables arrange elements by atomic number, based on Moseley's work. Mendeleev originally arranged elements by atomic mass, not the modern table."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_h_gen_10",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Monroe Doktrini 1823'te ABD Başkanı James Monroe tarafından açıklanmıştır.",
+      "Doktrin Avrupa güçlerini Amerika kıtasında sömürgeleştirmeye karşı uyarmıştır.",
+      "Monroe Doktrini Avrupa müdahalesini desteklemek için yayımlanmıştır."
+    ],
+    "evidence": [
+      "The Monroe Doctrine, declared by President James Monroe in 1823, warned European powers against further colonization or intervention in the Americas; it opposed, not supported, European intervention."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_h_gen_11",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Encyclopædia Britannica'nın ilk baskısı 1768–1771 arasında yayımlanmıştır.",
+      "Ansiklopedi ilk olarak Edinburgh'da yayımlanmıştır.",
+      "İlk baskı üç ciltten oluşmuştur."
+    ],
+    "evidence": [
+      "The first edition of the Encyclopædia Britannica was published in Edinburgh between 1768 and 1771 in three volumes."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_gen_12",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Londra Büyük Yangını 1666'da başlamıştır.",
+      "Yangın Pudding Lane'deki bir fırında başlamıştır.",
+      "Yangın modern yangın sigortasının gelişimine katkı sağlamıştır."
+    ],
+    "evidence": [
+      "The Great Fire of London began in 1666 in a bakery on Pudding Lane and contributed to the development of modern fire insurance."
+    ],
+    "gold": "support"
+  },
+
+  {
+    "id": "tr_en_h_nums_01",
+    "difficulty": "hard",
+    "category": "dates-numbers",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Kenarı 6 cm olan küpün hacmi 216 cm³'tür.",
+      "Küpün yüzey alanı 216 cm²'dir.",
+      "Küpün cisim köşegeni 6√3 cm'dir."
+    ],
+    "evidence": [
+      "A cube with edge 6 cm has volume 216 cm³ and surface area 216 cm². Its space diagonal is 6√3 cm."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_nums_02",
+    "difficulty": "hard",
+    "category": "dates-numbers",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "120 m yüksekten serbest bırakılan cisim g = 10 m/s² ile yaklaşık 49 m/s hızla yere çarpar.",
+      "Bu düşüş yaklaşık 4,9 saniye sürer.",
+      "Hava direnci ihmal edildiğinde bu sonuçlar geçerlidir."
+    ],
+    "evidence": [
+      "For free fall from 120 m with g = 10 m/s², v = √(2gh) ≈ 49 m/s and t = √(2h/g) ≈ 4.9 s, assuming negligible air resistance."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_nums_03",
+    "difficulty": "hard",
+    "category": "dates-numbers",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "10 yılda 60 milyondan 80 milyona çıkan nüfusun yıllık ortalama büyüme oranı yaklaşık %2,9'dur.",
+      "Bu oran (80/60)^(1/10) - 1 formülüyle hesaplanır.",
+      "Aynı oranla nüfus 10 yıl sonra yaklaşık 106,6 milyona ulaşır."
+    ],
+    "evidence": [
+      "The compound annual growth rate is (80/60)^(1/10) - 1 ≈ 2.9%, and at that rate the population reaches about 106.6 million in another decade."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_nums_04",
+    "difficulty": "hard",
+    "category": "dates-numbers",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "ABD federal bütçesi Kongre tarafından onaylanır.",
+      "ABD federal mali yılı 1 Ekim'de başlar.",
+      "ABD federal bütçesini Federal Reserve hazırlar."
+    ],
+    "evidence": [
+      "The U.S. federal budget is approved by Congress and the federal fiscal year begins on October 1. The budget is prepared by the executive branch, not the Federal Reserve."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_h_nums_05",
+    "difficulty": "hard",
+    "category": "dates-numbers",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Bir yıl yaklaşık 365,2422 gündür.",
+      "Gregoryen takvimde 400 yılda 97 artık yıl vardır.",
+      "Gregoryen takvimin ortalama yıl uzunluğu 365,2425 gündür."
+    ],
+    "evidence": [
+      "A tropical year is about 365.2422 days. The Gregorian calendar has 97 leap years per 400 years, giving an average year of 365.2425 days."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_h_nums_06",
+    "difficulty": "hard",
+    "category": "dates-numbers",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "2000 W gücündeki bir cihaz bir saatte 2 kWh enerji tüketir.",
+      "1 kWh 3,6 megajoule'dür.",
+      "Cihaz 5 saat çalıştırılırsa 10 kWh enerji harcar.",
+      "Güç ile enerji aynı fiziksel büyüklüktür."
+    ],
+    "evidence": [
+      "A 2,000 W device uses 2 kWh in one hour and 10 kWh in five hours; 1 kWh = 3.6 MJ. Power and energy are different quantities: power is energy transfer per unit time."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_h_gen_13",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Kurgusal Mavi Göl Doğa Müzesi'nin B-12 numaralı örneği 1968 yılında toplanmıştır.",
+      "Örnek 1970 yılında müze koleksiyonuna alınmıştır.",
+      "2020 yılındaki koruma kontrolünde örneğin eski etiketi korunmuştur.",
+      "Örneğe ayrıca bir QR kod etiketi eklenmiştir.",
+      "Örnek 2022'de geçici sergiye çıkarılmıştır.",
+      "Örnek ilk olarak K-3 numaralı toplama istasyonundan elde edilmiştir."
+    ],
+    "evidence": [
+      "The fictional Blue Lake Natural History Museum catalogue identifies specimen B-12 as collected in 1968 and accessioned in 1970. A 2020 conservation record says the original label was retained and an additional QR code label was attached.",
+      "The temporary exhibition checklist for 2022 includes specimen B-12 among the displayed items."
+    ],
+    "gold": "unknown"
+  },
+  {
+    "id": "tr_en_h_gen_14",
+    "difficulty": "hard",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Kurgusal Yazı Atölyesi Festivali üç gün sürmüştür.",
+      "İlk gün sabah oturumu şiire ayrılmıştır.",
+      "İkinci gün iki çeviri atölyesi yapılmıştır.",
+      "Üçüncü gün kapanış programı saat 17.00'de başlamıştır.",
+      "Katılım kayıtlarında son gün 90 katılımcı bulunmaktadır.",
+      "Festivalin toplam sponsorluk geliri 12.000 avrodur."
+    ],
+    "evidence": [
+      "The fictional Scriptorium Workshop Festival ran for three days. The programme lists a poetry session on the morning of day one, two translation workshops on day two, and the closing programme at 5 p.m. on day three.",
+      "The attendance sheet records 90 registered attendees on the final day. The published festival summary thanks three sponsors for supporting the workshops."
+    ],
+    "gold": "unknown"
+  },
+  {
+    "id": "tr_en_h_nums_07",
+    "difficulty": "hard",
+    "category": "dates-numbers",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Örnek proje işlemi 2 Mayıs saat 09.00'da başlamıştır.",
+      "İşlem 4 Mayıs saat 15.00'te tamamlanmıştır.",
+      "Başlangıç ile bitiş arasında tam 54 saat vardır.",
+      "İşlem sırasında 30 dakikalık tek bir kesinti kaydedilmiştir.",
+      "Kesinti çıkarıldığında etkin çalışma süresi 53 saat 30 dakikadır.",
+      "Başlangıçtan bitişe kadar toplam süre 72 saattir."
+    ],
+    "evidence": [
+      "The simulated project log records a start at 09:00 on 2 May and completion at 15:00 on 4 May, both in the same fixed-offset time zone. Total elapsed time is two days and six hours, or 54 hours.",
+      "The log records exactly one interruption lasting 30 minutes. Subtracting the interruption from the elapsed time gives 53 hours and 30 minutes of active operation."
+    ],
+    "gold": "contradiction"
+  }
+]

@@ -1,0 +1,595 @@
+[
+  {
+    "id": "tr_en_m_math_01",
+    "difficulty": "medium",
+    "category": "math",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "f(x) = 2x^3 - 3x^2 + 1 fonksiyonunun türevi 6x^2 - 6x'tir.",
+      "f'(x) = 6x(x - 1) olduğundan kritik noktalar x = 0 ve x = 1'dir.",
+      "f(0) = 1 ve f(1) = 0'dır.",
+      "x = 0 noktası yerel maksimumdur çünkü f''(0) = -6 < 0'dır."
+    ],
+    "evidence": [
+      "f(x) = 2x^3 - 3x^2 + 1 has derivative f'(x) = 6x^2 - 6x = 6x(x - 1), so the critical points are x = 0 and x = 1. f(0) = 1 and f(1) = 0. Since f''(x) = 12x - 6, f''(0) = -6 < 0, so x = 0 is a local maximum."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_m_math_02",
+    "difficulty": "medium",
+    "category": "math",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "x^2 - 9 = 0 denkleminin kökleri x = 3 ve x = -3'tür.",
+      "Denklem (x - 3)(x + 3) = 0 biçiminde çarpanlara ayrılır.",
+      "Denklemin tek kökü x = 3'tür."
+    ],
+    "evidence": [
+      "x^2 - 9 = (x - 3)(x + 3) = 0, so the equation has two roots: x = 3 and x = -3."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_m_math_03",
+    "difficulty": "medium",
+    "category": "math",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Yarıçapı 5 cm olan dairenin alanı 25π cm²'dir.",
+      "Çevresi 10π cm'dir.",
+      "Alanın çevreye oranı 2,5 cm'dir."
+    ],
+    "evidence": [
+      "A circle of radius 5 cm has area π·25 = 25π cm² and circumference 2π·5 = 10π cm. The area-to-circumference ratio is 25π/10π = 2.5 cm."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_m_math_04",
+    "difficulty": "medium",
+    "category": "math",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "x + y = 12 denkleminin pozitif tam sayı çözümlerinin sayısı 11'dir.",
+      "x'in 1'den 11'e kadar her değerine bir y değeri karşılık gelir.",
+      "Çözüm sayısı 10'dur."
+    ],
+    "evidence": [
+      "For positive integers x and y with x + y = 12, x can be 1 through 11, giving exactly 11 ordered solutions, not 10."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_m_math_05",
+    "difficulty": "medium",
+    "category": "math",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Bir zarın bir kez atılmasında tek sayı gelme olasılığı 1/2'dir.",
+      "Zarda 1, 3, 5 olmak üzere üç tek sayı vardır.",
+      "Asal sayı gelme olasılığı 1/2'dir."
+    ],
+    "evidence": [
+      "A fair die has outcomes 1–6. Odd outcomes are 1, 3, 5 giving probability 3/6 = 1/2. Prime outcomes are 2, 3, 5, also giving probability 3/6 = 1/2."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_m_math_06",
+    "difficulty": "medium",
+    "category": "math",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "x^2 + y^2 = 25 çemberinin merkezi (0, 0) ve yarıçapı 5'tir.",
+      "(3, 4) noktası bu çember üzerindedir.",
+      "Çemberin geçtiği noktaların orijinden uzaklığı 5'tir."
+    ],
+    "evidence": [
+      "x^2 + y^2 = 25 is a circle centered at (0, 0) with radius 5. Since 3² + 4² = 9 + 16 = 25, the point (3, 4) lies on the circle, and every point on the circle is 5 units from the origin."
+    ],
+    "gold": "support"
+  },
+
+  {
+    "id": "tr_en_m_sci_01",
+    "difficulty": "medium",
+    "category": "science",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Sabit sıcaklıkta gazın hacmi yarıya indirilirse basıncı iki katına çıkar.",
+      "Bu ilişki Boyle yasasıdır.",
+      "Boyle yasasına göre P·V çarpımı sabittir."
+    ],
+    "evidence": [
+      "At constant temperature, pressure and volume of a fixed amount of gas are inversely proportional (Boyle's law): halving the volume doubles the pressure, and P·V is constant."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_m_sci_02",
+    "difficulty": "medium",
+    "category": "science",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Arrhenius denklemi hız sabitinin sıcaklıkla üstel olarak arttığını gösterir.",
+      "Aktivasyon enerjisi arttıkça tepkime hızı azalır.",
+      "Sıcaklık artışı tepkime hız sabitini azaltır."
+    ],
+    "evidence": [
+      "The Arrhenius equation k = A·e^(-Ea/RT) shows the rate constant increases exponentially with temperature. Higher activation energy lowers k at a given temperature. Raising temperature therefore increases, not decreases, the rate constant."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_m_sci_03",
+    "difficulty": "medium",
+    "category": "science",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Hücre zarı seçici geçirgendir.",
+      "Osmosis sırasında su derişimi yüksek ortamdan düşük ortama hareket eder.",
+      "Derişimi yüksek ortamın hacmi artar."
+    ],
+    "evidence": [
+      "The cell membrane is selectively permeable. In osmosis, water moves from the region of lower solute concentration to the region of higher solute concentration, so the volume of the higher-concentration region increases."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_m_sci_04",
+    "difficulty": "medium",
+    "category": "science",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Dünya'nın manyetik kutupları zamanla yer değiştirir.",
+      "Manyetik kutuplar jeolojik geçmişte birçok kez yer değiştirmiştir.",
+      "Dünya'nın manyetik kutupları sabit ve değişmezdir."
+    ],
+    "evidence": [
+      "Earth's magnetic poles move over time and have reversed many times in geological history; they are not fixed."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_m_sci_05",
+    "difficulty": "medium",
+    "category": "science",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Füzyon hafif çekirdeklerin birleşmesidir.",
+      "Fisyon ağır bir çekirdeğin bölünmesidir.",
+      "Güneş'in enerjisi temel olarak fisyon tepkimelerinden kaynaklanır."
+    ],
+    "evidence": [
+      "Fusion is the combining of light nuclei into a heavier nucleus, while fission is the splitting of a heavy nucleus. The Sun's energy comes mainly from fusion, not fission."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_m_sci_06",
+    "difficulty": "medium",
+    "category": "science",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Bir cismin kinetik enerjisi hızının karesiyle doğru orantılıdır.",
+      "Hızı iki katına çıkarılan cismin kinetik enerjisi dört katına çıkar.",
+      "Kinetik enerjinin SI birimi joule'dür."
+    ],
+    "evidence": [
+      "Kinetic energy is E_k = (1/2)mv², proportional to the square of speed. Doubling speed makes kinetic energy four times larger. The SI unit of energy is the joule."
+    ],
+    "gold": "support"
+  },
+
+  {
+    "id": "tr_en_m_geo_01",
+    "difficulty": "medium",
+    "category": "geography-history",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Fransız Devrimi 1789'da başlamıştır.",
+      "Bastille'in düşüşü 14 Temmuz 1789'da gerçekleşmiştir.",
+      "Fransız Devrimi 1889'da başlamıştır."
+    ],
+    "evidence": [
+      "The French Revolution began in 1789, and the storming of the Bastille occurred on 14 July 1789."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_m_geo_02",
+    "difficulty": "medium",
+    "category": "geography-history",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Panama Kanalı Atlantik ve Pasifik okyanuslarını birleştirir.",
+      "Kanal 1914'te tamamlanmıştır.",
+      "Süveyş Kanalı Akdeniz ile Kızıldeniz'i birleştirir."
+    ],
+    "evidence": [
+      "The Panama Canal connects the Atlantic and Pacific Oceans and was completed in 1914. The Suez Canal connects the Mediterranean Sea and the Red Sea."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_m_geo_03",
+    "difficulty": "medium",
+    "category": "geography-history",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Magna Carta 1215'te mühürlenmiştir.",
+      "Magna Carta İngiltere Kralı John tarafından mühürlenmiştir.",
+      "Magna Carta monarşinin gücünü sınırlamıştır."
+    ],
+    "evidence": [
+      "The Magna Carta was sealed by King John of England in 1215 and limited the power of the monarch."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_m_geo_04",
+    "difficulty": "medium",
+    "category": "geography-history",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Sahara Çölü Kuzey Afrika'da yer alır.",
+      "Sahara dünyanın en büyük sıcak çölüdür.",
+      "Amazon yağmur ormanları Afrika'dadır."
+    ],
+    "evidence": [
+      "The Sahara covers much of northern Africa and is the largest hot desert in the world. The Amazon rainforest is in South America, not Africa."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_m_geo_05",
+    "difficulty": "medium",
+    "category": "geography-history",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Tac Mahal Hindistan'ın Agra kentindedir.",
+      "Tac Mahal Babür imparatoru Şah Cihan tarafından yaptırılmıştır.",
+      "Tac Mahal'in inşası 1632'de başlamıştır."
+    ],
+    "evidence": [
+      "The Taj Mahal is in Agra, India. It was commissioned by the Mughal emperor Shah Jahan in 1632."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_m_geo_06",
+    "difficulty": "medium",
+    "category": "geography-history",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Kilimanjaro Tanzanya'dadır.",
+      "Kilimanjaro Afrika'nın en yüksek dağıdır.",
+      "Kilimanjaro 5.895 metre yüksekliğindedir."
+    ],
+    "evidence": [
+      "Mount Kilimanjaro is in Tanzania and is Africa's highest mountain at about 5,895 metres."
+    ],
+    "gold": "support"
+  },
+
+  {
+    "id": "tr_en_m_gen_01",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "\"Gurur ve Önyargı\" romanı Jane Austen tarafından yazılmıştır.",
+      "Roman 1813'te yayımlanmıştır.",
+      "Romanın baş karakteri Elizabeth Bennet'tir."
+    ],
+    "evidence": [
+      "Pride and Prejudice was written by Jane Austen and published in 1813; its protagonist is Elizabeth Bennet."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_m_gen_02",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "İlk modern Olimpiyat Oyunları 1896'da Atina'da yapılmıştır.",
+      "Modern Olimpiyatlar Pierre de Coubertin tarafından kurulmuştur.",
+      "İlk modern Olimpiyat Oyunları 1900'de Paris'te yapılmıştır."
+    ],
+    "evidence": [
+      "The first modern Olympic Games were held in Athens in 1896 and were founded by Pierre de Coubertin. The 1900 Games were held in Paris, not the first."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_m_gen_03",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Periyodik tabloda 118 onaylanmış element bulunur.",
+      "Oganesson 118 numaralı elementtir.",
+      "Periyodik tabloyu ilk yayımlayan Dmitri Mendeleev'dir."
+    ],
+    "evidence": [
+      "The periodic table has 118 confirmed elements; oganesson is element 118. Dmitri Mendeleev first published the periodic table."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_m_gen_04",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Nobel Edebiyat Ödülü Stockholm'de verilir.",
+      "Nobel Barış Ödülü Oslo'da verilir.",
+      "Nobel Ödülleri Alfred Nobel'in vasiyetiyle kurulmuştur."
+    ],
+    "evidence": [
+      "The Nobel Prizes were established by Alfred Nobel's will. The Literature Prize is awarded in Stockholm and the Peace Prize in Oslo."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_m_gen_05",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "İnsan Hakları Evrensel Bildirgesi 1948'de kabul edilmiştir.",
+      "Bildirge Birleşmiş Milletler Genel Kurulu tarafından kabul edilmiştir.",
+      "Birleşmiş Milletler 1950'de kurulmuştur."
+    ],
+    "evidence": [
+      "The Universal Declaration of Human Rights was adopted by the UN General Assembly in 1948. The United Nations was founded in 1945, not 1950."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_m_gen_06",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Ölü Deniz Ürdün ile İsrail arasındadır.",
+      "Ölü Deniz dünyadaki en tuzlu su kütlelerinden biridir.",
+      "Ölü Deniz kıyısı karadaki en alçak noktadır."
+    ],
+    "evidence": [
+      "The Dead Sea lies between Jordan and Israel, is among the saltiest bodies of water, and its shore is the lowest land point on Earth."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_m_gen_07",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "İngilizce alfabede 26 harf vardır.",
+      "İngilizce alfabenin ilk harfi \"A\"dır.",
+      "İngilizce alfabede hem büyük hem küçük harf biçimleri bulunur."
+    ],
+    "evidence": [
+      "The English alphabet has 26 letters, starting with A. Each letter has an uppercase and a lowercase form."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_m_gen_08",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Göktürk Yazıtları Orhun Yazıtları olarak da bilinir.",
+      "Orhun Yazıtları 8. yüzyıla aittir.",
+      "Yazıtlar Bilge Kağan ve Kül Tigin adına dikilmiştir."
+    ],
+    "evidence": [
+      "The Orkhon inscriptions, also known as the Göktürk inscriptions, date from the 8th century and were erected for Bilge Khagan and Kül Tigin."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_m_gen_09",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "\"Guernica\" tablosu Pablo Picasso tarafından 1937'de yapılmıştır.",
+      "Guernica'nın bombalanması İspanya İç Savaşı sırasında gerçekleşmiştir.",
+      "Guernica tablosu Picasso'nun ünlü eserlerindendir."
+    ],
+    "evidence": [
+      "Guernica was painted by Pablo Picasso in 1937 in response to the bombing of Guernica during the Spanish Civil War."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_m_gen_10",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Algoritma kelimesi matematikçi el-Harezmî'nin adından gelir.",
+      "Cebir kelimesi Arapça el-cebr'den gelir.",
+      "El-Harezmî 19. yüzyılda yaşamış Avrupalı bir matematikçidir."
+    ],
+    "evidence": [
+      "The word algorithm derives from al-Khwarizmi and algebra from the Arabic al-jabr. Al-Khwarizmi was a 9th-century scholar, not a 19th-century European."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_m_gen_11",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Rosetta Taşı Mısır hiyerogliflerinin çözülmesinde anahtar olmuştur.",
+      "Hiyeroglifleri Jean-François Champollion çözmüştür.",
+      "Rosetta Taşı 1799'da bulunmuştur."
+    ],
+    "evidence": [
+      "The Rosetta Stone, discovered in 1799, was key to deciphering Egyptian hieroglyphs, decoded by Jean-François Champollion."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_m_gen_12",
+    "difficulty": "medium",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "İlk programlanabilir bilgisayar Charles Babbage'ın tasarımlarına dayanır.",
+      "Ada Lovelace bu makine için ilk algoritmayı yazmıştır.",
+      "İlk elektronik genel amaçlı bilgisayar ENIAC'tır."
+    ],
+    "evidence": [
+      "Charles Babbage designed an early general-purpose computer and Ada Lovelace wrote an algorithm for it. ENIAC was the first electronic general-purpose computer."
+    ],
+    "gold": "support"
+  },
+
+  {
+    "id": "tr_en_m_nums_01",
+    "difficulty": "medium",
+    "category": "dates-numbers",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Gregoryen takvimde artık yıllar 4'e tam bölünen yıllardır.",
+      "100'e bölünen yıllar 400'e de bölünmedikçe artık yıl sayılmaz.",
+      "1900 yılı artık yıldı."
+    ],
+    "evidence": [
+      "In the Gregorian calendar, years divisible by 4 are leap years, except century years not divisible by 400. Thus 1900 was not a leap year."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_m_nums_02",
+    "difficulty": "medium",
+    "category": "dates-numbers",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "5, 12, 13 kenarlı üçgen bir dik üçgendir.",
+      "Bu üçgenin alanı 30 birim karedir.",
+      "Bu üçgenin çevresi 30 birimdir."
+    ],
+    "evidence": [
+      "5² + 12² = 13² so the triangle is right-angled. Its area is (5·12)/2 = 30 and its perimeter is 5 + 12 + 13 = 30."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_m_nums_03",
+    "difficulty": "medium",
+    "category": "dates-numbers",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "1 mil yaklaşık 1,609 kilometredir.",
+      "Saatte 60 mil hız yaklaşık 96,6 km/sa'tir.",
+      "Saatte 60 mil hız tam olarak 100 km/sa'tir."
+    ],
+    "evidence": [
+      "One mile is about 1.609 km, so 60 mph is about 96.6 km/h, not exactly 100 km/h."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_m_nums_04",
+    "difficulty": "medium",
+    "category": "dates-numbers",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "ABD Bağımsızlık Bildirgesi 1776'da imzalanmıştır.",
+      "ABD Anayasası 1788'de kabul edilmiştir.",
+      "Haklar Bildirgesi 1791'de kabul edilmiştir."
+    ],
+    "evidence": [
+      "The U.S. Declaration of Independence was signed in 1776, the Constitution was ratified in 1788, and the Bill of Rights in 1791."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_m_nums_05",
+    "difficulty": "medium",
+    "category": "dates-numbers",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Bir sayıyı %20 artırıp sonra %20 azaltmak sayıyı orijinal değerine geri getirir.",
+      "100'ü %20 artırmak 120 verir.",
+      "120'yi %20 azaltmak 96 verir."
+    ],
+    "evidence": [
+      "Increasing 100 by 20% gives 120, and decreasing 120 by 20% gives 96, not 100. A 20% increase then a 20% decrease results in a net 4% loss."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_m_nums_06",
+    "difficulty": "medium",
+    "category": "dates-numbers",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Jüpiter Güneş etrafındaki turunu yaklaşık 12 Dünya yılında tamamlar.",
+      "Jüpiter'in bir günü yaklaşık 10 saattir.",
+      "Satürn Güneş etrafındaki turunu yaklaşık 29,5 Dünya yılında tamamlar."
+    ],
+    "evidence": [
+      "Jupiter's orbital period is about 11.86 Earth years and its day is about 10 hours. Saturn's orbital period is about 29.5 Earth years."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_m_sci_07",
+    "difficulty": "medium",
+    "category": "science",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Örnek laboratuvar deneyinde tuz çözeltisinin başlangıç sıcaklığı 20 °C'dir.",
+      "Deneyde çözelti 35 °C'ye kadar ısıtılmıştır.",
+      "Çözeltinin başlangıç molar derişimi 0,20 mol/L'dir."
+    ],
+    "evidence": [
+      "The simulated laboratory log describes a salt solution initially at 20 degrees Celsius. The final reading after heating was 35 degrees Celsius.",
+      "The logged procedure states that the solution was stirred continuously during heating."
+    ],
+    "gold": "unknown"
+  },
+  {
+    "id": "tr_en_m_geo_07",
+    "difficulty": "medium",
+    "category": "geography-history",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Kurgusal Akyel Vadisi'ndeki Aşağıköy, Yukarıköy'ün 8 km kuzeydoğusundadır.",
+      "Gümüş Deresi iki köy arasında Yukarıköy'den Aşağıköy'e doğru akar.",
+      "Aşağıköy'ün yüksekliği, Yukarıköy'ün yüksekliğinden 120 metre daha azdır."
+    ],
+    "evidence": [
+      "The fictional Akyel Valley survey places Asagikoy eight kilometres northeast of Yukarikoy. The Silver Stream flows from Yukarikoy toward Asagikoy along that stretch.",
+      "The survey's elevation table lists Yukarikoy at 530 metres above sea level and Asagikoy at 410 metres above sea level."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_m_nums_07",
+    "difficulty": "medium",
+    "category": "dates-numbers",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Kurgusal Pınar Harita Koleksiyonu 2011 yılında arşive gönderilmiştir.",
+      "Koleksiyona H-42 kayıt kodu 2013 yılında verilmiştir.",
+      "Koleksiyonun tamamı 2014 yılında sayısallaştırılmıştır."
+    ],
+    "evidence": [
+      "The fictional archival transfer log records that the Pinar Map Collection was sent to the archive in 2011.",
+      "A 2013 cataloguing record assigns the collection the accession code H-42 and records that the maps were placed in protective folders."
+    ],
+    "gold": "unknown"
+  }
+]

@@ -1,0 +1,513 @@
+[
+  {
+    "id": "tr_en_e_math_01",
+    "difficulty": "easy",
+    "category": "math",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "4x + 2 = 18 denkleminin çözümü x = 4'tür."
+    ],
+    "evidence": [
+      "Subtracting 2 from both sides of 4x + 2 = 18 gives 4x = 16, so x = 4."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_math_02",
+    "difficulty": "easy",
+    "category": "math",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Bir karenin iç açıları toplamı 360 derecedir."
+    ],
+    "evidence": [
+      "The interior angles of a quadrilateral add up to 360 degrees."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_math_03",
+    "difficulty": "easy",
+    "category": "math",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "7 sayısının karesi 49'dur."
+    ],
+    "evidence": [
+      "Since 7 squared is 49, the square of 7 is 49."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_math_04",
+    "difficulty": "easy",
+    "category": "math",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "10 sayısının karekökü 5'tir."
+    ],
+    "evidence": [
+      "The square root of 100 is 10, while the square root of 10 is about 3.16."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_e_math_05",
+    "difficulty": "easy",
+    "category": "math",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Bir doğru üzerinde 3 tane farklı nokta arasında en fazla 3 doğru parçası çizilebilir."
+    ],
+    "evidence": [
+      "With three distinct points, there are C(3, 2) = 3 line segments possible."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_math_06",
+    "difficulty": "easy",
+    "category": "math",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "2x = 0 denkleminin tek çözümü x = 2'dir."
+    ],
+    "evidence": [
+      "Dividing 2x = 0 by 2 gives x = 0, so the equation has the unique solution x = 0."
+    ],
+    "gold": "contradiction"
+  },
+
+  {
+    "id": "tr_en_e_sci_01",
+    "difficulty": "easy",
+    "category": "science",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Buz eriyik hâlde iken sıcaklığı 0 santigrat derecedir."
+    ],
+    "evidence": [
+      "At standard atmospheric pressure, ice melts at 0 degrees Celsius."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_sci_02",
+    "difficulty": "easy",
+    "category": "science",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Elmastaki karbon atomları dörtgen (kare) düzlemde dizilir."
+    ],
+    "evidence": [
+      "In diamond, each carbon atom is bonded to four others in a tetrahedral arrangement, not a flat square."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_e_sci_03",
+    "difficulty": "easy",
+    "category": "science",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Midede salgılanan mide özsuyu en temel bileşeni hidroklorik asittir."
+    ],
+    "evidence": [
+      "Gastric juice contains hydrochloric acid as its main acidic component."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_sci_04",
+    "difficulty": "easy",
+    "category": "science",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Güneş Sistemi'nin merkezinde Güneş bulunur."
+    ],
+    "evidence": [
+      "The Sun is the star at the center of the Solar System."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_sci_05",
+    "difficulty": "easy",
+    "category": "science",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Elektronların kütlesi protonların kütlesinden büyüktür."
+    ],
+    "evidence": [
+      "An electron's mass is about 1/1836 of a proton's mass, so the electron is much lighter."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_e_sci_06",
+    "difficulty": "easy",
+    "category": "science",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Dünya'nın gece-gündüz oluşumunun nedeni kendi ekseni etrafında dönmesidir."
+    ],
+    "evidence": [
+      "Earth rotates on its axis, and this rotation causes the cycle of day and night."
+    ],
+    "gold": "support"
+  },
+
+  {
+    "id": "tr_en_e_geo_01",
+    "difficulty": "easy",
+    "category": "geography-history",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Japonya'nın başkenti Tokyo'dur."
+    ],
+    "evidence": [
+      "Tokyo is the capital of Japan."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_geo_02",
+    "difficulty": "easy",
+    "category": "geography-history",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Avustralya'nın başkenti Sydney'dir."
+    ],
+    "evidence": [
+      "Canberra is the capital of Australia, while Sydney is its largest city."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_e_geo_03",
+    "difficulty": "easy",
+    "category": "geography-history",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Fransız Devrimi 1789 yılında başlamıştır."
+    ],
+    "evidence": [
+      "The French Revolution began in 1789."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_geo_04",
+    "difficulty": "easy",
+    "category": "geography-history",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Nil Nehri Avrupa'da yer alır."
+    ],
+    "evidence": [
+      "The Nile River flows through northeastern Africa, primarily through Egypt and Sudan."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_e_geo_05",
+    "difficulty": "easy",
+    "category": "geography-history",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Bir yılda dört mevsim yaşanmasının nedeni Dünya'nın eksen eğikliğidir."
+    ],
+    "evidence": [
+      "Earth's axial tilt is the main reason the planet experiences four seasons each year."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_geo_06",
+    "difficulty": "easy",
+    "category": "geography-history",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Almanya'nın başkenti Münih'tir."
+    ],
+    "evidence": [
+      "Berlin is the capital of Germany; Munich is a city in Bavaria."
+    ],
+    "gold": "contradiction"
+  },
+
+  {
+    "id": "tr_en_e_gen_01",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "\"Romeo ve Juliet\" oyununun yazarı William Shakespeare'dir."
+    ],
+    "evidence": [
+      "Romeo and Juliet is a tragedy written by William Shakespeare."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_gen_02",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Piyanoda toplam 88 tuş bulunur."
+    ],
+    "evidence": [
+      "A standard modern piano has 88 keys."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_gen_03",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "\"Mona Lisa\" tablosunun ressamı Michelangelo'dur."
+    ],
+    "evidence": [
+      "Mona Lisa was painted by Leonardo da Vinci, not Michelangelo."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_e_gen_04",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Titanik gemisi ilk seferinde 1912'de batmıştır."
+    ],
+    "evidence": [
+      "The Titanic sank on its maiden voyage in April 1912 after hitting an iceberg."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_gen_05",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Bir standart kemiğin (iskelet) toplam sayısı yetişkin insanda 206'dır."
+    ],
+    "evidence": [
+      "An adult human skeleton has 206 bones."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_gen_06",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Güneş sistemindeki en büyük gezegen Mars'tır."
+    ],
+    "evidence": [
+      "Jupiter is the largest planet in the Solar System; Mars is much smaller."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_e_gen_07",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Bir futbolda (futbol maçında) saha içinde her takım en fazla 11 oyuncuyla bulunabilir."
+    ],
+    "evidence": [
+      "In football (soccer), each team may have at most 11 players on the field at a time."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_gen_08",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Bir roman olan \"Don Kişot\"un yazarı Miguel de Cervantes'tir."
+    ],
+    "evidence": [
+      "Don Quixote was written by the Spanish author Miguel de Cervantes."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_gen_09",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "İnsan vücudunda en uzun kemik uyluk kemiğidir."
+    ],
+    "evidence": [
+      "The femur, or thigh bone, is the longest bone in the human body."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_gen_10",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Işık hızı ses hızından düşüktür."
+    ],
+    "evidence": [
+      "Light travels far faster than sound; in air, sound speed is about 343 m/s while light speed is about 300,000 km/s."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_e_gen_11",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "\"Harry Potter\" serisinin yazarı J. K. Rowling'dir."
+    ],
+    "evidence": [
+      "The Harry Potter series was written by J. K. Rowling."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_gen_12",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Satrançta bir fil her zaman aynı renk kareler üzerinde kalır."
+    ],
+    "evidence": [
+      "A bishop in chess moves only along diagonals and therefore remains on squares of one color throughout the game."
+    ],
+    "gold": "support"
+  },
+
+  {
+    "id": "tr_en_e_nums_01",
+    "difficulty": "easy",
+    "category": "dates-numbers",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Bir yüzyıl 100 yıldan oluşur."
+    ],
+    "evidence": [
+      "A century is a period of 100 years."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_nums_02",
+    "difficulty": "easy",
+    "category": "dates-numbers",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Londra Büyük Yangını 1666 yılında çıkmıştır."
+    ],
+    "evidence": [
+      "The Great Fire of London occurred in 1666."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_nums_03",
+    "difficulty": "easy",
+    "category": "dates-numbers",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "100'ün yüzde 25'i 20'dir."
+    ],
+    "evidence": [
+      "25% of 100 is 25, not 20."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_e_nums_04",
+    "difficulty": "easy",
+    "category": "dates-numbers",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Bir saat 60 dakikadır."
+    ],
+    "evidence": [
+      "One hour is equal to 60 minutes."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_nums_05",
+    "difficulty": "easy",
+    "category": "dates-numbers",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Dünya ile Güneş arasındaki ortalama uzaklık yaklaşık 150 milyon kilometredir."
+    ],
+    "evidence": [
+      "The average distance from Earth to the Sun is about 150 million kilometres (1 astronomical unit)."
+    ],
+    "gold": "support"
+  },
+  {
+    "id": "tr_en_e_nums_06",
+    "difficulty": "easy",
+    "category": "dates-numbers",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "İkinci Dünya Savaşı 1914'te başlamıştır."
+    ],
+    "evidence": [
+      "World War II began in 1939; 1914 is the start year of World War I."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_e_math_07",
+    "difficulty": "easy",
+    "category": "math",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "150 TL fiyatındaki bir ürün %20 indirimden sonra 130 TL'ye satılır."
+    ],
+    "evidence": [
+      "A 20 percent discount on a price of 150 Turkish lira amounts to 30 lira. Subtracting 30 from 150 gives a sale price of 120 lira."
+    ],
+    "gold": "contradiction"
+  },
+  {
+    "id": "tr_en_e_gen_13",
+    "difficulty": "easy",
+    "category": "general-culture",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Kurgusal Işık Kukla Festivali'nin en iyi oyun ödülünü Gümüş Kuş adlı oyun kazanmıştır."
+    ],
+    "evidence": [
+      "The fictional Light Puppet Festival programme lists Silver Bird as a competing play. Its performance is scheduled for Saturday afternoon, and the jury ceremony takes place on Sunday."
+    ],
+    "gold": "unknown"
+  },
+  {
+    "id": "tr_en_e_nums_07",
+    "difficulty": "easy",
+    "category": "dates-numbers",
+    "language": "tr-claim-en-evidence",
+    "claims": [
+      "Kurgusal Akçalim Limanı'nda Mart 2025 boyunca 850 yolcu kaydedilmiştir."
+    ],
+    "evidence": [
+      "The fictional Akcalim Port passenger register for April 2025 records a total of 850 passengers. The April register was published in May."
+    ],
+    "gold": "unknown"
+  }
+]

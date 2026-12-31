@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HalluGuard</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header><span class="mark">H</span><div><h1>HalluGuard</h1><p>Yerel yanıt denetimi</p></div></header>
+<section class="status" id="status" role="status"><i></i><span>Bağlantı kontrol ediliyor…</span></section>
+<label for="token">EŞLEŞTİRME ANAHTARI</label>
+<input id="token" type="password" placeholder="Uygulamadan kopyala" autocomplete="off">
+<label class="check"><input id="automatic" type="checkbox" checked><span>Yeni yanıtları otomatik denetle</span></label>
+<button id="save">Bağlantıyı kaydet</button>
+<p class="hint">HalluGuard.exe açıkken yeni model cevaplarının altında doğrulama kutusu görünür. Geçmiş uygulamaya kaydedilir. Web araştırması için iddia sorguları arama sağlayıcısına gönderilebilir.</p>
+<script src="popup.js"></script>
+</body>
+</html>
