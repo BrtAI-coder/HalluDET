@@ -15,7 +15,7 @@ echo Combining the two parts. This may take a moment...
 copy /b HalluGuard.exe.part1+HalluGuard.exe.part2 HalluGuard.exe.tmp >nul
 if errorlevel 1 goto failed
 echo Verifying SHA-256...
-powershell.exe -NoProfile -Command "if ((Get-FileHash -Algorithm SHA256 -LiteralPath 'HalluGuard.exe.tmp').Hash -ne '8D74D9AD6E83F516CFFD74EE8A686A0BBC86844C3AFF37728E0238884FE52321') { exit 1 }"
+powershell.exe -NoProfile -Command "$f=[IO.File]::OpenRead((Join-Path (Get-Location) 'HalluGuard.exe.tmp')); $sha=[Security.Cryptography.SHA256]::Create(); try { $hash=[BitConverter]::ToString($sha.ComputeHash($f)).Replace('-',''); if ($hash -ne '8D74D9AD6E83F516CFFD74EE8A686A0BBC86844C3AFF37728E0238884FE52321') { exit 1 } } finally { $f.Dispose(); $sha.Dispose() }"
 if errorlevel 1 (
     echo Verification failed. Download both parts again and remove HalluGuard.exe.tmp.
     goto failed
